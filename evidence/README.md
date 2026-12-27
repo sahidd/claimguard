@@ -1,0 +1,14 @@
+# Codex evidence pack
+
+Record immutable commits and observed model metadata as stages finish. Use synthetic inputs throughout.
+
+| Stage | Model used | Reasoning effort used | Commit | Artifact | Outcome |
+| --- | --- | --- | --- | --- | --- |
+| 01 Understand | GPT-6 (Codex) | Unavailable | Pending | [Stage 01](01-understand.md), [spec](../docs/SPEC.md), [guardrails](../AGENTS.md) | Stage 1 foundation and source decisions. |
+| 02 Design | Pending | Pending | Pending | [Stage 02](02-design.md) | Pending |
+| 03 Plan | Pending | Pending | Pending | [Stage 03](03-plan.md) | Pending |
+| 04 Build | Pending | Pending | Pending | [Stage 04](04-build.md) | Pending |
+| 05 Test | Pending | Pending | Pending | [Stage 05](05-test.md), [benchmark evidence](benchmarks-model-comparison.md) | Pending |
+| 06 Review | Pending | Pending | Pending | [Stage 06](06-review.md) | Pending |
+| 07 Ship | Pending | Pending | Pending | [Stage 07](07-ship.md) | Pending |
+| 08 Automate | Pending | Pending | Pending | [Stage 08](08-automate.md) | Pending |
