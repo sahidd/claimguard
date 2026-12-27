@@ -14,11 +14,11 @@ ClaimGuard is an open-source auditor for Indian indemnity hospital claims, both 
 
 ## Authority and applicability
 
-The historical catalog is Section 1, Annexure I of the 22 July 2020 master circular, `IRDAI/HLT/REG/CIR/193/07/2020`. It contains List I (68 optional-cover items), List II (room), List III (procedure), and List IV (treatment, including diagnostics where specified). This resolves the brief's reversed List II/III mapping. Capture exact item numbers, qualifiers and page references. Check the source and applicable corrigenda before release. [2020 circular](https://compfie.aparajitha.com/wp-content/uploads/2020/07/23072020_FCC_04.pdf) · [Annexure I tables](https://taxguru.in/wp-content/uploads/2020/07/Master-Circular-on-Standardization-of-Health-Insurance-Products-ANNEXURE.pdf#page=3)
+The historical catalog is Section 1, Annexure I of the 22 July 2020 master circular, `IRDAI/HLT/REG/CIR/193/07/2020`. It contains List I (68 optional-cover items), List II (room), List III (procedure), and List IV (treatment, including diagnostics where specified). This resolves the brief's reversed List II/III mapping. Capture exact item numbers, qualifiers and page references. Check the source and applicable corrigenda before release. [2020 circular](https://taxguru.in/corporate-law/master-circular-standardization-health-insurance-products.html) · [Annexure I tables](https://taxguru.in/wp-content/uploads/2020/07/Master-Circular-on-Standardization-of-Health-Insurance-Products-ANNEXURE.pdf#page=3)
 
-The 29 May 2024 master circular, `IRDAI/HLT/CIR/PRO/84/5/2024`, supersedes instruments listed in Annexure 6, including the 2020 standardization circular and the separate 11 June 2020 proportionate-deduction circular, `IRDAI/HLT/REG/CIR/151/06/2020`. The latter identifies pharmacy and consumables, implants and devices, and diagnostics in clause 4, differential billing in clause 6, and ICU in clause 7. Design must establish applicability by claim, policy version and date, including renewal, amendments and transition terms, before enabling definitive regulatory outcomes. Use historical reference findings when applicability remains unresolved. [2024 circular, Chapter III IV](https://stableinvestor.com/wp-content/uploads/2024/06/Master-Circular-Health-Insurance-29052024.pdf#page=17) · [2024 Annexure 6](https://actuariesindia.org/sites/default/files/inline-files/6.%20Annexure%20to%20Master%20Circular%20on%20Health%20Insurance%20Business%2029052024.pdf#page=43) · [2020 proportionate-deduction circular](https://gicpensioners.com/images/circulars/20200914095723-guidelines_-norms-on-proportionate-deductions.pdf#page=1)
+Default to `IRDAI-2024-05-29` for a confirmed admission on or after 29 May 2024 and `IRDAI-2020-07-22` for older admissions. Allow a 2020 override for a legacy policy schedule and record its evidence. Annexure 6 of the 2024 circular is its supersession schedule. It includes the July 2020 catalog and the separate June 2020 proportionate-deduction circular. Preserve original catalog provenance and treat edition selection as a default for research and review. Require verified policy wording, including renewal and endorsements, and applicable dates before making a regulatory assertion. [Edition and evidence rules](IRDAI-RULES.md#edition-selection-and-catalog-provenance)
 
-Check policy wording, schedule and add-ons before deciding coverage of List I items. A List II–IV match needs separately billed evidence and the relevant charging context. Account for cashless network arrangements and reimbursement policy terms. Verify package terms and pricing separately. A fixed package has no blanket exemption stated in the historical proportionate-deduction circular.
+Check policy wording, schedule and add-ons before deciding coverage of List I items. A List II–IV match needs separately billed evidence and the relevant charging context. Account for cashless network arrangements and reimbursement policy terms. Fixed-price packages are outside the app's proportionate calculation. Evaluate overlapping positive charges for unbundling and honor documented complication and add-on exceptions. Apply the evidence and authority gates before making any claim about the resulting entitlement. [Proportionate and fixed-package evidence](IRDAI-RULES.md#proportionate-room-rent-evidence)
 
 ## Workflow requirements
 
@@ -27,6 +27,8 @@ Check policy wording, schedule and add-ons before deciding coverage of List I it
 3. **Dual dispute kit.** Generate two editable drafts from user-selected findings. Letter A asks hospital billing to explain or correct duplicates, arithmetic and separate charges for List II–IV items. Letter B asks the insurer's Grievance Redressal Officer (GRO) for the clause, base, calculation and revised payment for uncited, disproportionate or miscalculated deductions. Include an escalation version for Bima Bharosa. Use exact item citations for list findings and verified clause citations where applicable. Use unresolved issues to ask for evidence. Count only unique, supported dispute amounts. Export via one-click Markdown, UTF-8 TXT or browser Print / Save as PDF. Supply personal fields only by user choice. In single-bill mode, Letter B remains an information request until settlement details are supplied. [IRDAI Bima Bharosa process](https://bimabharosa.irdai.gov.in/Home/CallCenter)
 
 ## Architecture and privacy
+
+See the [architecture design](ARCHITECTURE.md) for the dependency graph, import contracts, privacy flow and component plan.
 
 | Directory | Responsibility |
 | --- | --- |
@@ -54,13 +56,31 @@ type Id = string;
 type EvidenceRef = { documentId: Id; locator: string; excerpt?: string };
 type SourceAmount = { raw: string; paise?: Paise; source: EvidenceRef };
 type Applicability = "confirmed" | "historical" | "unknown";
+type CircularVersion = "IRDAI-2024-05-29" | "IRDAI-2020-07-22";
+type EditionSelection =
+  | { kind: "unresolved" }
+  | { kind: "admission-default"; version: CircularVersion }
+  | { kind: "manual"; version: CircularVersion }
+  | { kind: "legacy-override"; version: "IRDAI-2020-07-22"; source: EvidenceRef };
+type ListTarget =
+  | { list: "I"; subsumedInto: null }
+  | { list: "II"; subsumedInto: "room" }
+  | { list: "III"; subsumedInto: "procedure" }
+  | { list: "IV"; subsumedInto: "treatment" };
+type CatalogEntry = ListTarget & {
+  circularVersion: CircularVersion;
+  itemNumber: number;
+  officialName: string;
+  aliases: readonly string[];
+  source: { circular: string; annexure: "I"; page: number; url: string };
+};
 type ListCitation = {
   kind: "irdai-list";
   circular: string;
-  version: string;
+  circularVersion: CircularVersion;
   annexure: "I";
   list: "I" | "II" | "III" | "IV";
-  item: number;
+  itemNumber: number;
   page: number;
   sourceUrl: string;
   applicability: Applicability;
@@ -85,7 +105,8 @@ type Citation =
 
 type Category =
   | "room" | "icu" | "procedure" | "treatment" | "pharmacy" | "implant"
-  | "consumable" | "diagnostics" | "package" | "other" | "unknown";
+  | "device" | "consumable" | "diagnostics" | "package" | "ambulance"
+  | "doctor" | "surgeon" | "anesthetist" | "nursing" | "ot" | "other" | "unknown";
 
 interface LineItem {
   id: Id;
@@ -103,10 +124,19 @@ interface LineItem {
   kind: "charge" | "credit" | "included";
   taxTreatment: "included" | "added" | "none" | "unknown";
   creditForLineId?: Id;
+  isPackage?: boolean;
+  packagePeriod?: { from: IsoDate; through: IsoDate; source: EvidenceRef };
   packageLineId?: Id;
+  packageException?: {
+    packageLineId: Id;
+    kind: "excluded-complication" | "non-package-add-on";
+    source: EvidenceRef;
+  };
   staySegmentId?: Id;
   separateCharge: "yes" | "no" | "unknown";
-  pricing: "mrp" | "fixed" | "room-dependent" | "unknown";
+  pricing: "mrp" | "fixed" | "standard" | "room-dependent" | "unknown";
+  tariffLinkedToRoom?: boolean;
+  tariffEvidence?: { origin: "bill" | "tariff-schedule" | "user"; source: EvidenceRef };
   source: EvidenceRef;
 }
 
@@ -140,16 +170,22 @@ type StaySegment = {
   unit: "room" | "icu";
   from: IsoDate;
   through: IsoDate;
-  actualDailyPaise: Paise;
+  actualRoomRatePerDayPaise?: Paise;
   limit?: RoomLimit;
+  resolvedCapPerDayPaise?: Paise;
   evidence: readonly EvidenceRef[];
 };
 
 interface PolicyTerms {
   version: string;
   productUin?: string;
+  source?: EvidenceRef;
   from?: IsoDate;
   through?: IsoDate;
+  endorsements?: readonly EvidenceRef[];
+  edition: EditionSelection;
+  roomRentCapPerDayPaise?: Paise;
+  icuCapPerDayPaise?: Paise;
   claimType: "cashless" | "reimbursement" | "unknown";
   stay: readonly StaySegment[];
   proportionate?: {
@@ -197,15 +233,28 @@ interface TpaSettlement {
   }[];
 }
 
-type RuleId =
-  | "duplicate" | "invalid-quantity" | "invalid-date" | "unbundled"
-  | "bill-math" | "match-review" | "room-cap" | "proportionate"
-  | "deduction-basis" | "settlement-math" | "co-pay" | "deductible" | "sub-limit";
+type ParseConfidence = "HIGH" | "MEDIUM" | "LOW";
+type ImportResult<T> = {
+  document?: T;
+  confidence: ParseConfidence;
+  rowConfidence: readonly { source: EvidenceRef; confidence: ParseConfidence }[];
+  unparsedLines: readonly { text: string; source: EvidenceRef; reason: string }[];
+  issues: readonly { message: string; source?: EvidenceRef }[];
+};
+
+type CatalogRuleId = "CG-IRDAI-L1" | "CG-IRDAI-L2" | "CG-IRDAI-L3" | "CG-IRDAI-L4";
+type OtherRuleId =
+  | "CG-DUP-001" | "CG-MATH-001" | "CG-PROP-003" | "CG-TPA-UNCITED-001"
+  | "invalid-quantity" | "invalid-date" | "match-review" | "room-cap"
+  | "co-pay" | "deductible" | "sub-limit";
+type DisputeRecipient = "HOSPITAL" | "INSURER_GRO";
 
 type AuditFinding = {
   id: Id;
   status: "confirmed" | "review";
   severity: "info" | "warning" | "error";
+  recipient: DisputeRecipient;
+  exportable: boolean;
   message: string;
   billLineIds: readonly Id[];
   settlementEntryIds: readonly Id[];
@@ -215,10 +264,25 @@ type AuditFinding = {
   calculation?: string;
 } & (
   | {
-      rule: "catalog-optional" | "catalog-bundle";
+      rule: CatalogRuleId;
       citations: readonly [ListCitation, ...Citation[]];
     }
-  | { rule: RuleId; citations: readonly Citation[] }
+  | {
+      rule: "CG-PROP-001";
+      code: "WRONGFUL_PROPORTIONATE_DEDUCTION";
+      citations: readonly Citation[];
+    }
+  | {
+      rule: "CG-PROP-002";
+      code: "NEEDS_TARIFF_PROOF";
+      citations: readonly Citation[];
+    }
+  | {
+      rule: "CG-PKG-001";
+      code: "PACKAGE_UNBUNDLING";
+      citations: readonly Citation[];
+    }
+  | { rule: OtherRuleId; citations: readonly Citation[] }
 );
 type Balance = { billed: Paise; approved: Paise; deducted: Paise };
 
@@ -227,6 +291,7 @@ interface AuditReport {
   mode: "bill" | "settlement";
   billId: Id;
   settlementId?: Id;
+  edition: EditionSelection;
   catalogVersion: string;
   rulesVersion: string;
   findings: readonly AuditFinding[];
@@ -247,7 +312,7 @@ interface AuditReport {
 }
 
 type LetterDraft = {
-  recipient: string;
+  recipient: DisputeRecipient;
   subject: string;
   findingIds: readonly Id[];
   requestedPaise?: Paise;
@@ -260,7 +325,7 @@ interface DisputeLetters {
 }
 ```
 
-Evidence locators identify PDF pages and rows, CSV records, JSON pointers or text lines. On partial reconciliation, publish a claim-level balance only when that side's full comparable base is known. Keep inconsistent source totals in the settlement evidence and matched-only subtotals in supporting calculations. A partial or unavailable result includes its reasons.
+Evidence locators identify PDF pages and rows, CSV records, JSON pointers, text lines or local review fields. Explicit tariff values require provenance. Resolve the segment's room or ICU cap using its verified override when present, otherwise the corresponding confirmed policy cap. Only a resolved general-room cap can enable a proportionate deduction. On partial reconciliation, publish a claim-level balance only when that side's full comparable base is known. Keep inconsistent source totals in the settlement evidence and matched-only subtotals in supporting calculations. A partial or unavailable result includes its reasons.
 
 ## Deterministic rule matrix
 
@@ -270,13 +335,13 @@ Normalize first, establish provenance and match candidates, then evaluate billin
 | --- | --- | --- |
 | Catalog optional | Unique qualified List I match. Show optional-cover classification and compare with verified policy or rider. | Exact list citation and verified policy terms for a coverage conclusion. |
 | Catalog bundle | Unique qualified List II, III or IV item independently billed in applicable context. | Exact item, related room/procedure/treatment charge and proof of separate billing. Included or zero-value rows carry no disputed charge. |
-| Unbundled consumables | A positive charge overlaps a documented parent package or bundled service. | Check package inclusion and the same use. Ambiguity prompts review. |
+| Package unbundling | A separately billed List II–IV item or a surgeon, OT or room charge overlaps a package. | Check package period or parent link, same encounter and documented exclusions or add-ons. Confirm inclusion before asserting duplicate billing. |
 | Duplicate | Group on normalized identity, date or encounter, quantity, unit, amount and kind. | Same source row imported twice is an import issue. Distinct administrations, lots or shifts can be legitimate. Confirm duplicates only with same-charge evidence. |
 | Invalid quantity or date | Flag invalid calendars, nonpositive charge quantities paired with positive totals, and discharge before admission. | Carry original values. Review implausible quantities and service dates outside admission. Permit fractional units, documented corrections and policy-supported pre/post care. |
 | Bill arithmetic | Compare row extensions and invoice totals using declared tax, discount and rounding conventions. | Keep line and header tax distinct, and apply discounts once. Ask for clarification when an amount's scope is unknown. |
 | Matching | Compare explicit or confirmed line/group associations. Validate allocation totals. | Leave many-to-many groups unresolved when allocations are unavailable. Preserve unmatched lines and outstanding amounts. |
 | Room or ICU cap | Compare a segment's room charge with its verified direct cap. | Verify the room category, duration and applicable rate. Check a distinct ICU cap independently of any room-rent ratio. |
-| Proportionate | Apply only on an over-cap stay segment with an applicable verified clause and proven room-category differential pricing for the line. Flag an applied deduction on an established exemption or room-independent price. | Check pharmacy/medicines, implants/stents, consumables including MRP, diagnostics and ICU against applicable authority. Verify fixed package tariff terms. Review unknown segment, tariff or policy basis. |
+| Proportionate | Calculate only on an over-cap room segment with a verified policy clause and explicit room-linked pricing. Flag a reported cut on a known exclusion immediately at high severity. An eligible candidate with unknown linkage produces `NEEDS_TARIFF_PROOF`. | The app excludes pharmacy, implants/devices, MRP consumables, standard non-room-linked diagnostics, ambulance, fixed packages and ICU. Require verified authority to assert a breach. |
 | Uncited deduction | A positive disallowance lacks a verifiable applicable policy clause or regulatory basis. | Preserve the reported rationale. Distinguish absent, unverified and conflicting citations. |
 | Settlement arithmetic | Compare approval and summed deductions with billed on the same base and scope. | Preserve inconsistent and out-of-range reported values. Separate deposits, prior payments and other transfers from approval math. |
 | Co-pay, sub-limit and deductible | Apply confirmed steps in policy order. Compare each stated deduction and its base, scope and rate or remaining cap. | A sub-limit deducts the excess over remaining allowance, a deductible consumes its remaining balance and a co-pay takes the verified share of its specified base. Unknown sequence or terms prevent a definitive recomputation. |
@@ -286,7 +351,7 @@ Normalize first, establish provenance and match candidates, then evaluate billin
 - Parse Indian INR grouping, currency symbols and decimals exactly. Preserve raw signed discounts, credits and adjustment rows. Use a positive magnitude with a direction for normalized credits. Apply only confirmed allocations and flag credits that exceed their base.
 - For every computed row, group and whole-claim balance require `0 <= deduction <= billed`, `0 <= approved <= billed`, and `approved + deducted === billed`. On that base payable equals approved. Apply each valid deduction at most once and cap it to the remaining base. An inconsistency in source amounts is a finding, and those source amounts stay outside computed balances.
 - Use checked integer paise and exact rational intermediates (for example bigint). Validate basis points between 0 and 10,000. Default to half-up at the completed line extension and per deduction step when a source specifies no alternative. Compute the other side of a split by subtraction. Allocate rounding residuals with a stable largest-remainder ordering when line allocations must sum to a group amount. Surface an unexplained discrepancy and apply only documented source tolerances.
-- Use `min(eligibleDaily, actualDaily) / actualDaily` as the payable fraction only when both rates are verified and the actual denominator is positive. Compute the proportionate deduction against the verified eligible line base and retain the complement. Split a room transfer only with evidence of timing or allocation. Example on the historical formula when applicable. With eligible ₹4,000/day, actual ₹5,000/day, and a ₹10,001 eligible line, the ratio yields ₹8,000.80 approved and ₹2,000.20 deducted.
+- Use `roomRentCapPerDayPaise / actualRoomRatePerDayPaise` as the payable fraction only when both rates are verified and actual exceeds the applicable room cap. Apply it to the verified eligible line base and retain the complement as the deduction. Split a room transfer only with evidence of timing or allocation. A ₹4,000/day cap and ₹5,000/day actual rate on a ₹10,001 eligible line yield ₹8,000.80 approved and ₹2,000.20 deducted.
 - Compute declared tax and discounts in the recorded order, respecting all-inclusive prices. The audit checks arithmetic for declared GST entries. Unknown coverage bases, implied tax treatment and contradictory amounts require review before issuing a corrected claim total.
 
 ## Codex lifecycle
