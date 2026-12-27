@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo",
+    "types": []
+  },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "references": [
+    {
+      "path": "../packages/irdai-catalog"
+    },
+    {
+      "path": "../packages/bill-parser"
+    },
+    {
+      "path": "../packages/policy-engine"
+    },
+    {
+      "path": "../packages/dispute-kit"
+    }
+  ],
+  "extends": "../tsconfig.base.json"
+}

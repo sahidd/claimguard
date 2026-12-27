@@ -1,0 +1,26 @@
+{
+  "name": "@claimguard/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@claimguard/bill-parser": "0.1.0",
+    "@claimguard/dispute-kit": "0.1.0",
+    "@claimguard/irdai-catalog": "0.1.0",
+    "@claimguard/policy-engine": "0.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "types": "./src/App.tsx",
+  "main": "./src/App.tsx",
+  "exports": {
+    ".": {
+      "types": "./src/App.tsx",
+      "import": "./src/App.tsx"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@claimguard/bill-parser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@claimguard/irdai-catalog": "0.1.0"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts"
+}
