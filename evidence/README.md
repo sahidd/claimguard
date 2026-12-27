@@ -4,7 +4,7 @@ Record immutable commits and observed model metadata as stages finish. Use synth
 
 | Stage | Model used | Reasoning effort used | Commit | Artifact | Outcome |
 | --- | --- | --- | --- | --- | --- |
-| 01 Understand | GPT-6 (Codex) | Unavailable | Pending | [Stage 01](01-understand.md), [spec](../docs/SPEC.md), [guardrails](../AGENTS.md) | Stage 1 foundation and source decisions. |
+| 01 Understand | GPT-6 (Codex) | Unavailable | 6a7975a3ec432a79ced82ba4589391d39c722a1d | [Stage 01](01-understand.md), [spec](../docs/SPEC.md), [guardrails](../AGENTS.md) | Stage 1 foundation and source decisions. |
 | 02 Design | Pending | Pending | Pending | [Stage 02](02-design.md) | Pending |
 | 03 Plan | Pending | Pending | Pending | [Stage 03](03-plan.md) | Pending |
 | 04 Build | Pending | Pending | Pending | [Stage 04](04-build.md) | Pending |
