@@ -19,3 +19,25 @@ Status in progress. [Stage 4 milestones](../docs/PLAN.md#stage-4-build)
 - `tsc --project packages/bill-parser/tsconfig.json --listFilesOnly` and the source import check found no DOM, React or Node dependencies. `npm run verify` exited 0. Strict typechecking passed, Vitest passed 135 tests across nine files, including fast-check properties for money round trips and rejected rows, and Vite 6.4.6 built the web scaffold (28 modules). The browser adapters were exercised separately from the scaffold.
 - Synthetic examples use six TPA and insurer names across several common layouts. Vendor-specific templates remain unverified. Image-only scans need pasted text or transcription. M4.3 owns reconciliation and M4.5 connects file selection and review screens.
 - Implementation commit 2a160a69dc2a2c40100036a979d629f8ac62e55b.
+
+## M4.3 Policy engine and reconciliation
+
+The user selected `gpt-6.3-astra` with High reasoning effort for financial invariants, exact allocation, conflicting evidence and rule precedence. The runtime identifies GPT-6 Codex. Its exact alias and reasoning effort are unavailable for independent verification.
+
+Both public audits use the same billing checks. Settlement mode adds ID, composite and confirmed group matching, itemized deductions and claim-level reconciliation. [Audit API and accounting scope](../docs/SPEC.md#m43-audit-api-and-accounting-scope) · [Rule matrix](../docs/IRDAI-RULES.md#rule-matrix-and-routing)
+
+| Rules | Checks exercised |
+| --- | --- |
+| `CG-DUP-001`, `CG-MATH-001` | Duplicate review and confirmed corrections, repeated imports, extensions, credits, GST, invoice totals, settlement balances and scoped policy steps. |
+| `CG-IRDAI-L1`, `CG-IRDAI-L2`, `CG-IRDAI-L3`, `CG-IRDAI-L4` | Dashboard classification, rider conflicts, repeated exclusions and separate charges in room, procedure and treatment contexts. Both edition defaults retain registry item provenance. |
+| `CG-PKG-001` | Inclusive periods, explicit linkage, schedule proof, documented exceptions and overlapping duplicate evidence. |
+| `CG-PROP-001`, `CG-PROP-002`, `CG-PROP-003` | Exemptions precede tariff review and numeric comparisons. Separate room and ICU caps, ambiguous transfers, missing terms and exact half-up ratios have synthetic coverage. |
+| `CG-TPA-UNCITED-001` | Absent, conflicting and unverified citations are distinct from applicable verified clauses. |
+
+The [June 2020 norms, clauses 4, 6 and 7](https://gicpensioners.com/images/circulars/20200914095723-guidelines_-norms-on-proportionate-deductions.pdf#page=1), [2024 Annexure 6, entry 19](https://actuariesindia.org/sites/default/files/inline-files/6.%20Annexure%20to%20Master%20Circular%20on%20Health%20Insurance%20Business%2029052024.pdf#page=44) and [2024 Chapter I paragraph 17(b)](https://stableinvestor.com/wp-content/uploads/2024/06/Master-Circular-Health-Insurance-29052024.pdf#page=9) were checked against the source documents. The caller supplies applicability evidence. A profile selection alone cannot establish a breach.
+
+- `assertAuditInvariants` checks every returned report for safe nonnegative numbers, balanced lines and summaries, exact step allocation, same-base recovery bounds and registry-backed citations. Partial results omit unsupported recovery amounts.
+- `npm test -- packages/policy-engine` passed 42 tests in four files, comprising 40 unit and smoke cases and two fast-check properties. Seed 43117 ran 750 mixed valid and contradictory scenarios across both modes, including byte-for-byte repeatability. Seed 43118 ran 500 complete comparisons against an independent payable and recovery calculation. All 1,250 generated cases passed. These runs sample the input space and do not constitute an exhaustive proof.
+- `npm run verify` exited 0 on Node 24.19.0 and npm 11.17.0. Strict TypeScript passed, Vitest passed 176 tests in 12 files (171 unit or smoke tests and five property tests), and Vite 6.4.6 built 28 modules. The engine TypeScript file list and import scan covered eight source files and found no DOM, React, Node or network dependencies. `git diff --cached --check` passed.
+- Remaining limits include unallocated invoice adjustments and mixed settlement groups without evidence of the split. These need review before a recovery estimate. Golden fixtures and independent review remain scheduled for Stages 5 and 6.
+- Implementation commit recorded in the follow-up evidence commit.
