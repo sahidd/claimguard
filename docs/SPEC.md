@@ -327,6 +327,17 @@ interface DisputeLetters {
 
 Evidence locators identify PDF pages and rows, CSV records, JSON pointers, text lines or local review fields. Explicit tariff values require provenance. Resolve the segment's room or ICU cap using its verified override when present, otherwise the corresponding confirmed policy cap. Only a resolved general-room cap can enable a proportionate deduction. On partial reconciliation, publish a claim-level balance only when that side's full comparable base is known. Keep inconsistent source totals in the settlement evidence and matched-only subtotals in supporting calculations. A partial or unavailable result includes its reasons.
 
+### M4.2 import contracts
+
+`parseHospitalBill` and `parseTpaSettlement` accept JSON objects, arrays, JSON text, delimited tables and pasted text. Their `Text` variants also accept individual lines or pages shaped as `{ page, lines }`. The web adapters decode UTF-8 files up to 5 MiB and extract PDF text locally up to 20 MiB and 150 pages. Empty pages require transcription or pasted OCR text.
+
+Both return an `ImportResult` with a normalized `document`, row confidence, issues, numbered `unparsedLines` and `structuralLines` for recognized non-item evidence. Locations use one-based lines or page and line numbers, and JSON pointers for structured input. Explicit columns start at HIGH confidence. Inferred layouts use MEDIUM. Rejected rows and unresolved issues lower the overall result to LOW.
+
+Money columns use rupees unless named with a `Paise` suffix. Use decimal strings for exact monetary values in JavaScript objects. The parser reads decimal tokens directly from JSON text. Credits carry nonnegative magnitudes and preserve their source signs. Invalid amounts require review. No missing monetary field defaults to zero.
+
+- `ParsedBill` extends `Bill` with patient and claim references, room category and daily rate, summary amounts and `declaredTotalPaise`. Net payable takes precedence over grand, ordinary and gross totals. Subtotals, discounts and taxes stay outside charge rows. Each parsed row carries confidence, `amountPaise` and all matching catalog candidates. Policy applicability remains unresolved.
+- `ParsedTpaSettlement` extends `TpaSettlement` with entry confidence and reported billed, approved and deducted paise where available. A single deduction exposes its reason, category and any reported clause. Multiple deductions retain their own source amounts, reasons and citations. Reconciliation and citation verification occur downstream.
+
 ## Deterministic rule matrix
 
 Normalize first, establish provenance and match candidates, then evaluate billing and catalog findings, and finally reconcile and apply eligible settlement rules. Deduplicate findings by rule and source identity. Where rules overlap, the same paise can appear in multiple finding traces and only once in a reconciled dispute total.
