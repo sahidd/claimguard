@@ -30,7 +30,9 @@ function run(ctx: Audit): EngineReport {
     billId: ctx.bill.id, ...(ctx.settlement && { settlementId: ctx.settlement.id }),
     policy: { version, ...(productUin && { productUin }), ...(from && { from }), ...(through && { through }),
       ...(source && { source }), ...(endorsements && { endorsements }) },
-    edition: ctx.edition, catalogVersion: "IRDAI-2020-07-22", rulesVersion: "1.0.0",
+    edition: ctx.edition,
+    catalogVersion: ctx.edition.kind === "unresolved" ? ctx.edition.kind : ctx.edition.version,
+    rulesVersion: "1.0.0",
     lines, findings: ctx.findings, matches: ctx.matches, observedEntries: ctx.observedEntries,
     reconciliation: !expected && !observed ? { status: "unavailable", reasons } : {
       status: complete ? "complete" : "partial", reasons, ...(expected && { expected }), ...(observed && { observed }),

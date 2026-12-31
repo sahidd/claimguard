@@ -9,12 +9,14 @@ it("classifies List I on the dashboard only, with the original source across bot
   for (const [admission, version] of [["2024-05-28", "IRDAI-2020-07-22"], ["2024-05-29", "IRDAI-2024-05-29"]] as const) {
     const result = audit({ ...b, admission: admission as IsoDate });
     expect(result.edition).toEqual({ kind: "admission-default", version });
+    expect(result.catalogVersion).toBe(version);
     expect(result.findings).toMatchObject([{ rule: "CG-IRDAI-L1", exportable: false, severity: "info",
       citations: [{ kind: "irdai-list", list: "I", itemNumber: 56, circularVersion: "IRDAI-2020-07-22",
         applicability: admission === "2024-05-29" ? "historical" : "unknown" }] }]);
   }
   const edition = { kind: "legacy-override", version: "IRDAI-2020-07-22", source: ref } as const;
   expect(audit(b, terms, { edition }).edition).toEqual(edition);
+  expect(audit(b, terms, { edition }).catalogVersion).toBe(edition.version);
   expect(audit({ ...b, admission: "2025-02-30" as IsoDate }).edition.kind).toBe("unresolved");
   expect(audit(bill(line("1", "consumable", 5, "Cotton roll / gauze swab"))).findings).toEqual([]);
 });
