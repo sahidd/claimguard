@@ -51,7 +51,7 @@ export function DocumentInput({ label, initialText = "", onImport }: {
       }} />
     </label>
     <p className="muted">PDF up to 20 MiB and 150 pages. UTF-8 text files up to 5 MiB.</p>
-    <label>Paste {label.toLowerCase()} or OCR text<textarea rows={4} value={text} onChange={event => setText(event.target.value)} /></label>
+    <label>Paste {label.toLowerCase()} or OCR text<textarea autoComplete="off" rows={4} value={text} onChange={event => setText(event.target.value)} /></label>
     <button type="button" onClick={paste}>Import {label.toLowerCase()} text</button>
     {status && <p role="status">{status}</p>}
     {error && <p role="alert">{error}</p>}
