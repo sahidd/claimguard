@@ -22,7 +22,7 @@ flowchart TD
   Bench --> Catalog
 ```
 
-Packages publish explicit entry points. Catalog owns the source registry and aliases, parser owns normalized import contracts, engine owns policy inputs and audit outputs, and dispute-kit owns letter drafts and text renderers. Packages use deterministic TypeScript with standard ECMAScript APIs. DOM, React, Node runtime APIs, filesystem, network, browser storage, and PDF imports are forbidden in packages, including type-only DOM and React imports. The web app owns environment adapters. Benchmarks are a leaf consumer with synthetic fixtures and may drive the app from outside the package graph. Stage 3 will plan checks for import boundaries and cycles.
+Packages publish explicit entry points. Catalog owns the source registry and aliases, parser owns normalized import contracts, engine owns policy inputs and audit outputs, and dispute-kit owns letter drafts and text renderers. Packages use deterministic TypeScript with standard ECMAScript APIs. DOM, React, Node runtime APIs, filesystem, network, browser storage, and PDF imports are forbidden in packages, including type-only DOM and React imports. The web app owns environment adapters. Benchmarks are a leaf consumer with synthetic fixtures and may drive the app from outside the package graph. The architecture tests in npm run verify check the workspace manifests, source imports, public package entry points and cycles.
 
 ## Single-bill data flow
 

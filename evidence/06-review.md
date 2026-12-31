@@ -1,7 +1,51 @@
 # 06 Review
 
-Status pending.
+## M6.1 independent pre-release review
 
-Record independent findings, fixes and verification.
+**Verdict · NO-GO for publishing the current Git history.** The app passed the local Pages readiness checks. The publication gate remains open because older reachable commits contain unredacted benchmark session identifiers and contributor email metadata. The working tree no longer contains session values. The release review preserved the original commits so earlier evidence remains verifiable. M7.1 can proceed with a separately verified publication history or snapshot that omits the private metadata.
 
-Model, reasoning effort, commit, artifacts and outcomes pending.
+Requested configuration was `gpt-6.3-astra` with High reasoning effort for independent review of authority, arithmetic, privacy and release risk. GPT-6 Codex carried out the review. The resumed session exposed `gpt-6.2-sol`. The exact model before resumption and the effective reasoning effort are unavailable.
+
+Reviewed baseline `cd4125f`. On Node 24.19.0 and npm 11.17.0, `npm ci` and `npm run verify` exited 0 with 239 tests in 18 files. All checks used public sources and synthetic documents.
+
+### Checklist
+
+| # | Review area | Status | Evidence and disposition |
+| --- | --- | --- | --- |
+| 1 | Catalog and applicability | FIXED | Compared all 146 names, list/item pairs, printed pages and PDF offsets against the stored Annexure I, with 68/37/23/18 rows on printed pages 26–31. Checked all 146 citations in both lookup profiles. The 2024 profile cites those same 2020 entries as historical. M5.1 ambiguity `322d636` uses List II item 34 on p. 29 and List IV item 1 on p. 30. Confirmed the 28/29 May boundary and legacy basis rules. `323b912` preserves conflicting admission evidence and gates paragraph 17(b) against dates and the verified policy period. The 2024 circular, June 2020 norms and corrigendum have official links. The July 2020 Annexure mirror remains documented below. |
+| 2 | Arithmetic and invariants | FIXED | Checked exact paise and half-up fractions, complementary approved/deducted amounts, related tariff bases, separate ICU limit, eligible and exempt expense classes, scoped steps, largest-remainder allocation and dispute caps. At a 4,000/5,000 ratio on 1,000,100 paise, approval is 800,080 and the difference is 200,020. A one-paise eligible base at one-half rounds payable to one. Cases 06–09 and 11–18 exercise the ratio, exemptions, count-once corrections, credits, GST and ordered adjustments. `dd318f4` withholds a correction when added tax is missing. `03d4226` explains whole-claim scope, order and running bases at the confirmation control. |
+| 3 | Dispute letters | FIXED | `f8b5a18` suppresses expected amounts and affirmative claims for review-only issues and limits single-bill insurer drafts to information requests. Tests cover hospital/GRO routing, historical list labelling, unique supported amounts and no recovery on partial comparison. Escalation text is conditional, leaves eligibility open and specifies no invented deadline. |
+| 4 | Untrusted imports | FIXED | `ee5c1d0` rejects duplicate JSON keys, including escaped spellings, avoids repeated whitespace matching in money fields and tests malformed JSON/CSV and hostile nested fields. The renderer escapes imported HTML and Markdown. No `dangerouslySetInnerHTML` or PDF viewer is used. Edge rejected malformed UTF-8 and PDF, 5 MiB + 1 text, 20 MiB + 1 PDF and 151 pages. Synthetic PDF open actions and URI annotations produced no dialogs, links or requests. |
+| 5 | Privacy and zero egress | FIXED | `96c0568` disables browser text assistance where the app can request it. Static output has `connect-src 'none'`, local assets, a bundled blob worker and no analytics, remote font or CDN reference. Edge observed zero HTTP requests after initial load and no app CSP violations. Local/session storage, IndexedDB, Cache Storage and service-worker registrations were empty. Worker/export URL tracking and the clear-session UI confirmed cleanup. |
+| 6 | Accessibility | FIXED | `03d4226` wraps imported long IDs, restores focus on returning to the start and links policy scope instructions to the checkbox. Both workflows ran using keyboard input at 360 px from start through import, validation, review, audit, draft download and reset. Verified visible focus, labelled controls, alert for empty input, sampled text contrast at or above 4.5:1, no page overflow and active-letter print isolation. |
+| 7 | Dependencies and architecture | PASS | `1a28fff` brings exact manifest/source import checks and cycle tests into `npm run verify`. Domain builds use ES2022 and no ambient Node or DOM types. The web dependencies and benchmark-only tooling match the documented graph. MIT license verified. `npm audit --omit=dev` reported zero vulnerabilities. |
+| 7 | Tracked data and history | BLOCKER | Scanned fixtures, samples, benchmark results and reachable historical blobs for credential, identifier, email and machine-path patterns. Found no real claim documents or credential matches. Checked the apparent identity match against the synthetic settlement amounts and apparent path matches against the Bima Bharosa URL. Git author/committer metadata contains an ordinary contributor email. Older benchmark blobs still contain raw session IDs. Public release of this ancestry fails the requested history privacy check. |
+| 8 | Benchmark results | FIXED | `c821a41` removes only the 24 session identifiers from tracked logs and redacts those fields in future runner output. No credentials, account identifiers or machine-local paths were found in the published result tree. Compared each redacted log to its original and reproduced the full stored score report. Frozen prompts belong to `d7a40cb`, before these documentation edits. |
+| 9 | GitHub Pages readiness | PASS | Clean compiler outputs and lockfile install, relative Vite build, static dist check and production preview at `http://127.0.0.1:4177/claimguard/` passed. Both workflows and exports worked after disconnect, including the first PDF import. Live deploy and smoke tests belong to M7.1. Publication remains gated by item 7. |
+
+Primary sources checked for this review include the health insurance master circular and its English annexure, the June 2020 norms, the August corrigendum and the official grievance routes. [IRDAI 2024 circular and annexures](https://irdai.gov.in/document-detail?documentId=4942918) · [IRDAI June 2020 norms](https://irdai.gov.in/document-detail?documentId=394680) · [IRDAI August 2020 corrigendum](https://irdai.gov.in/document-detail?documentId=395343) · [Bima Bharosa](https://bimabharosa.irdai.gov.in/Home/CallCenter) · [Insurance Ombudsman eligibility](https://www.cioins.co.in/Complaint)
+
+### Issues and fix commits
+
+| Severity | Root cause | Resolution and verification | Fix |
+| --- | --- | --- | --- |
+| High | Admission metadata used the last valid value and a manual profile could bypass date checks for paragraph 17(b). | Resolve neither conflicting admission date automatically. Check dates and in-term policy before citing 17(b). 241 tests passed. | `323b912` |
+| High | Added tax omitted from a line became zero during extension checking. | Require the explicit tax amount. A missing value enters review, while a stated zero remains valid. 242 tests passed. | `dd318f4` |
+| High | Letter templates reused declarative review messages and grievance copy in bill-only mode. | Use evidence requests and suppress review-only expected amounts. Update the single-bill letter golden because the specification requires an information request before settlement. Recipient, findings and amounts stayed the same, and all 20 paired goldens stayed unchanged. 243 tests passed. | `f8b5a18` |
+| Medium | JSON decoding silently discarded earlier duplicate keys and spaced malformed money could trigger repeated matching. | Reject duplicate keys and normalize whitespace before money parsing. Seed 61001 passed 250 generated cases. 245 tests passed. | `ee5c1d0` |
+| Medium | No automated import or cycle gate covered the whole workspace. | Test workspace runtime manifests, source edges, public entry points and cycles in `verify`. 247 tests passed. | `1a28fff` |
+| Medium | CLI logs retained session identifiers unrelated to scoring. | Redact values in all 24 working-tree logs and in the runner. Scorer output matched the stored report. 248 tests passed. Historical copies remain a publication blocker. | `c821a41` |
+| Medium | Text fields inherited browser text assistance and the preview checks did not exercise malformed and oversized inputs. | Disable these features in document/draft fields. Cover limits, PDF actions, local storage and object URLs in production preview. 248 tests and the Edge preview passed. | `96c0568` |
+| Medium | Long imported IDs could overflow at mobile widths, returning to start lost focus and confirmation wording omitted the calculation base. | Wrap labels and action buttons, return focus to the start and explain the exact supported policy scope. 248 tests and both keyboard preview flows passed. | `03d4226` |
+
+### Accepted risks
+
+| Status | Limit | Reason |
+| --- | --- | --- |
+| ACCEPTED-RISK | July 2020 Annexure I needs a verified first-party download. | The compared mirror provides the complete six numbered-list pages. The official 2024 supersession schedule and 2020 corrigendum corroborate the instrument identity. Historical and unknown applicability remain visible. [Stored annexure](https://taxguru.in/wp-content/uploads/2020/07/Master-Circular-on-Standardization-of-Health-Insurance-Products-ANNEXURE.pdf#page=1) |
+| ACCEPTED-RISK | The browser policy form covers the displayed whole-claim sequence and remaining bases. | Other scopes and orders require leaving terms unconfirmed. The engine has scoped-step coverage. Browser support for complex transfers, policies and scanned pages still depends on reviewed inputs or transcription. |
+| ACCEPTED-RISK | Browser testing used Edge and synthetic documents. | Keyboard, contrast samples and print CSS passed. Full assistive-technology and browser coverage, adversarial PDF resource exhaustion and browser-extension behavior remain outside the checks. |
+
+### Final verification
+
+Cleaned TypeScript build outputs, then ran `npm ci`, `npm run verify`, `npm audit --omit=dev` and the Edge production preview script at the lowercase Pages subpath. All exited 0. Final `verify` covered strict TypeScript, 248 tests in 21 files, including eight properties and all 20 paired goldens, the 61-module Vite production build, and the dist privacy check. Reviewed staged diffs and ran `git diff --cached --check` for each commit. Review code and test results are based on `03d4226` plus the accompanying specification and evidence edits. No remote was configured.

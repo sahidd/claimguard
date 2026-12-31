@@ -14,7 +14,7 @@ ClaimGuard is an open-source auditor for Indian indemnity hospital claims, both 
 
 ## Authority and applicability
 
-The historical catalog is Section 1, Annexure I of the 22 July 2020 master circular, `IRDAI/HLT/REG/CIR/193/07/2020`. It contains List I (68 optional-cover items), List II (room), List III (procedure), and List IV (treatment, including diagnostics where specified). This resolves the brief's reversed List II/III mapping. Capture exact item numbers, qualifiers and page references. Check the source and applicable corrigenda before release. [2020 circular](https://taxguru.in/corporate-law/master-circular-standardization-health-insurance-products.html) · [Annexure I tables](https://taxguru.in/wp-content/uploads/2020/07/Master-Circular-on-Standardization-of-Health-Insurance-Products-ANNEXURE.pdf#page=3)
+The historical catalog is Section 1, Annexure I of the 22 July 2020 master circular, `IRDAI/HLT/REG/CIR/193/07/2020`. It contains List I (68 optional-cover items), List II (room), List III (procedure), and List IV (treatment, including diagnostics where specified). This resolves the brief's reversed List II/III mapping. Capture exact item numbers, qualifiers and page references. Check the source and applicable corrigenda before release. [2020 circular mirror](https://taxguru.in/corporate-law/master-circular-standardization-health-insurance-products.html) · [Annexure I tables](https://taxguru.in/wp-content/uploads/2020/07/Master-Circular-on-Standardization-of-Health-Insurance-Products-ANNEXURE.pdf#page=3)
 
 Default to `IRDAI-2024-05-29` for a confirmed admission on or after 29 May 2024 and `IRDAI-2020-07-22` for older admissions. Allow a 2020 override for a legacy policy schedule and record its evidence. Annexure 6 of the 2024 circular is its supersession schedule. It includes the July 2020 catalog and the separate June 2020 proportionate-deduction circular. Preserve original catalog provenance and treat edition selection as a default for research and review. Require verified policy wording, including renewal and endorsements, and applicable dates before making a regulatory assertion. [Edition and evidence rules](IRDAI-RULES.md#edition-selection-and-catalog-provenance)
 
@@ -358,11 +358,17 @@ The renderer counts each supported charge once using the engine's finding-level 
 
 The audit edition and the original citation version appear separately. A numbered citation from a different edition appears as a historical reference. This preserves the exact registry citation, including its URL, without asserting current applicability. The insurer draft includes escalation routes without day counts. Both formats share the same content, with imported text neutralised before rendering.
 
+In review sections, ask for corroborating evidence and show reported figures. Expected amounts and priced corrections require a confirmed finding. In single-bill mode the insurer draft asks for settlement information. Escalation wording is reserved for settlement drafts.
+
 ### M4.5 browser workflow
 
-The app imports local documents or synthetic samples in either mode. Review exposes source rows, unresolved fragments, overrides for dates and charges, and settlement mappings. The policy form covers one reviewed general-room stay and a separate ICU cap. It accepts a daily room amount, a percentage of sum insured, a verified room-category allowance, or an uncapped stay. Whole-claim adjustments follow the order displayed in the form. Leave terms unconfirmed when the documented order or scope differs.
+The app imports local documents or synthetic samples in either mode. Review exposes source rows, unresolved fragments, overrides for dates and charges, and settlement mappings. The policy form covers one reviewed general-room stay and a separate ICU cap. It accepts a daily room amount, a percentage of sum insured, a verified room-category allowance, or an uncapped stay. Whole-claim adjustments use the remaining balance in the displayed order of deductible, sub-limit and co-pay. Leave terms unconfirmed when the documented order, scope or base differs.
 
 The production app preloads all audit code and embeds PDF.js worker source in the application bundle. A blob worker reads PDF text only, including when the device disconnects after the app loads. The production CSP denies connections and limits scripts and styles to the app origin. Session clearing drops imports, results and draft edits, cancels pending reads and revokes local download URLs. Printing exposes only the chosen letter. The Bima Bharosa variant wraps the generated GRO draft with an escalation request.
+
+### M6.1 review changes
+
+Conflicting or invalid imported admission dates leave the default edition unresolved. Refer to the 2024 disallowance clause only with explicit applicability evidence and a consistent date and policy period. A line marked as having added tax requires an explicit tax amount before pricing a correction. Text imports reject duplicate JSON keys. The browser asks to disable translation, spellcheck and autocomplete on document and draft text and keeps session data in memory. [Independent review evidence](../evidence/06-review.md)
 
 ### M5.1 reviewed synthetic cases
 
