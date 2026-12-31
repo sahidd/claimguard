@@ -1,5 +1,7 @@
 # Codex evidence pack
 
+Public history was rewritten in M7.1 to remove benchmark session IDs and personal email; hashes cited in evidence files are pre-rewrite; see [evidence/commit-map.md](commit-map.md).
+
 Record immutable commits and observed model metadata as stages finish. Use synthetic inputs throughout.
 
 | Stage | Model used | Reasoning effort used | Commit | Artifact | Outcome |
