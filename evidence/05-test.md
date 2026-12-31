@@ -2,7 +2,7 @@
 
 ## M5.1 · Synthetic paired audits
 
-M5.1 is complete on main. M5.2 remains pending. The [fixture corpus](../benchmarks/fixtures/cases/) and [golden runner](../benchmarks/test/golden.test.ts) live in the existing private benchmark workspace, outside all production dependencies.
+M5.1 is complete on main. The [fixture corpus](../benchmarks/fixtures/cases/) and [golden runner](../benchmarks/test/golden.test.ts) live in the private benchmark workspace, outside production dependencies.
 
 The requested configuration was `gpt-6.3-astra` with High reasoning effort for independent arithmetic, ambiguous authority and adversarial inputs. The session identified GPT-6 (Codex). The exact runtime alias and effort were unavailable for independent verification. One author derived and reviewed the cases. Independent human review remains open.
 
@@ -75,6 +75,8 @@ Node 24.19.0 and npm 11.17.0 used the existing installation. The starting `npm r
 
 The last three seeds pin previously unseeded tests at their original run count. The property run checks every perturbed audit against the same gold. Cases 02, 10 and 18 also passed through the React import and review flow in jsdom, including the Bima Bharosa variant. Case 20 starts from extracted page text. The separate production test `node apps/web/scripts/check-preview.mjs http://127.0.0.1:4177/ClaimGuard/` used a local Vite preview and headless Edge. Keyboard focus, narrow layout, offline PDF import, blank-page fallback, audit, TXT download, print isolation and clearing passed. No HTTP requests after load, CSP violations or storage entries were observed. The preview was stopped.
 
-### M5.2 handoff
+## M5.2 · Model and reasoning-effort benchmark
 
-Use `5860a44` as the tested deterministic reference. Freeze fixture order and supply only bill, settlement and policy inputs to benchmark candidates. Keep expected files, derivation notes and this evidence outside candidate prompts. The [model comparison](benchmarks-model-comparison.md) has not run. No model scores, timings or costs are inferred here.
+M5.2 is complete. The frozen harness at `d7a40cb` ran the six-case subset across four requested model and effort configurations, using one pass and 24 fresh Codex CLI sessions. Run artifacts are at `92b04c3`. The deterministic baseline matched all six cases. Eight candidate cases failed a financial or authority gate, and zero showed tool use or declared data egress. The effective CLI model and effort and monetary cost were unavailable. [Comparison, limitations and verification](benchmarks-model-comparison.md)
+
+Stage 5 is ready for the [M6.1 independent review](06-review.md). The independent appraisal of authority, accounting, privacy and usability remains open.
