@@ -13,6 +13,6 @@ describe("IRDAI catalog workspace", () => {
       source: { circular: "test", annexure: "I", page: 1, url: "https://example.invalid" },
     } satisfies CatalogEntry;
 
-    expect(entry.subsumedInto).toBe("room");
+    expect(entry.subsumedInto).toBe("procedure");
   });
 });
