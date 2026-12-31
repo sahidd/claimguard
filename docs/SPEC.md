@@ -417,6 +417,8 @@ Normalize first, establish provenance and match candidates, then evaluate billin
 | 7 Ship | Build with the repository Pages base path, deploy, verify live import/export and offline use after load, and tag a release. |
 | 8 Automate | Gate pull requests, automate Pages builds and schedule reference review using public material and synthetic fixtures. |
 
+Pull requests and pushes to main run typechecking, tests (including architecture and package boundaries), production build and privacy checks, a production dependency audit, and the synthetic browser preview. Pages uses the same verification before deploying its built artifact. A separate weekly workflow hashes the cited regulatory PDFs and opens or updates a maintainer review issue on a mismatch or fetch failure. The watcher uses public reference documents and leaves catalog and baseline updates to reviewed pull requests.
+
 ## Model and reasoning-effort benchmark
 
 Build 20 synthetic hospital-bill/settlement pairs with independently reviewed gold outcomes at row and claim level. Include Indian formatting, multi-page extraction, dates and quantities, ambiguous aliases, legitimate repeats, packages, MRP, room transfers, ICU, credits, GST, missing clauses and mixed deductions. Include clean controls and cases requiring abstention. Keep expected labels out of candidate prompts.
