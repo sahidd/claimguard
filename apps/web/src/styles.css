@@ -51,8 +51,11 @@ a { color: #075750; }
 .row-actions > button { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 details { margin-block: .65rem; }
 summary { cursor: pointer; font-weight: 650; padding-block: .35rem; }
-.sample { margin-block: .7rem; }
-.sample p { margin-top: .4rem; }
+.sample-picker { background: #e7f3ed; border-top: .3rem solid var(--accent); }
+.sample-picker h2 { margin-top: 0; }
+.sample { min-width: 0; }
+.sample p { margin-block: .5rem 0; }
+.sample .row-actions { column-gap: 1rem; }
 .muted { color: var(--muted); }
 .notice { border-left: 4px solid var(--accent); padding: .7rem 1rem; background: #e7f3ed; }
 [role="alert"] { color: #852a1d; margin-top: .65rem; }

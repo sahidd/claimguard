@@ -2,8 +2,11 @@ import { selectCircularVersion } from "@claimguard/irdai-catalog";
 import { policyDefaults } from "./policy.js";
 import type { PolicyForm as Values } from "./policy.js";
 import { useState } from "react";
+import type { SamplePolicy } from "./samples.js";
 
-export function PolicyFields({ admission, daily }: { admission: string; daily?: string }) {
+export function PolicyFields({ admission, daily, samplePolicy }: {
+  admission: string; daily?: string; samplePolicy?: SamplePolicy | undefined;
+}) {
   const [edition, setEdition] = useState("auto");
   const [limit, setLimit] = useState("unknown");
   const [coverage, setCoverage] = useState("unknown");
@@ -20,9 +23,10 @@ export function PolicyFields({ admission, daily }: { admission: string; daily?: 
       <label>Claim type<select name="claimType"><option value="unknown">Unknown</option><option value="cashless">Cashless</option><option value="reimbursement">Reimbursement</option></select></label>
     </div>
     <details><summary>Enter verified policy terms</summary>
+      {samplePolicy && <p>These terms are from the synthetic settlement example.</p>}
       <p id="adjustment-scope">This form supports whole-claim adjustments in this order. Deductible, then sub-limit, then co-pay. Each uses the balance after earlier deductions. Leave this confirmation unchecked if your policy uses a different scope, order or calculation base.</p>
       <div className="fields">
-        {text("Policy version", "version")}{text("Sum insured (INR)", "sumInsured", true)}
+        {text("Policy version", "version", false, samplePolicy?.version)}{text("Sum insured (INR)", "sumInsured", true)}
         <label>Room rent limit type<select name="limit" value={limit} onChange={event => setLimit(event.target.value)}>
           <option value="unknown">Unknown</option><option value="uncapped">Uncapped</option><option value="amount">Daily amount</option>
           <option value="percent">Daily percentage of sum insured</option><option value="category">Verified room-category daily allowance</option>
@@ -30,7 +34,7 @@ export function PolicyFields({ admission, daily }: { admission: string; daily?: 
         {limit !== "unknown" && limit !== "uncapped" && text(limit === "percent" ? "Daily room limit (%)" : "Daily room limit (INR)", "roomCap", true)}
         {text("Actual daily room rate (INR)", "actual", true, daily)}
         {text("Daily ICU limit (INR)", "icuCap", true)}{text("Actual daily ICU rate (INR)", "icuActual", true)}
-        {text("Room and ICU limit clause", "capClause")}{text("Clause for room-linked professional fees", "proportionateClause")}
+        {text("Room and ICU limit clause", "capClause")}{text("Clause for room-linked professional fees", "proportionateClause", false, samplePolicy?.proportionateClause)}
         {text("1. Remaining deductible (INR)", "deductible", true)}{text("Deductible clause", "deductibleClause")}
         {text("2. Remaining whole-claim sub-limit (INR)", "sublimit", true)}{text("Sub-limit clause", "sublimitClause")}
         {text("3. Co-pay (%)", "copay", true)}{text("Co-pay clause", "copayClause")}
@@ -39,7 +43,7 @@ export function PolicyFields({ admission, daily }: { admission: string; daily?: 
         </select></label>
         {coverage !== "unknown" && text("List I policy or rider clause", "optionalClause")}
       </div>
-      <label className="check"><input type="checkbox" name="confirmed" aria-describedby="adjustment-scope" /> I verified the policy terms, whole-claim scopes, remaining bases and adjustment order.</label>
+      <label className="check"><input type="checkbox" name="confirmed" defaultChecked={Boolean(samplePolicy)} aria-describedby="adjustment-scope" /> I verified the policy terms, whole-claim scopes, remaining bases and adjustment order.</label>
     </details>
   </section>;
 }

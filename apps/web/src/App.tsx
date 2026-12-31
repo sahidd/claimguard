@@ -10,10 +10,8 @@ import { makePolicy, moneyText } from "./policy.js";
 import { PolicyFields, policyValues } from "./PolicyForm.js";
 import { Results } from "./Results.js";
 import { Letters } from "./Letters.js";
-import { samples } from "./samples.js";
-import type { Mode } from "./samples.js";
-
-type Sample = typeof samples[number];
+import { SamplePicker } from "./SamplePicker.js";
+import type { Mode, Sample } from "./samples.js";
 type ImportValue = string | PageText[];
 const billImport = (value: ImportValue) => typeof value === "string" ? parseHospitalBill(value) : parseHospitalBillText(value);
 const tpaImport = (value: ImportValue) => typeof value === "string" ? parseTpaSettlement(value) : parseTpaSettlementText(value);
@@ -48,20 +46,15 @@ export function App() {
         {cleared && <p role="status">Session cleared.</p>}
       </section>
       {!mode ? <>
+        <SamplePicker start={next => { setSample(next); start(next.mode); }} />
         <div className="split start">
           <section className="panel"><h2>Audit a hospital bill</h2>
             <p>Check for repeated charges, arithmetic issues, and items that may belong in another charge.</p>
             <button type="button" onClick={() => start("bill")}>Audit a hospital bill</button>
-            <details><summary>Try a sample bill</summary>
-              {samples.filter(item => item.mode === "bill").map(item => <SampleButton key={item.id} sample={item} select={setSample} start={start} />)}
-            </details>
           </section>
           <section className="panel"><h2>Compare with a TPA settlement</h2>
             <p>Match settlement rows to charges and check deductions against verified policy terms.</p>
             <button type="button" onClick={() => start("settlement")}>Audit bill against TPA settlement</button>
-            <details><summary>Try a sample settlement</summary>
-              {samples.filter(item => item.mode === "settlement").map(item => <SampleButton key={item.id} sample={item} select={setSample} start={start} />)}
-            </details>
           </section>
         </div>
       </> : <Workflow key={session} mode={mode} setMode={setMode} sample={sample}
@@ -71,16 +64,9 @@ export function App() {
   </>;
 }
 
-function SampleButton({ sample, select, start }: { sample: Sample; select: (sample: Sample) => void; start: (mode: Mode) => void }) {
-  return <div className="sample">
-    <button className="secondary" type="button" onClick={() => { select(sample); start(sample.mode); }}>{sample.title}</button>
-    <p className="muted">{sample.detail}</p>
-  </div>;
-}
-
 function Workflow({ mode, setMode, sample, back }: { mode: Mode; setMode: (mode: Mode) => void; sample: Sample | undefined; back: () => void }) {
-  const [bill, setBill] = useState(() => sample ? billImport(sample.bill) : undefined);
-  const [settlement, setSettlement] = useState(() => sample && "settlement" in sample ? tpaImport(sample.settlement) : undefined);
+  const [bill, setBill] = useState(() => sample ? billImport(sample.bill.text) : undefined);
+  const [settlement, setSettlement] = useState(() => sample?.settlement ? tpaImport(sample.settlement.text) : undefined);
   const [admission, setAdmission] = useState(bill?.document.admission ?? "");
   const [billVersion, setBillVersion] = useState(0);
   const [tpaVersion, setTpaVersion] = useState(0);
@@ -89,6 +75,8 @@ function Workflow({ mode, setMode, sample, back }: { mode: Mode; setMode: (mode:
   const [error, setError] = useState("");
   const [revision, setRevision] = useState(0);
   const [confirmed, setConfirmed] = useState(false);
+  const samplePolicy = mode === sample?.mode && !billVersion && !tpaVersion ? sample.policy : undefined;
+  const hasSampleDocument = sample && (!billVersion || (mode === "settlement" && sample.settlement && !tpaVersion));
   useEffect(() => { document.getElementById("workflow-title")?.focus(); }, []);
   useEffect(() => { if (report) document.getElementById("results-title")?.focus(); }, [report]);
   function invalidate() {
@@ -126,16 +114,18 @@ function Workflow({ mode, setMode, sample, back }: { mode: Mode; setMode: (mode:
       </select></label>
     </div>
     <h2 id="workflow-title" tabIndex={-1}>Import documents</h2>
-    {sample && <p className="notice">Synthetic sample · {sample.title}</p>}
+    {hasSampleDocument && <p className="notice">Synthetic sample – not real patient data.
+      {samplePolicy && " The example policy terms are filled in."} Review the rows, then confirm and run the audit.
+    </p>}
     <div className="split">
-      <DocumentInput label="Hospital bill" initialText={sample?.bill ?? ""} onImport={value => {
+      <DocumentInput label="Hospital bill" initialText={sample?.bill.text ?? ""} onImport={value => {
         const result = billImport(value);
         invalidate();
         setBill(result);
         setAdmission(result.document.admission ?? "");
         setBillVersion(version => version + 1);
       }} />
-      {mode === "settlement" && <DocumentInput label="TPA settlement" initialText={sample && "settlement" in sample ? sample.settlement : ""}
+      {mode === "settlement" && <DocumentInput label="TPA settlement" initialText={sample?.settlement?.text ?? ""}
         onImport={value => { invalidate(); setSettlement(tpaImport(value)); setTpaVersion(version => version + 1); }} />}
     </div>
 
@@ -159,7 +149,8 @@ function Workflow({ mode, setMode, sample, back }: { mode: Mode; setMode: (mode:
         <ImportIssues result={settlement} />
         <SettlementRows settlement={settlement.document} />
       </section> : <p className="notice">Import the TPA settlement above to compare the documents.</p>)}
-      <PolicyFields key={"policy-" + billVersion} admission={admission} daily={moneyText(bill.document.roomRatePerDayPaise)} />
+      <PolicyFields key={samplePolicy ? "sample-policy" : "policy-" + billVersion} admission={admission}
+        daily={moneyText(bill.document.roomRatePerDayPaise)} samplePolicy={samplePolicy} />
       <div className="panel">
         <label className="check"><input type="checkbox" name="reviewed" checked={confirmed}
           onChange={event => { setConfirmed(event.target.checked); if (!event.target.checked) setReport(undefined); }} />

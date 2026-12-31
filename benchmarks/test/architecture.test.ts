@@ -8,6 +8,17 @@ const parser = "@claimguard/bill-parser";
 const engine = "@claimguard/policy-engine";
 const kit = "@claimguard/dispute-kit";
 const domain = [catalog, parser, engine, kit];
+// Only the judge sample module can bundle these exact synthetic data files.
+const judgeSamples = [
+  "01-room-boundary/bill.csv?raw",
+  "04-optional-excluded/bill.json?raw",
+  "11-overlapping-requests/bill.json?raw",
+  "11-overlapping-requests/policy.json",
+  "11-overlapping-requests/settlement.json?raw",
+  "16-reverse-duplicates/bill.json?raw",
+].map(path => "../../../benchmarks/fixtures/cases/" + path);
+const sampleModule = resolve("apps/web/src/samples.ts");
+
 const allowed: Record<string, string[]> = {
   "packages/irdai-catalog": [],
   "packages/bill-parser": [catalog],
@@ -36,7 +47,7 @@ function imports(file: string, source: string, external: string[], files: Set<st
   function check(node?: ts.Node) {
     if (!node || !ts.isStringLiteralLike(node)) throw new Error("Nonliteral import in " + file);
     const name = node.text;
-    if (external.includes(name)) return;
+    if (external.includes(name) || (file === sampleModule && judgeSamples.includes(name))) return;
     if (name.startsWith(".")) {
       const target = resolve(dirname(file), name.replace(/\.js$/, ""));
       const local = [target, target + ".ts", target + ".tsx", join(target, "index.ts")].find(path => files.has(path));
@@ -86,6 +97,10 @@ it("enforces the architecture on manifests, public entry points and all src impo
 });
 
 it("rejects cycles, type leaks, deep workspace paths and indirect imports", () => {
+  const allowedSample = JSON.stringify(judgeSamples[0]);
+  expect(imports(sampleModule, "import " + allowedSample, [], new Set())).toEqual([]);
+  expect(() => imports(resolve("apps/web/src/App.tsx"), "import " + allowedSample, [], new Set())).toThrow(/import/);
+  expect(() => imports(sampleModule, 'import "../../../benchmarks/src/index.js"', [], new Set())).toThrow(/import/);
   expect(() => acyclic(new Map([["a", ["b"]], ["b", ["a"]]]))).toThrow(/cycle/);
   for (const source of ['import type { X } from "react"', 'export * from "../web/src/App.js"',
     'import("node:fs")', 'require("pdfjs-dist")', 'type X = import("react").X', 'import(variable)',
