@@ -1,0 +1,40 @@
+{
+  "reference": "SYN-11",
+  "entries": [
+    {
+      "id": "t-P",
+      "billLineRefs": [
+        "P"
+      ],
+      "description": "Package",
+      "billed": 25000,
+      "approved": 25000,
+      "deductions": []
+    },
+    {
+      "id": "t-S",
+      "billLineRefs": [
+        "S"
+      ],
+      "description": "Surgeon",
+      "billed": 3000,
+      "approved": 3000,
+      "deductions": []
+    },
+    {
+      "id": "t-M",
+      "billLineRefs": [
+        "M"
+      ],
+      "description": "Drugs",
+      "billed": 1000,
+      "approved": 800,
+      "deductions": [
+        {
+          "kind": "proportionate",
+          "amount": 200
+        }
+      ]
+    }
+  ]
+}

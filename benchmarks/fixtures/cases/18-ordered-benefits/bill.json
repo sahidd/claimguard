@@ -1,0 +1,12 @@
+{
+  "hospital": "SYNTHETIC Ward Zero",
+  "admission": "2025-03-11",
+  "lines": [
+    {
+      "id": "T",
+      "description": "Therapy course",
+      "category": "treatment",
+      "amount": "₹10,000"
+    }
+  ]
+}

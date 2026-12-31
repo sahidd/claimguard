@@ -1,0 +1,44 @@
+{
+  "terms": {
+    "version": "SYN-v1",
+    "source": {
+      "documentId": "SYN-schedule",
+      "locator": "Reviewed benefits"
+    },
+    "claimType": "cashless",
+    "edition": {
+      "kind": "unresolved"
+    },
+    "stay": [],
+    "conditions": {
+      "status": "confirmed",
+      "orderedSteps": []
+    }
+  },
+  "options": {
+    "confirmedImport": true,
+    "reviewedSettlement": true,
+    "duplicateReviews": [
+      {
+        "originalId": "V1",
+        "repeatId": "V2",
+        "sameService": true,
+        "source": {
+          "documentId": "SYN-schedule",
+          "locator": "SYN-A",
+          "excerpt": "Same consultation posted twice"
+        }
+      },
+      {
+        "originalId": "N1",
+        "repeatId": "N2",
+        "sameService": false,
+        "source": {
+          "documentId": "SYN-schedule",
+          "locator": "SYN-B",
+          "excerpt": "Separate morning and evening shifts"
+        }
+      }
+    ]
+  }
+}

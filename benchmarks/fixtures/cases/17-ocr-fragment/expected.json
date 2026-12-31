@@ -1,0 +1,74 @@
+{
+  "edition": "IRDAI-2024-05-29",
+  "selection": "admission-default",
+  "fragments": [
+    "medic??x  1O.OO   ??"
+  ],
+  "lines": {
+    "line-1": {
+      "billed": 95000,
+      "approved": 95000,
+      "deducted": 0
+    },
+    "line-2": {
+      "billed": 30000,
+      "approved": 30000,
+      "deducted": 0
+    }
+  },
+  "findings": [
+    {
+      "rule": "invalid-date",
+      "recipient": "HOSPITAL",
+      "lines": [
+        "line-1"
+      ],
+      "status": "review",
+      "severity": "warning",
+      "exportable": true,
+      "evidenceStatus": "REVIEW",
+      "citations": []
+    },
+    {
+      "rule": "CG-MATH-001",
+      "recipient": "HOSPITAL",
+      "lines": [
+        "line-1"
+      ],
+      "status": "review",
+      "severity": "error",
+      "exportable": true,
+      "evidenceStatus": "REVIEW",
+      "citations": [],
+      "reportedPaise": 95000,
+      "expectedPaise": 90000
+    }
+  ],
+  "reconciliation": {
+    "status": "partial",
+    "reasons": [
+      "import"
+    ],
+    "expected": null,
+    "observed": {
+      "billed": 125000,
+      "approved": 125000,
+      "deducted": 0
+    }
+  },
+  "waterfall": {
+    "totalBilledPaise": 125000,
+    "invoiceOverstatementPaise": 0,
+    "hospitalDisputablePaise": 0,
+    "policyValidDeductionsPaise": null,
+    "expectedNetPayablePaise": null,
+    "actualTpaApprovedPaise": 125000,
+    "insurerDisputablePaise": null,
+    "potentialRecoveryPaise": null
+  },
+  "orderedSteps": [],
+  "requestedPaise": {
+    "hospital": null,
+    "insurer": null
+  }
+}

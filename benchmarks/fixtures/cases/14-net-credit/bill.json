@@ -1,0 +1,25 @@
+{
+  "hospital": "SYNTHETIC Ward Zero",
+  "admission": "2025-03-11",
+  "lines": [
+    {
+      "id": "M",
+      "description": "Medication vial",
+      "category": "pharmacy",
+      "amount": "155.00",
+      "qty": "1.5",
+      "rate": "100.01",
+      "gst": "7.50",
+      "taxTreatment": "added",
+      "discount": "2.52"
+    },
+    {
+      "id": "C",
+      "description": "Return unused dose",
+      "category": "pharmacy",
+      "amount": "(20.00)",
+      "creditForLineId": "M"
+    }
+  ],
+  "netPayable": "135.00"
+}

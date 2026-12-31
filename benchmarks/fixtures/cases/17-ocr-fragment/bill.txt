@@ -1,0 +1,7 @@
+Hospital: SYNTHETIC OCR Lab
+Admission Date: 11/03/2025
+Date  Particulars     Qty   Rate      Amount
+10/03/2025   Doct0r consult      2     450     950
+medic??x  1O.OO   ??
+11/03/2025    Lab test  1    300        300
+Grand Total  1250

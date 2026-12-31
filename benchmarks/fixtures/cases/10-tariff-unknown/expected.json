@@ -1,0 +1,56 @@
+{
+  "edition": "IRDAI-2024-05-29",
+  "selection": "admission-default",
+  "fragments": [],
+  "lines": {
+    "S": {
+      "billed": 950000,
+      "approved": 950000,
+      "deducted": 0
+    }
+  },
+  "findings": [
+    {
+      "rule": "CG-PROP-002",
+      "recipient": "INSURER_GRO",
+      "lines": [
+        "S"
+      ],
+      "status": "review",
+      "severity": "warning",
+      "exportable": true,
+      "evidenceStatus": "NEEDS_TARIFF_PROOF",
+      "citations": [
+        "P.4"
+      ],
+      "reportedPaise": 190000
+    }
+  ],
+  "reconciliation": {
+    "status": "partial",
+    "reasons": [
+      "tariff"
+    ],
+    "expected": null,
+    "observed": {
+      "billed": 950000,
+      "approved": 760000,
+      "deducted": 190000
+    }
+  },
+  "waterfall": {
+    "totalBilledPaise": 950000,
+    "invoiceOverstatementPaise": 0,
+    "hospitalDisputablePaise": 0,
+    "policyValidDeductionsPaise": null,
+    "expectedNetPayablePaise": null,
+    "actualTpaApprovedPaise": 760000,
+    "insurerDisputablePaise": null,
+    "potentialRecoveryPaise": null
+  },
+  "orderedSteps": [],
+  "requestedPaise": {
+    "hospital": null,
+    "insurer": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "hospital": "SYNTHETIC Ward Zero",
+  "admission": "2025-03-11",
+  "lines": [
+    {
+      "id": "P",
+      "description": "Fixed cataract package",
+      "category": "package",
+      "amount": "25,000",
+      "pricing": "fixed",
+      "isPackage": true
+    },
+    {
+      "id": "O",
+      "description": "OT theatre",
+      "category": "ot",
+      "amount": 1200,
+      "separateCharge": "yes",
+      "packageLineId": "P"
+    }
+  ]
+}

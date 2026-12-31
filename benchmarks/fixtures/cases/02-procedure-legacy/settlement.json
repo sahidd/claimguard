@@ -1,0 +1,25 @@
+{
+  "reference": "SYN-02",
+  "entries": [
+    {
+      "id": "t-P",
+      "billLineRefs": [
+        "P"
+      ],
+      "description": "Minor procedure",
+      "billed": 16000,
+      "approved": 16000,
+      "deductions": []
+    },
+    {
+      "id": "t-G",
+      "billLineRefs": [
+        "G"
+      ],
+      "description": "Swab",
+      "billed": 240,
+      "approved": 240,
+      "deductions": []
+    }
+  ]
+}

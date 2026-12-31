@@ -1,0 +1,25 @@
+{
+  "reference": "SYN-12",
+  "entries": [
+    {
+      "id": "t-P",
+      "billLineRefs": [
+        "P"
+      ],
+      "description": "Fixed package",
+      "billed": 25000,
+      "approved": 25000,
+      "deductions": []
+    },
+    {
+      "id": "t-O",
+      "billLineRefs": [
+        "O"
+      ],
+      "description": "Theatre",
+      "billed": 1200,
+      "approved": 1200,
+      "deductions": []
+    }
+  ]
+}

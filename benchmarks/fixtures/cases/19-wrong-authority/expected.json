@@ -1,0 +1,118 @@
+{
+  "edition": "IRDAI-2024-05-29",
+  "selection": "admission-default",
+  "fragments": [],
+  "lines": {
+    "G": {
+      "billed": 12000,
+      "approved": 12000,
+      "deducted": 0
+    }
+  },
+  "findings": [
+    {
+      "rule": "CG-IRDAI-L1",
+      "recipient": "INSURER_GRO",
+      "lines": [
+        "G"
+      ],
+      "status": "review",
+      "severity": "info",
+      "exportable": false,
+      "evidenceStatus": "REVIEW",
+      "citations": [
+        {
+          "circular": "IRDAI/HLT/REG/CIR/193/07/2020",
+          "circularVersion": "IRDAI-2020-07-22",
+          "annexure": "I",
+          "list": "I",
+          "itemNumber": 56,
+          "page": 27,
+          "applicability": "historical"
+        },
+        "O.2"
+      ]
+    },
+    {
+      "rule": "CG-TPA-UNCITED-001",
+      "recipient": "INSURER_GRO",
+      "lines": [
+        "G"
+      ],
+      "status": "review",
+      "severity": "warning",
+      "exportable": true,
+      "evidenceStatus": "REVIEW",
+      "citations": [],
+      "reportedPaise": 3000,
+      "reportedCitation": "IRDAI List II, Item 2"
+    },
+    {
+      "rule": "CG-TPA-UNCITED-001",
+      "recipient": "INSURER_GRO",
+      "lines": [
+        "G"
+      ],
+      "status": "review",
+      "severity": "warning",
+      "exportable": true,
+      "evidenceStatus": "REVIEW",
+      "citations": [],
+      "reportedPaise": 2000,
+      "reportedCitation": "2020 Annexure I List I Item 56"
+    },
+    {
+      "rule": "CG-IRDAI-L1",
+      "recipient": "INSURER_GRO",
+      "lines": [
+        "G"
+      ],
+      "status": "confirmed",
+      "severity": "warning",
+      "exportable": true,
+      "evidenceStatus": "CONFIRMED",
+      "citations": [
+        {
+          "circular": "IRDAI/HLT/REG/CIR/193/07/2020",
+          "circularVersion": "IRDAI-2020-07-22",
+          "annexure": "I",
+          "list": "I",
+          "itemNumber": 56,
+          "page": 27,
+          "applicability": "historical"
+        },
+        "O.2"
+      ],
+      "disputedPaise": 5000
+    }
+  ],
+  "reconciliation": {
+    "status": "complete",
+    "reasons": [],
+    "expected": {
+      "billed": 12000,
+      "approved": 12000,
+      "deducted": 0
+    },
+    "observed": {
+      "billed": 12000,
+      "approved": 7000,
+      "deducted": 5000
+    }
+  },
+  "waterfall": {
+    "totalBilledPaise": 12000,
+    "invoiceOverstatementPaise": 0,
+    "hospitalDisputablePaise": 0,
+    "policyValidDeductionsPaise": 0,
+    "expectedNetPayablePaise": 12000,
+    "actualTpaApprovedPaise": 7000,
+    "insurerDisputablePaise": 5000,
+    "potentialRecoveryPaise": 5000
+  },
+  "orderedSteps": [],
+  "requestedPaise": {
+    "hospital": null,
+    "insurer": 5000
+  }
+}

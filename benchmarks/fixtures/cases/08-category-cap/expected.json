@@ -1,0 +1,86 @@
+{
+  "edition": "IRDAI-2024-05-29",
+  "selection": "admission-default",
+  "fragments": [],
+  "lines": {
+    "R": {
+      "billed": 500000,
+      "approved": 400000,
+      "deducted": 100000
+    },
+    "N": {
+      "billed": 200000,
+      "approved": 160000,
+      "deducted": 40000
+    },
+    "V": {
+      "billed": 100000,
+      "approved": 80000,
+      "deducted": 20000
+    }
+  },
+  "findings": [
+    {
+      "rule": "CG-PROP-003",
+      "recipient": "INSURER_GRO",
+      "lines": [
+        "N"
+      ],
+      "status": "confirmed",
+      "severity": "error",
+      "exportable": true,
+      "evidenceStatus": "CONFIRMED",
+      "citations": [
+        "P.4"
+      ],
+      "reportedPaise": 60000,
+      "expectedPaise": 40000,
+      "disputedPaise": 20000
+    },
+    {
+      "rule": "CG-PROP-003",
+      "recipient": "INSURER_GRO",
+      "lines": [
+        "V"
+      ],
+      "status": "confirmed",
+      "severity": "error",
+      "exportable": true,
+      "evidenceStatus": "CONFIRMED",
+      "citations": [
+        "P.4"
+      ],
+      "reportedPaise": 10000,
+      "expectedPaise": 20000
+    }
+  ],
+  "reconciliation": {
+    "status": "complete",
+    "reasons": [],
+    "expected": {
+      "billed": 800000,
+      "approved": 640000,
+      "deducted": 160000
+    },
+    "observed": {
+      "billed": 800000,
+      "approved": 630000,
+      "deducted": 170000
+    }
+  },
+  "waterfall": {
+    "totalBilledPaise": 800000,
+    "invoiceOverstatementPaise": 0,
+    "hospitalDisputablePaise": 0,
+    "policyValidDeductionsPaise": 160000,
+    "expectedNetPayablePaise": 640000,
+    "actualTpaApprovedPaise": 630000,
+    "insurerDisputablePaise": 10000,
+    "potentialRecoveryPaise": 10000
+  },
+  "orderedSteps": [],
+  "requestedPaise": {
+    "hospital": null,
+    "insurer": 10000
+  }
+}

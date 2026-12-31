@@ -1,0 +1,25 @@
+{
+  "hospital": "SYNTHETIC Ward Zero",
+  "admission": "2025-03-11",
+  "lines": [
+    {
+      "id": "R",
+      "description": "Ward bed",
+      "category": "room",
+      "amount": 3000
+    },
+    {
+      "id": "T",
+      "description": "Treatment",
+      "category": "treatment",
+      "amount": 2000
+    },
+    {
+      "id": "A",
+      "description": "Admission / file opening fee",
+      "category": "other",
+      "amount": 350,
+      "separateCharge": "yes"
+    }
+  ]
+}

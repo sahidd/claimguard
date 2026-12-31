@@ -1,0 +1,68 @@
+{
+  "terms": {
+    "version": "SYN-v1",
+    "source": {
+      "documentId": "SYN-schedule",
+      "locator": "Reviewed benefits"
+    },
+    "claimType": "reimbursement",
+    "edition": {
+      "kind": "unresolved"
+    },
+    "stay": [],
+    "conditions": {
+      "status": "confirmed",
+      "orderedSteps": [
+        {
+          "id": "D",
+          "kind": "deductible",
+          "scope": "claim",
+          "remaining": 100000,
+          "source": {
+            "kind": "policy-clause",
+            "version": "SYN-v1",
+            "clause": "D.1",
+            "source": {
+              "documentId": "SYN-schedule",
+              "locator": "§D.1"
+            }
+          }
+        },
+        {
+          "id": "L",
+          "kind": "sub-limit",
+          "scope": "claim",
+          "remaining": 800005,
+          "source": {
+            "kind": "policy-clause",
+            "version": "SYN-v1",
+            "clause": "L.1",
+            "source": {
+              "documentId": "SYN-schedule",
+              "locator": "§L.1"
+            }
+          }
+        },
+        {
+          "id": "C",
+          "kind": "co-pay",
+          "scope": "claim",
+          "rate": 1000,
+          "source": {
+            "kind": "policy-clause",
+            "version": "SYN-v1",
+            "clause": "C.1",
+            "source": {
+              "documentId": "SYN-schedule",
+              "locator": "§C.1"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "options": {
+    "confirmedImport": true,
+    "reviewedSettlement": true
+  }
+}

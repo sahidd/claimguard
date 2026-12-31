@@ -1,0 +1,6 @@
+Hospital Name: SYNTHETIC North Ward
+Admission Date: 29/05/2024
+ID,Particulars,Head,Separate Charge,Amount
+R,Room Rent,Room,yes,"₹4,500.00"
+H,hAnD WaSh,Consumables,yes,125.50
+Grand Total,,,,"4,625.50"

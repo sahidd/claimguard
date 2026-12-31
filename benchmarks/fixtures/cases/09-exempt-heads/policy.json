@@ -1,0 +1,69 @@
+{
+  "terms": {
+    "version": "SYN-v1",
+    "source": {
+      "documentId": "SYN-schedule",
+      "locator": "Reviewed benefits"
+    },
+    "claimType": "cashless",
+    "edition": {
+      "kind": "unresolved"
+    },
+    "stay": [
+      {
+        "id": "intensive",
+        "unit": "icu",
+        "from": "2023-04-02",
+        "through": "2023-04-02",
+        "actualRoomRatePerDayPaise": 800000,
+        "limit": {
+          "kind": "uncapped"
+        },
+        "evidence": [
+          {
+            "documentId": "SYN-schedule",
+            "locator": "Bed tariff intensive"
+          }
+        ]
+      }
+    ],
+    "conditions": {
+      "status": "confirmed",
+      "orderedSteps": []
+    },
+    "productUin": "SYN-TEST-09",
+    "from": "2023-01-01",
+    "through": "2023-12-31",
+    "proportionate": {
+      "enabled": true,
+      "associated": {
+        "categories": [
+          "doctor",
+          "surgeon",
+          "nursing",
+          "procedure",
+          "ot",
+          "anesthetist"
+        ]
+      },
+      "source": {
+        "kind": "policy-clause",
+        "version": "SYN-v1",
+        "clause": "P.4",
+        "source": {
+          "documentId": "SYN-schedule",
+          "locator": "§P.4"
+        }
+      }
+    }
+  },
+  "options": {
+    "confirmedImport": true,
+    "reviewedSettlement": true,
+    "verified2020Norms": {
+      "documentId": "SYN-schedule",
+      "locator": "SYN-09 filing review",
+      "excerpt": "Indemnity product filed January 2023 with June 2020 norms confirmed."
+    }
+  }
+}

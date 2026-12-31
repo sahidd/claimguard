@@ -1,0 +1,59 @@
+{
+  "hospital": "SYNTHETIC Ward Zero",
+  "admission": "2023-04-02",
+  "lines": [
+    {
+      "id": "M",
+      "description": "IV Meropenem",
+      "category": "pharmacy",
+      "amount": 1000
+    },
+    {
+      "id": "J",
+      "description": "Hip implant",
+      "category": "implant",
+      "amount": "20,000"
+    },
+    {
+      "id": "D",
+      "description": "Medical device",
+      "category": "device",
+      "amount": 3000
+    },
+    {
+      "id": "C",
+      "description": "IV cannula",
+      "category": "consumable",
+      "amount": 500,
+      "pricing": "mrp"
+    },
+    {
+      "id": "X",
+      "description": "Chest CT",
+      "category": "diagnostics",
+      "amount": 2500,
+      "pricing": "standard",
+      "tariffLinkedToRoom": false
+    },
+    {
+      "id": "A",
+      "description": "Ambulance transfer 14 km",
+      "category": "ambulance",
+      "amount": 1000
+    },
+    {
+      "id": "P",
+      "description": "Fixed surgery package",
+      "category": "package",
+      "amount": 40000,
+      "isPackage": true,
+      "pricing": "fixed"
+    },
+    {
+      "id": "U",
+      "description": "ICU bed",
+      "category": "icu",
+      "amount": 8000
+    }
+  ]
+}

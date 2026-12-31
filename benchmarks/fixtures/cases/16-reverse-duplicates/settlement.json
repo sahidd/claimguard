@@ -1,0 +1,45 @@
+{
+  "reference": "SYN-16",
+  "entries": [
+    {
+      "id": "t-V1",
+      "billLineRefs": [
+        "V1"
+      ],
+      "description": "Visit",
+      "billed": 800,
+      "approved": 800,
+      "deductions": []
+    },
+    {
+      "id": "t-V2",
+      "billLineRefs": [
+        "V2"
+      ],
+      "description": "Visit",
+      "billed": 800,
+      "approved": 800,
+      "deductions": []
+    },
+    {
+      "id": "t-N1",
+      "billLineRefs": [
+        "N1"
+      ],
+      "description": "Morning",
+      "billed": 500,
+      "approved": 500,
+      "deductions": []
+    },
+    {
+      "id": "t-N2",
+      "billLineRefs": [
+        "N2"
+      ],
+      "description": "Evening",
+      "billed": 500,
+      "approved": 500,
+      "deductions": []
+    }
+  ]
+}

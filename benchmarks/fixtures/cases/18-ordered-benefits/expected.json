@@ -1,0 +1,79 @@
+{
+  "edition": "IRDAI-2024-05-29",
+  "selection": "admission-default",
+  "fragments": [],
+  "lines": {
+    "T": {
+      "billed": 1000000,
+      "approved": 720004,
+      "deducted": 279996
+    }
+  },
+  "findings": [
+    {
+      "rule": "CG-MATH-001",
+      "recipient": "INSURER_GRO",
+      "lines": [
+        "T"
+      ],
+      "status": "confirmed",
+      "severity": "error",
+      "exportable": true,
+      "evidenceStatus": "CONFIRMED",
+      "citations": [
+        "C.1"
+      ],
+      "reportedPaise": 90000,
+      "expectedPaise": 80001,
+      "disputedPaise": 9999
+    }
+  ],
+  "reconciliation": {
+    "status": "complete",
+    "reasons": [],
+    "expected": {
+      "billed": 1000000,
+      "approved": 720004,
+      "deducted": 279996
+    },
+    "observed": {
+      "billed": 1000000,
+      "approved": 710005,
+      "deducted": 289995
+    }
+  },
+  "waterfall": {
+    "totalBilledPaise": 1000000,
+    "invoiceOverstatementPaise": 0,
+    "hospitalDisputablePaise": 0,
+    "policyValidDeductionsPaise": 279996,
+    "expectedNetPayablePaise": 720004,
+    "actualTpaApprovedPaise": 710005,
+    "insurerDisputablePaise": 9999,
+    "potentialRecoveryPaise": 9999
+  },
+  "orderedSteps": [
+    {
+      "kind": "deductible",
+      "billed": 1000000,
+      "approved": 900000,
+      "deducted": 100000
+    },
+    {
+      "kind": "sub-limit",
+      "billed": 900000,
+      "approved": 800005,
+      "deducted": 99995
+    },
+    {
+      "kind": "co-pay",
+      "billed": 800005,
+      "approved": 720004,
+      "deducted": 80001
+    }
+  ],
+  "requestedPaise": {
+    "hospital": null,
+    "insurer": 9999
+  }
+}

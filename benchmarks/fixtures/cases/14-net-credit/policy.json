@@ -1,0 +1,22 @@
+{
+  "terms": {
+    "version": "SYN-v1",
+    "source": {
+      "documentId": "SYN-schedule",
+      "locator": "Reviewed benefits"
+    },
+    "claimType": "cashless",
+    "edition": {
+      "kind": "unresolved"
+    },
+    "stay": [],
+    "conditions": {
+      "status": "confirmed",
+      "orderedSteps": []
+    }
+  },
+  "options": {
+    "confirmedImport": true,
+    "reviewedSettlement": true
+  }
+}

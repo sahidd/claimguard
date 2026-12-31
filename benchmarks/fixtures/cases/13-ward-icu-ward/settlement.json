@@ -1,0 +1,85 @@
+{
+  "reference": "SYN-13",
+  "entries": [
+    {
+      "id": "t-W",
+      "billLineRefs": [
+        "W"
+      ],
+      "description": "Ward A",
+      "billed": 5000,
+      "approved": 4000,
+      "deductions": [
+        {
+          "kind": "room-cap",
+          "amount": 1000,
+          "reportedCitation": "B.1"
+        }
+      ]
+    },
+    {
+      "id": "t-X",
+      "billLineRefs": [
+        "X"
+      ],
+      "description": "Visit",
+      "billed": 1000,
+      "approved": 800,
+      "deductions": [
+        {
+          "kind": "proportionate",
+          "amount": 200,
+          "reportedCitation": "P.4"
+        }
+      ]
+    },
+    {
+      "id": "t-U",
+      "billLineRefs": [
+        "U"
+      ],
+      "description": "ICU",
+      "billed": 10000,
+      "approved": 9000,
+      "deductions": [
+        {
+          "kind": "room-cap",
+          "amount": 1000,
+          "reportedCitation": "B.1"
+        }
+      ]
+    },
+    {
+      "id": "t-Z",
+      "billLineRefs": [
+        "Z"
+      ],
+      "description": "Ward B",
+      "billed": 6000,
+      "approved": 3000,
+      "deductions": [
+        {
+          "kind": "room-cap",
+          "amount": 3000,
+          "reportedCitation": "B.1"
+        }
+      ]
+    },
+    {
+      "id": "t-Y",
+      "billLineRefs": [
+        "Y"
+      ],
+      "description": "Visit",
+      "billed": 1000,
+      "approved": 500,
+      "deductions": [
+        {
+          "kind": "proportionate",
+          "amount": 500,
+          "reportedCitation": "P.4"
+        }
+      ]
+    }
+  ]
+}

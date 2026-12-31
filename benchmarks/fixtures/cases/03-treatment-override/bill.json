@@ -1,0 +1,19 @@
+{
+  "hospital": "SYNTHETIC Ward Zero",
+  "admission": "2025-03-11",
+  "lines": [
+    {
+      "id": "D",
+      "description": "Dialysis",
+      "category": "treatment",
+      "amount": "7,800"
+    },
+    {
+      "id": "U",
+      "description": "Urine Sample Container",
+      "category": "consumable",
+      "amount": 75,
+      "separateCharge": "yes"
+    }
+  ]
+}

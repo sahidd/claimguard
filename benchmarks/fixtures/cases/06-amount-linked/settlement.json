@@ -1,0 +1,37 @@
+{
+  "reference": "SYN-06",
+  "entries": [
+    {
+      "id": "t-R",
+      "billLineRefs": [
+        "R"
+      ],
+      "description": "Room",
+      "billed": 5000,
+      "approved": 4000,
+      "deductions": [
+        {
+          "kind": "room-cap",
+          "amount": 1000,
+          "reportedCitation": "B.1"
+        }
+      ]
+    },
+    {
+      "id": "t-S",
+      "billLineRefs": [
+        "S"
+      ],
+      "description": "Surgeon",
+      "billed": 10001,
+      "approved": "8000.80",
+      "deductions": [
+        {
+          "kind": "proportionate",
+          "amount": "2000.20",
+          "reportedCitation": "P.4"
+        }
+      ]
+    }
+  ]
+}

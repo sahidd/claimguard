@@ -1,0 +1,53 @@
+{
+  "reference": "SYN-08",
+  "entries": [
+    {
+      "id": "t-R",
+      "billLineRefs": [
+        "R"
+      ],
+      "description": "Suite",
+      "billed": 5000,
+      "approved": 4000,
+      "deductions": [
+        {
+          "kind": "room-cap",
+          "amount": 1000,
+          "reportedCitation": "B.1"
+        }
+      ]
+    },
+    {
+      "id": "t-N",
+      "billLineRefs": [
+        "N"
+      ],
+      "description": "Nurse",
+      "billed": 2000,
+      "approved": 1400,
+      "deductions": [
+        {
+          "kind": "proportionate",
+          "amount": 600,
+          "reportedCitation": "P.4"
+        }
+      ]
+    },
+    {
+      "id": "t-V",
+      "billLineRefs": [
+        "V"
+      ],
+      "description": "Visit",
+      "billed": 1000,
+      "approved": 900,
+      "deductions": [
+        {
+          "kind": "proportionate",
+          "amount": 100,
+          "reportedCitation": "P.4"
+        }
+      ]
+    }
+  ]
+}

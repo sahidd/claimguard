@@ -1,0 +1,55 @@
+{
+  "edition": "IRDAI-2024-05-29",
+  "selection": "admission-default",
+  "fragments": [],
+  "summaries": [
+    1234567890,
+    1234570000
+  ],
+  "pages": [
+    1,
+    2
+  ],
+  "lines": {
+    "Z": {
+      "billed": 1234567890,
+      "approved": 1234567890,
+      "deducted": 0
+    },
+    "M": {
+      "billed": 2110,
+      "approved": 2110,
+      "deducted": 0
+    }
+  },
+  "findings": [],
+  "reconciliation": {
+    "status": "complete",
+    "reasons": [],
+    "expected": {
+      "billed": 1234570000,
+      "approved": 1234570000,
+      "deducted": 0
+    },
+    "observed": {
+      "billed": 1234570000,
+      "approved": 1234570000,
+      "deducted": 0
+    }
+  },
+  "waterfall": {
+    "totalBilledPaise": 1234570000,
+    "invoiceOverstatementPaise": 0,
+    "hospitalDisputablePaise": 0,
+    "policyValidDeductionsPaise": 0,
+    "expectedNetPayablePaise": 1234570000,
+    "actualTpaApprovedPaise": 1234570000,
+    "insurerDisputablePaise": 0,
+    "potentialRecoveryPaise": 0
+  },
+  "orderedSteps": [],
+  "requestedPaise": {
+    "hospital": null,
+    "insurer": null
+  }
+}

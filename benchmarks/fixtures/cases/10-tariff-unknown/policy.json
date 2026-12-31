@@ -1,0 +1,63 @@
+{
+  "terms": {
+    "version": "SYN-v1",
+    "source": {
+      "documentId": "SYN-schedule",
+      "locator": "Reviewed benefits"
+    },
+    "claimType": "cashless",
+    "edition": {
+      "kind": "unresolved"
+    },
+    "stay": [
+      {
+        "id": "ward",
+        "unit": "room",
+        "from": "2025-03-11",
+        "through": "2025-03-11",
+        "actualRoomRatePerDayPaise": 500000,
+        "limit": {
+          "kind": "amount",
+          "dailyPaise": 400000
+        },
+        "evidence": [
+          {
+            "documentId": "SYN-schedule",
+            "locator": "Bed tariff ward"
+          }
+        ]
+      }
+    ],
+    "conditions": {
+      "status": "confirmed",
+      "orderedSteps": []
+    },
+    "roomRentCapPerDayPaise": 400000,
+    "proportionate": {
+      "enabled": true,
+      "associated": {
+        "categories": [
+          "doctor",
+          "surgeon",
+          "nursing",
+          "procedure",
+          "ot",
+          "anesthetist"
+        ]
+      },
+      "source": {
+        "kind": "policy-clause",
+        "version": "SYN-v1",
+        "clause": "P.4",
+        "source": {
+          "documentId": "SYN-schedule",
+          "locator": "§P.4"
+        }
+      }
+    }
+  },
+  "options": {
+    "confirmedImport": true,
+    "reviewedSettlement": true
+  }
+}

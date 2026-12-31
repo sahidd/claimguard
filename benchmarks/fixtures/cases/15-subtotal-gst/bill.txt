@@ -1,0 +1,9 @@
+Hospital: SYNTHETIC Invoice Lab
+Admission Date: 11/03/2025
+ID|Description|Amount
+B|Blood panel|700
+L|Lab culture|300
+Sub Total||1050
+GST||50
+Discount||(10)
+Grand Total||1090

@@ -1,0 +1,19 @@
+{
+  "hospital": "SYNTHETIC Ward Zero",
+  "admission": "2025-03-11",
+  "lines": [
+    {
+      "id": "R",
+      "description": "Room rent",
+      "category": "room",
+      "amount": 6000
+    },
+    {
+      "id": "V",
+      "description": "Visit",
+      "category": "doctor",
+      "amount": "100.01",
+      "tariffLinkedToRoom": "yes"
+    }
+  ]
+}

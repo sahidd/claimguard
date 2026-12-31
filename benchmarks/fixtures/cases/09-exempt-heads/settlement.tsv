@@ -1,0 +1,10 @@
+TPA: SYNTHETIC Test Adjuster
+Expense Head	Claimed	Allowed	Disallowed	Reason
+IV Meropenem	1000	900	100	pro-rata
+Hip implant	20000	18000	2000	Proportionate
+Medical device	3000	2700	300	PROPORTIONATE
+IV cannula	500	450	50	Room rent ratio
+Chest CT	2500	2250	250	pro rata
+Ambulance transfer 14 km	1000	900	100	Pro rata
+Fixed surgery package	40000	36000	4000	Proportionate
+ICU bed	8000	7200	800	Proportionate

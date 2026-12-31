@@ -1,0 +1,55 @@
+{
+  "terms": {
+    "version": "SYN-v1",
+    "source": {
+      "documentId": "SYN-schedule",
+      "locator": "Reviewed benefits"
+    },
+    "claimType": "cashless",
+    "edition": {
+      "kind": "unresolved"
+    },
+    "stay": [],
+    "conditions": {
+      "status": "confirmed",
+      "orderedSteps": []
+    },
+    "proportionate": {
+      "enabled": true,
+      "associated": {
+        "categories": [
+          "doctor",
+          "surgeon",
+          "nursing",
+          "procedure",
+          "ot",
+          "anesthetist"
+        ]
+      },
+      "source": {
+        "kind": "policy-clause",
+        "version": "SYN-v1",
+        "clause": "P.4",
+        "source": {
+          "documentId": "SYN-schedule",
+          "locator": "§P.4"
+        }
+      }
+    }
+  },
+  "options": {
+    "confirmedImport": true,
+    "reviewedSettlement": true,
+    "packageInclusions": [
+      {
+        "packageId": "P",
+        "lineId": "S",
+        "source": {
+          "documentId": "SYN-schedule",
+          "locator": "SYN package p.2",
+          "excerpt": "Surgeon fee included in fixed price."
+        }
+      }
+    ]
+  }
+}

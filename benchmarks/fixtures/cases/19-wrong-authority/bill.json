@@ -1,0 +1,12 @@
+{
+  "hospital": "SYNTHETIC Ward Zero",
+  "admission": "2024-11-30",
+  "lines": [
+    {
+      "id": "G",
+      "description": "Gloves (Exam / Nitrile)",
+      "category": "consumable",
+      "amount": 120
+    }
+  ]
+}

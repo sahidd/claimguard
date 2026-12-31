@@ -1,0 +1,28 @@
+{
+  "terms": {
+    "version": "SYN-v1",
+    "source": {
+      "documentId": "SYN-schedule",
+      "locator": "Reviewed benefits"
+    },
+    "claimType": "cashless",
+    "edition": {
+      "kind": "legacy-override",
+      "version": "IRDAI-2020-07-22",
+      "source": {
+        "documentId": "SYN-schedule",
+        "locator": "SYN endorsement E3",
+        "excerpt": "Renewal 2025 retains the July 2020 schedule for this admission."
+      }
+    },
+    "stay": [],
+    "conditions": {
+      "status": "confirmed",
+      "orderedSteps": []
+    }
+  },
+  "options": {
+    "confirmedImport": true,
+    "reviewedSettlement": true
+  }
+}

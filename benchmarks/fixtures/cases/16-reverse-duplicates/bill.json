@@ -1,0 +1,34 @@
+{
+  "hospital": "SYNTHETIC Ward Zero",
+  "admission": "2025-03-11",
+  "lines": [
+    {
+      "id": "V2",
+      "description": "DOCTOR VISIT",
+      "category": "doctor",
+      "amount": 800,
+      "date": "2025-03-11"
+    },
+    {
+      "id": "N1",
+      "description": "Nursing shift",
+      "category": "nursing",
+      "amount": 500,
+      "date": "2025-03-11"
+    },
+    {
+      "id": "V1",
+      "description": "Doctor visit",
+      "category": "doctor",
+      "amount": 800,
+      "date": "2025-03-11"
+    },
+    {
+      "id": "N2",
+      "description": "Nursing shift",
+      "category": "nursing",
+      "amount": 500,
+      "date": "2025-03-11"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "edition": "IRDAI-2024-05-29",
+  "selection": "admission-default",
+  "fragments": [],
+  "summaries": [
+    105000,
+    5000,
+    1000,
+    109000
+  ],
+  "lines": {
+    "B": {
+      "billed": 70000,
+      "approved": 70000,
+      "deducted": 0
+    },
+    "L": {
+      "billed": 30000,
+      "approved": 30000,
+      "deducted": 0
+    }
+  },
+  "findings": [
+    {
+      "rule": "CG-MATH-001",
+      "recipient": "HOSPITAL",
+      "lines": [
+        "B",
+        "L"
+      ],
+      "status": "confirmed",
+      "severity": "error",
+      "exportable": true,
+      "evidenceStatus": "CONFIRMED",
+      "citations": [],
+      "reportedPaise": 109000,
+      "expectedPaise": 104000,
+      "disputedPaise": 5000
+    }
+  ],
+  "reconciliation": {
+    "status": "unavailable",
+    "reasons": [
+      "header allocation",
+      "invoice totals",
+      "settlement base"
+    ],
+    "expected": null,
+    "observed": null
+  },
+  "waterfall": {
+    "totalBilledPaise": 109000,
+    "invoiceOverstatementPaise": 5000,
+    "hospitalDisputablePaise": 5000,
+    "policyValidDeductionsPaise": null,
+    "expectedNetPayablePaise": null,
+    "actualTpaApprovedPaise": null,
+    "insurerDisputablePaise": null,
+    "potentialRecoveryPaise": null
+  },
+  "orderedSteps": [],
+  "requestedPaise": {
+    "hospital": 5000,
+    "insurer": null
+  }
+}

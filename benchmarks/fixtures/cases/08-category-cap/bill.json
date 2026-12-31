@@ -1,0 +1,26 @@
+{
+  "hospital": "SYNTHETIC Ward Zero",
+  "admission": "2025-03-11",
+  "lines": [
+    {
+      "id": "R",
+      "description": "Suite",
+      "category": "room",
+      "amount": 5000
+    },
+    {
+      "id": "N",
+      "description": "Nursing",
+      "category": "nursing",
+      "amount": 2000,
+      "tariffLinkedToRoom": true
+    },
+    {
+      "id": "V",
+      "description": "Consultant",
+      "category": "doctor",
+      "amount": 1000,
+      "tariffLinkedToRoom": true
+    }
+  ]
+}

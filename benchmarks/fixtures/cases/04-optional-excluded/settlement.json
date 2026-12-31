@@ -1,0 +1,31 @@
+{
+  "reference": "SYN-04",
+  "entries": [
+    {
+      "id": "t-G",
+      "billLineRefs": [
+        "G"
+      ],
+      "description": "Gloves",
+      "billed": 85,
+      "approved": 0,
+      "deductions": [
+        {
+          "kind": "exclusion",
+          "amount": 85,
+          "reportedCitation": "O.2"
+        }
+      ]
+    },
+    {
+      "id": "t-M",
+      "billLineRefs": [
+        "M"
+      ],
+      "description": "Infusion",
+      "billed": 900,
+      "approved": 900,
+      "deductions": []
+    }
+  ]
+}

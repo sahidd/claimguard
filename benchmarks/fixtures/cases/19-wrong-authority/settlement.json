@@ -1,0 +1,26 @@
+{
+  "reference": "SYN-19",
+  "entries": [
+    {
+      "id": "t-G",
+      "billLineRefs": [
+        "G"
+      ],
+      "description": "Gloves",
+      "billed": 120,
+      "approved": 70,
+      "deductions": [
+        {
+          "kind": "exclusion",
+          "amount": 30,
+          "reportedCitation": "IRDAI List II, Item 2"
+        },
+        {
+          "kind": "exclusion",
+          "amount": 20,
+          "reportedCitation": "2020 Annexure I List I Item 56"
+        }
+      ]
+    }
+  ]
+}

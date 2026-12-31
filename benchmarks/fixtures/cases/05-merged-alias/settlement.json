@@ -1,0 +1,35 @@
+{
+  "reference": "SYN-05",
+  "entries": [
+    {
+      "id": "t-R",
+      "billLineRefs": [
+        "R"
+      ],
+      "description": "Bed",
+      "billed": 3000,
+      "approved": 3000,
+      "deductions": []
+    },
+    {
+      "id": "t-T",
+      "billLineRefs": [
+        "T"
+      ],
+      "description": "Treatment",
+      "billed": 2000,
+      "approved": 2000,
+      "deductions": []
+    },
+    {
+      "id": "t-A",
+      "billLineRefs": [
+        "A"
+      ],
+      "description": "File fee",
+      "billed": 350,
+      "approved": 350,
+      "deductions": []
+    }
+  ]
+}

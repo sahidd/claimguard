@@ -1,0 +1,31 @@
+{
+  "reference": "SYN-18",
+  "entries": [
+    {
+      "id": "t-T",
+      "billLineRefs": [
+        "T"
+      ],
+      "description": "Treatment",
+      "billed": 10000,
+      "approved": "7100.05",
+      "deductions": [
+        {
+          "kind": "deductible",
+          "amount": 1000,
+          "reportedCitation": "D.1"
+        },
+        {
+          "kind": "sub-limit",
+          "amount": "999.95",
+          "reportedCitation": "L.1"
+        },
+        {
+          "kind": "co-pay",
+          "amount": 900,
+          "reportedCitation": "C.1"
+        }
+      ]
+    }
+  ]
+}

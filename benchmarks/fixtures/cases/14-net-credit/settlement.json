@@ -1,0 +1,15 @@
+{
+  "reference": "SYN-14",
+  "entries": [
+    {
+      "id": "t-M",
+      "billLineRefs": [
+        "M"
+      ],
+      "description": "Net medication",
+      "billed": 135,
+      "approved": 135,
+      "deductions": []
+    }
+  ]
+}

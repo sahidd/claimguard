@@ -1,0 +1,39 @@
+{
+  "terms": {
+    "version": "SYN-v1",
+    "source": {
+      "documentId": "SYN-schedule",
+      "locator": "Reviewed benefits"
+    },
+    "claimType": "cashless",
+    "edition": {
+      "kind": "unresolved"
+    },
+    "stay": [
+      {
+        "id": "ward",
+        "unit": "room",
+        "from": "2024-05-29",
+        "through": "2024-05-29",
+        "actualRoomRatePerDayPaise": 450000,
+        "limit": {
+          "kind": "uncapped"
+        },
+        "evidence": [
+          {
+            "documentId": "SYN-schedule",
+            "locator": "Bed tariff ward"
+          }
+        ]
+      }
+    ],
+    "conditions": {
+      "status": "confirmed",
+      "orderedSteps": []
+    }
+  },
+  "options": {
+    "confirmedImport": true,
+    "reviewedSettlement": true
+  }
+}

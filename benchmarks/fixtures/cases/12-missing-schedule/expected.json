@@ -1,0 +1,62 @@
+{
+  "edition": "IRDAI-2024-05-29",
+  "selection": "admission-default",
+  "fragments": [],
+  "lines": {
+    "P": {
+      "billed": 2500000,
+      "approved": 2500000,
+      "deducted": 0
+    },
+    "O": {
+      "billed": 120000,
+      "approved": 120000,
+      "deducted": 0
+    }
+  },
+  "findings": [
+    {
+      "rule": "CG-PKG-001",
+      "recipient": "HOSPITAL",
+      "lines": [
+        "O",
+        "P"
+      ],
+      "status": "review",
+      "severity": "warning",
+      "exportable": true,
+      "evidenceStatus": "NEEDS_PACKAGE_SCHEDULE",
+      "citations": [],
+      "reportedPaise": 120000
+    }
+  ],
+  "reconciliation": {
+    "status": "complete",
+    "reasons": [],
+    "expected": {
+      "billed": 2620000,
+      "approved": 2620000,
+      "deducted": 0
+    },
+    "observed": {
+      "billed": 2620000,
+      "approved": 2620000,
+      "deducted": 0
+    }
+  },
+  "waterfall": {
+    "totalBilledPaise": 2620000,
+    "invoiceOverstatementPaise": 0,
+    "hospitalDisputablePaise": 0,
+    "policyValidDeductionsPaise": 0,
+    "expectedNetPayablePaise": 2620000,
+    "actualTpaApprovedPaise": 2620000,
+    "insurerDisputablePaise": 0,
+    "potentialRecoveryPaise": 0
+  },
+  "orderedSteps": [],
+  "requestedPaise": {
+    "hospital": null,
+    "insurer": null
+  }
+}

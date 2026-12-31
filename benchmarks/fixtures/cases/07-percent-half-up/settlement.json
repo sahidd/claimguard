@@ -1,0 +1,37 @@
+{
+  "reference": "SYN-07",
+  "entries": [
+    {
+      "id": "t-R",
+      "billLineRefs": [
+        "R"
+      ],
+      "description": "Bed",
+      "billed": 6000,
+      "approved": 3000,
+      "deductions": [
+        {
+          "kind": "room-cap",
+          "amount": 3000,
+          "reportedCitation": "B.1"
+        }
+      ]
+    },
+    {
+      "id": "t-V",
+      "billLineRefs": [
+        "V"
+      ],
+      "description": "Visit",
+      "billed": "100.01",
+      "approved": "50.00",
+      "deductions": [
+        {
+          "kind": "proportionate",
+          "amount": "50.01",
+          "reportedCitation": "P.4"
+        }
+      ]
+    }
+  ]
+}

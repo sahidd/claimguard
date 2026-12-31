@@ -1,0 +1,47 @@
+{
+  "terms": {
+    "version": "SYN-v1",
+    "source": {
+      "documentId": "SYN-schedule",
+      "locator": "Reviewed benefits"
+    },
+    "claimType": "cashless",
+    "edition": {
+      "kind": "unresolved"
+    },
+    "stay": [],
+    "conditions": {
+      "status": "confirmed",
+      "orderedSteps": []
+    },
+    "optionalCover": [
+      {
+        "item": {
+          "kind": "irdai-list",
+          "circular": "IRDAI/HLT/REG/CIR/193/07/2020",
+          "circularVersion": "IRDAI-2020-07-22",
+          "annexure": "I",
+          "list": "I",
+          "itemNumber": 56,
+          "page": 27,
+          "applicability": "historical",
+          "sourceUrl": "https://taxguru.in/wp-content/uploads/2020/07/Master-Circular-on-Standardization-of-Health-Insurance-Products-ANNEXURE.pdf#page=2"
+        },
+        "status": "covered",
+        "source": {
+          "kind": "policy-clause",
+          "version": "SYN-v1",
+          "clause": "O.2",
+          "source": {
+            "documentId": "SYN-schedule",
+            "locator": "§O.2"
+          }
+        }
+      }
+    ]
+  },
+  "options": {
+    "confirmedImport": true,
+    "reviewedSettlement": true
+  }
+}

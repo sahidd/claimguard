@@ -1,0 +1,84 @@
+{
+  "edition": "IRDAI-2024-05-29",
+  "selection": "admission-default",
+  "fragments": [],
+  "lines": {
+    "R": {
+      "billed": 300000,
+      "approved": 300000,
+      "deducted": 0
+    },
+    "T": {
+      "billed": 200000,
+      "approved": 200000,
+      "deducted": 0
+    },
+    "A": {
+      "billed": 35000,
+      "approved": 35000,
+      "deducted": 0
+    }
+  },
+  "findings": [
+    {
+      "rule": "match-review",
+      "recipient": "HOSPITAL",
+      "lines": [
+        "A"
+      ],
+      "status": "review",
+      "severity": "info",
+      "exportable": false,
+      "evidenceStatus": "REVIEW",
+      "citations": [
+        {
+          "circular": "IRDAI/HLT/REG/CIR/193/07/2020",
+          "circularVersion": "IRDAI-2020-07-22",
+          "annexure": "I",
+          "list": "II",
+          "itemNumber": 34,
+          "page": 29,
+          "applicability": "historical"
+        },
+        {
+          "circular": "IRDAI/HLT/REG/CIR/193/07/2020",
+          "circularVersion": "IRDAI-2020-07-22",
+          "annexure": "I",
+          "list": "IV",
+          "itemNumber": 1,
+          "page": 30,
+          "applicability": "historical"
+        }
+      ]
+    }
+  ],
+  "reconciliation": {
+    "status": "complete",
+    "reasons": [],
+    "expected": {
+      "billed": 535000,
+      "approved": 535000,
+      "deducted": 0
+    },
+    "observed": {
+      "billed": 535000,
+      "approved": 535000,
+      "deducted": 0
+    }
+  },
+  "waterfall": {
+    "totalBilledPaise": 535000,
+    "invoiceOverstatementPaise": 0,
+    "hospitalDisputablePaise": 0,
+    "policyValidDeductionsPaise": 0,
+    "expectedNetPayablePaise": 535000,
+    "actualTpaApprovedPaise": 535000,
+    "insurerDisputablePaise": 0,
+    "potentialRecoveryPaise": 0
+  },
+  "orderedSteps": [],
+  "requestedPaise": {
+    "hospital": null,
+    "insurer": null
+  }
+}

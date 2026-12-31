@@ -1,0 +1,44 @@
+{
+  "hospital": "SYNTHETIC Ward Zero",
+  "admission": "2025-03-11",
+  "lines": [
+    {
+      "id": "W",
+      "description": "Ward A",
+      "category": "room",
+      "amount": 5000,
+      "date": "2025-03-11"
+    },
+    {
+      "id": "X",
+      "description": "Doctor visit",
+      "category": "doctor",
+      "amount": 1000,
+      "date": "2025-03-11",
+      "tariffLinkedToRoom": true
+    },
+    {
+      "id": "U",
+      "description": "ICU bed",
+      "category": "icu",
+      "amount": 10000,
+      "date": "2025-03-12"
+    },
+    {
+      "id": "Z",
+      "description": "Ward B",
+      "category": "room",
+      "amount": 6000,
+      "date": "2025-03-13"
+    },
+    {
+      "id": "Y",
+      "description": "Doctor visit",
+      "category": "doctor",
+      "amount": 1000,
+      "date": "2025-03-13",
+      "tariffLinkedToRoom": true
+    }
+  ],
+  "discharge": "2025-03-13"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "page": 1,
+    "lines": [
+      "Hospital: SYNTHETIC Page Ward",
+      "Admission: 11-Mar-2025",
+      "Page 1 of 2",
+      "ID   Item    Amount",
+      "Z   Implant assembly    ₹1,23,45,678.90",
+      "Page Total   1,23,45,678.90"
+    ]
+  },
+  {
+    "page": 2,
+    "lines": [
+      "Page 2 of 2",
+      "ID   Item    Amount",
+      "M   Pharmacy dose    21.10",
+      "Grand Total    ₹1,23,45,700.00"
+    ]
+  }
+]

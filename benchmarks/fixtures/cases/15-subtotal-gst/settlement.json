@@ -1,0 +1,25 @@
+{
+  "reference": "SYN-15",
+  "entries": [
+    {
+      "id": "t-B",
+      "billLineRefs": [
+        "B"
+      ],
+      "description": "Panel",
+      "billed": 700,
+      "approved": 700,
+      "deductions": []
+    },
+    {
+      "id": "t-L",
+      "billLineRefs": [
+        "L"
+      ],
+      "description": "Culture",
+      "billed": 300,
+      "approved": 300,
+      "deductions": []
+    }
+  ]
+}

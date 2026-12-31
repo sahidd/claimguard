@@ -1,0 +1,25 @@
+{
+  "reference": "SYN-17",
+  "entries": [
+    {
+      "id": "t-line-1",
+      "billLineRefs": [
+        "line-1"
+      ],
+      "description": "Consult",
+      "billed": 950,
+      "approved": 950,
+      "deductions": []
+    },
+    {
+      "id": "t-line-2",
+      "billLineRefs": [
+        "line-2"
+      ],
+      "description": "Lab",
+      "billed": 300,
+      "approved": 300,
+      "deductions": []
+    }
+  ]
+}

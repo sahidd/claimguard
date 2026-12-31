@@ -1,0 +1,25 @@
+{
+  "reference": "SYN-03",
+  "entries": [
+    {
+      "id": "t-D",
+      "billLineRefs": [
+        "D"
+      ],
+      "description": "Dialysis",
+      "billed": 7800,
+      "approved": 7800,
+      "deductions": []
+    },
+    {
+      "id": "t-U",
+      "billLineRefs": [
+        "U"
+      ],
+      "description": "Sample cup",
+      "billed": 75,
+      "approved": 75,
+      "deductions": []
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "edition": "IRDAI-2024-05-29",
+  "selection": "admission-default",
+  "fragments": [],
+  "lines": {
+    "V1": {
+      "billed": 80000,
+      "approved": 80000,
+      "deducted": 0
+    },
+    "V2": {
+      "billed": 80000,
+      "approved": 0,
+      "deducted": 80000
+    },
+    "N1": {
+      "billed": 50000,
+      "approved": 50000,
+      "deducted": 0
+    },
+    "N2": {
+      "billed": 50000,
+      "approved": 50000,
+      "deducted": 0
+    }
+  },
+  "findings": [
+    {
+      "rule": "CG-DUP-001",
+      "recipient": "HOSPITAL",
+      "lines": [
+        "V1",
+        "V2"
+      ],
+      "status": "confirmed",
+      "severity": "error",
+      "exportable": true,
+      "evidenceStatus": "CONFIRMED",
+      "citations": [],
+      "reportedPaise": 80000,
+      "disputedPaise": 80000
+    }
+  ],
+  "reconciliation": {
+    "status": "complete",
+    "reasons": [],
+    "expected": {
+      "billed": 260000,
+      "approved": 180000,
+      "deducted": 80000
+    },
+    "observed": {
+      "billed": 260000,
+      "approved": 260000,
+      "deducted": 0
+    }
+  },
+  "waterfall": {
+    "totalBilledPaise": 260000,
+    "invoiceOverstatementPaise": 0,
+    "hospitalDisputablePaise": 80000,
+    "policyValidDeductionsPaise": 0,
+    "expectedNetPayablePaise": 180000,
+    "actualTpaApprovedPaise": 260000,
+    "insurerDisputablePaise": 0,
+    "potentialRecoveryPaise": 0
+  },
+  "orderedSteps": [],
+  "requestedPaise": {
+    "hospital": 80000,
+    "insurer": null
+  }
+}

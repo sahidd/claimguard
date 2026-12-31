@@ -1,0 +1,19 @@
+{
+  "hospital": "SYNTHETIC Ward Zero",
+  "admission": "2025-03-11",
+  "lines": [
+    {
+      "id": "R",
+      "description": "Single room",
+      "category": "room",
+      "amount": 5000
+    },
+    {
+      "id": "S",
+      "description": "Surgeon fee",
+      "category": "surgeon",
+      "amount": "10,001",
+      "tariffLinkedToRoom": true
+    }
+  ]
+}
