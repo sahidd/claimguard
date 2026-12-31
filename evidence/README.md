@@ -7,7 +7,7 @@ Record immutable commits and observed model metadata as stages finish. Use synth
 | 01 Understand | GPT-6 (Codex) | Unavailable | 6a7975a3ec432a79ced82ba4589391d39c722a1d | [Stage 01](01-understand.md), [spec](../docs/SPEC.md), [guardrails](../AGENTS.md) | Stage 1 foundation and source decisions. |
 | 02 Design | GPT-6 (Codex) | Unavailable | f4fb9ecaea2d15443bd6b285989a4c5384062c39 | [Stage 02](02-design.md), [architecture](../docs/ARCHITECTURE.md), [rules](../docs/IRDAI-RULES.md) | Complete. Locked edition defaults, tariff evidence, package rules and dispute routing. |
 | 03 Plan | `gpt-6-luna` → `gpt-6.2-sol` | Low → Medium (user-reported) | c992a83ad51c5d358b4956b28a368957d2501891 | [Stage 03](03-plan.md), [plan](../docs/PLAN.md) | Complete. Six workspaces and all five smoke tests verified. |
-| 04 Build | See milestone logs | See milestone logs | 5cdba20, 2a160a6, 47c8394, 1bce9aa, 8dba1bb | [Stage 04](04-build.md) | In progress. Catalog, imports, policy engine and dispute kit complete through M4.4. |
+| 04 Build | See milestone logs | See milestone logs | 5cdba20, 2a160a6, 47c8394, 1bce9aa, 8dba1bb, 4d137e9 | [Stage 04](04-build.md) | Complete through M4.5. Both browser workflows, exports and offline operation verified. |
 | 05 Test | Pending | Pending | Pending | [Stage 05](05-test.md), [benchmark evidence](benchmarks-model-comparison.md) | Pending |
 | 06 Review | Pending | Pending | Pending | [Stage 06](06-review.md) | Pending |
 | 07 Ship | Pending | Pending | Pending | [Stage 07](07-ship.md) | Pending |
