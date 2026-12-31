@@ -3,6 +3,18 @@ import fc from "fast-check";
 import { classifyCategory, parseHospitalBill, parseHospitalBillText } from "../src/index.js";
 import type { Bill, ImportResult } from "@claimguard/irdai-catalog";
 
+it("keeps conflicting admission evidence unresolved even after a repeated header", () => {
+  for (const input of [
+    "DOA: 28/05/2024\nAdmission: 29/05/2024\nDOA: 29/05/2024\nRoom 100",
+    { admission: "2024-05-28", doa: "2024-05-29", lines: [{ description: "Room", amount: 100 }] },
+  ]) {
+    const result = parseHospitalBill(input);
+    expect(result.document.admission).toBeUndefined();
+    expect(result.issues).toContainEqual(expect.objectContaining({ message: "Conflicting admission dates" }));
+    expect(result.confidence).toBe("LOW");
+  }
+});
+
 it("reads single-space dated OCR and keeps named subtotals and discounts separate", () => {
   const result = parseHospitalBillText([
     "Date Particulars Qty Rate Amount", "01/02/2025 Room Rent 1 1000 1000",

@@ -86,6 +86,22 @@ it("checks unsupported citations and preserves verified 17(b) authority separate
   expect(compare(item, 0).findings).toEqual([]);
 });
 
+it("does not assert 17(b) across missing, pre-effective or contradictory dates", () => {
+  const item = linked(line("a"));
+  const options = { edition: { kind: "manual", version: "IRDAI-2024-05-29" }, verified2024SettlementRule: ref } as const;
+  const early = "2024-05-28" as typeof terms.stay[number]["from"];
+  const { admission, ...undated } = bill(item);
+  const settlement = sheet(entry(item, 2000));
+  for (const report of [
+    audit(undated, settlement, terms, options),
+    audit({ ...undated, admission: early }, settlement, terms, options),
+    audit(bill(item), { ...settlement, issued: early }, terms, options),
+    audit(bill(item), settlement, { ...terms, through: early }, options),
+  ]) {
+    expect(report.findings.find(f => f.rule === "CG-TPA-UNCITED-001")?.citations).toEqual([]);
+  }
+});
+
 it("applies ordered policy steps to the remaining base and allocates equal remainders by ID", () => {
   const policy: PolicyTerms = { ...terms, conditions: { status: "confirmed", orderedSteps: [
     { id: "d", kind: "deductible", remaining: p(1), scope: "claim", source: clause },

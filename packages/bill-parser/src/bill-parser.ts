@@ -124,6 +124,7 @@ function parse(input: unknown, textOnly: boolean): ParsedImport<ParsedBill> {
   const log = new ImportLog();
   const bill: ParsedBill = { id: "bill", currency: "INR", schemaVersion: 1, lines: [], summaries: [] };
   let priority = 0;
+  let admissionUnresolved = false;
   const ids = new Set<string>();
   function summary(label: string, value: SourceAmount) {
     const name = key(label.replace(/@?\s*\(?\d+(?:\.\d+)?\s*%\)?$/, ""));
@@ -162,8 +163,22 @@ function parse(input: unknown, textOnly: boolean): ParsedImport<ParsedBill> {
         if (room) bill.roomCategory = room;
         const roomRate = amount(row, ["roomrateperday", "roomrentperday", "roomrateday", "roomrentday", "roomrate", "roomrent"]);
         if (roomRate?.paise !== undefined) bill.roomRatePerDayPaise = roomRate.paise;
-        const admission = field(f, "admission", "admissiondate", "dateofadmission", "doa");
-        if (admission) bill.admission = parseDate(admission);
+        const admission = ["admission", "admissiondate", "dateofadmission", "doa"].some(name => f[name] != null);
+        if (admission) {
+          try {
+            for (const name of ["admission", "admissiondate", "dateofadmission", "doa"]) {
+              const raw = field(f, name);
+              if (!raw) continue;
+              const value = parseDate(raw);
+              if (bill.admission && bill.admission !== value) throw new Error("Conflicting admission dates");
+              if (!admissionUnresolved) bill.admission = value;
+            }
+          } catch (error) {
+            admissionUnresolved = true;
+            delete bill.admission;
+            log.issues.push({ message: error instanceof Error ? error.message : "Invalid admission date", source: row.source });
+          }
+        }
         const discharge = field(f, "discharge", "dischargedate", "dateofdischarge", "dod");
         if (discharge) bill.discharge = parseDate(discharge);
         const issued = field(f, "issued", "billdate");

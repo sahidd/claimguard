@@ -3,7 +3,7 @@ import type {
   Balance, Citation, DeductionKind, LineItem, Paise, PolicyCitation,
   SettlementDeduction, SourceAmount, TpaSettlement,
 } from "@claimguard/irdai-catalog";
-import { Audit, covers, evidence } from "./audit.js";
+import { Audit, covers, date, evidence } from "./audit.js";
 import type { Entry } from "./audit.js";
 import { matchEntries } from "./matching.js";
 import { balance, money, sum, valid } from "./money.js";
@@ -53,7 +53,9 @@ function cited(ctx: Audit, kind: DeductionKind, lines: LineItem[], value?: strin
 function uncited(ctx: Audit, lines: LineItem[], entry?: Entry, deduction?: SettlementDeduction) {
   const citations: Citation[] = [];
   const proof = ctx.options.verified2024SettlementRule;
-  if (ctx.edition.kind !== "unresolved" && ctx.edition.version === "IRDAI-2024-05-29" && evidence(proof)) {
+  if (ctx.edition.kind !== "unresolved" && ctx.edition.version === "IRDAI-2024-05-29" && evidence(proof) &&
+      ctx.inTerm && date(ctx.bill.admission) && ctx.bill.admission! >= "2024-05-29" &&
+      (!ctx.settlement?.issued || (date(ctx.settlement.issued) && ctx.settlement.issued >= ctx.bill.admission!))) {
     citations.push({ kind: "irdai-clause", circular: "IRDAI/HLT/CIR/PRO/84/5/2024", version: "2024-05-29",
       clause: "Chapter I paragraph 17(b)", applicability: "confirmed",
       sourceUrl: "https://stableinvestor.com/wp-content/uploads/2024/06/Master-Circular-Health-Insurance-29052024.pdf#page=9" });
