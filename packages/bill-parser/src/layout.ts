@@ -26,8 +26,19 @@ function* jsonRows(input: unknown, mode: Mode, log: ImportLog): Generator<Row> {
       const json = input.replace(/^\uFEFF/, "");
       root.source.excerpt = json;
       JSON.parse(json); // Reject malformed syntax before preserving the decimal tokens.
-      const exact = json.replace(/"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,
-        token => token.startsWith('"') ? token : JSON.stringify(token));
+      // JSON.parse alone silently keeps the last duplicate, even for escaped keys.
+      const objects: Set<string>[] = [];
+      const exact = json.replace(/"(?:[^"\\]|\\.)*"(?:\s*:)?|[{}]|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g, token => {
+        if (token === "{") objects.push(new Set());
+        else if (token === "}") objects.pop();
+        else if (token.endsWith(":")) {
+          const name: string = JSON.parse(token.slice(0, -1));
+          const names = objects.at(-1)!;
+          if (names.has(name)) throw new Error("Duplicate JSON key");
+          names.add(name);
+        } else if (!token.startsWith('"')) return JSON.stringify(token);
+        return token;
+      });
       value = JSON.parse(exact);
     }
     let list = value;

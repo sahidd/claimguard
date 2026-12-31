@@ -2,7 +2,7 @@ import type { EvidenceRef, Paise, SourceAmount } from "@claimguard/irdai-catalog
 
 // Signed paise are intermediate values. Domain Paise always holds a magnitude.
 export function parseMoneyToPaise(input: string | number): number | null {
-  let value = String(input).trim().replace(/\u2212/g, "-");
+  let value = String(input).trim().replace(/\s+/g, " ").replace(/\u2212/g, "-");
   const accounting = value.startsWith("(") && value.endsWith(")");
   if (accounting) value = value.slice(1, -1).trim();
 
