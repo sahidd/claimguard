@@ -358,6 +358,12 @@ The renderer counts each supported charge once using the engine's finding-level 
 
 The audit edition and the original citation version appear separately. A numbered citation from a different edition appears as a historical reference. This preserves the exact registry citation, including its URL, without asserting current applicability. The insurer draft includes escalation routes without day counts. Both formats share the same content, with imported text neutralised before rendering.
 
+### M4.5 browser workflow
+
+The app imports local documents or synthetic samples in either mode. Review exposes source rows, unresolved fragments, overrides for dates and charges, and settlement mappings. The policy form covers one reviewed general-room stay and a separate ICU cap. It accepts a daily room amount, a percentage of sum insured, a verified room-category allowance, or an uncapped stay. Whole-claim adjustments follow the order displayed in the form. Leave terms unconfirmed when the documented order or scope differs.
+
+The production app preloads all audit code and embeds PDF.js worker source in the application bundle. A blob worker reads PDF text only, including when the device disconnects after the app loads. The production CSP denies connections and limits scripts and styles to the app origin. Session clearing drops imports, results and draft edits, cancels pending reads and revokes local download URLs. Printing exposes only the chosen letter. The Bima Bharosa variant wraps the generated GRO draft with an escalation request.
+
 ## Deterministic rule matrix
 
 Normalize first, establish provenance and match candidates, then evaluate billing and catalog findings, and finally reconcile and apply eligible settlement rules. Deduplicate findings by rule and source identity. Where rules overlap, the same paise can appear in multiple finding traces and only once in a reconciled dispute total.
