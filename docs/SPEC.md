@@ -364,6 +364,13 @@ The app imports local documents or synthetic samples in either mode. Review expo
 
 The production app preloads all audit code and embeds PDF.js worker source in the application bundle. A blob worker reads PDF text only, including when the device disconnects after the app loads. The production CSP denies connections and limits scripts and styles to the app origin. Session clearing drops imports, results and draft edits, cancels pending reads and revokes local download URLs. Printing exposes only the chosen letter. The Bima Bharosa variant wraps the generated GRO draft with an escalation request.
 
+### M5.1 reviewed synthetic cases
+
+The [paired fixtures](../benchmarks/fixtures/cases/) exercise the parser, audit and draft contracts. The [coverage matrix](../evidence/05-test.md#coverage-matrix) records their scope. A complete payment comparison can still include unresolved billing questions.
+
+- When a positive separate charge has several catalog candidates and relevant billing context, keep all candidates in a non-exportable `match-review` finding. Do not assign a unique list or price a correction from the label.
+- Use reviewed original and repeat IDs regardless of invoice order. Apply the correction to the identified repeat after checking the group. If other rules also correct that charge, remove the supported amount only once.
+
 ## Deterministic rule matrix
 
 Normalize first, establish provenance and match candidates, then evaluate billing and catalog findings, and finally reconcile and apply eligible settlement rules. Deduplicate findings by rule and source identity. Where rules overlap, the same paise can appear in multiple finding traces and only once in a reconciled dispute total.
