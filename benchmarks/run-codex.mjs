@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { buildPrompt, fixtures, benchmarkRoot } from "./dist/bench/inputs.js";
 import { outputSchema } from "./dist/bench/contract.js";
+import { publicEvents } from "./dist/bench/privacy.js";
 
 const matrix = [
   ["luna-low", "gpt-6-luna", "low"],
@@ -139,7 +140,7 @@ matrixLoop: for (const [id, model, effort] of matrix) {
       : unsupported.test(message) ? "unavailable"
       : result.code === 0 && end && parsed ? "completed"
       : result.code === 0 && end ? "invalid-output" : "cli-error";
-    writeFileSync(prefix + ".raw.jsonl", result.raw);
+    writeFileSync(prefix + ".raw.jsonl", publicEvents(result.raw));
     if (result.stderr) writeFileSync(prefix + ".stderr.txt", result.stderr);
     writeJson(prefix + ".meta.json", {
       requestedModel: model, requestedEffort: effort, ...sessionSettings(events, result.stderr),
