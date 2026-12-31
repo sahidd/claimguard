@@ -10,6 +10,7 @@ describe("money invariant benchmark plumbing", () => {
 
         expect(approved + deducted).toBe(billed);
       }),
+      { seed: 51004, numRuns: 100 },
     );
   });
 });

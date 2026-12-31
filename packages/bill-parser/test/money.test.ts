@@ -26,5 +26,5 @@ it("round trips signed minor units across Indian and international grouping", ()
       const decimal = String(Math.abs(paise) % 100).padStart(2, "0");
       expect(parseMoneyToPaise((paise < 0 ? "-" : "") + whole + "." + decimal)).toBe(paise);
     }
-  }));
+  }), { seed: 51003, numRuns: 100 });
 });

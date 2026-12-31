@@ -141,5 +141,5 @@ it("preserves malformed numeric rows exactly", () => {
     const result = parseHospitalBill("Description | Amount\n" + raw);
     expect(result.document.lines).toHaveLength(0);
     expect(result.unparsedLines[0]?.text).toBe(raw);
-  }));
+  }), { seed: 51002, numRuns: 100 });
 });
