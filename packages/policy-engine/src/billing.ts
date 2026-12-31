@@ -1,4 +1,4 @@
-import { matchCatalogItem, normalizeItemDescription } from "@claimguard/irdai-catalog";
+import { findCatalogMatches, normalizeItemDescription } from "@claimguard/irdai-catalog";
 import type { Category, LineItem, ListCitation, Paise } from "@claimguard/irdai-catalog";
 import { Audit, date, evidence, fixed } from "./audit.js";
 import { balance, extension, money, sum, valid } from "./money.js";
@@ -37,10 +37,22 @@ const contexts: Record<"II" | "III" | "IV", Category[]> = {
 };
 
 function catalog(ctx: Audit, line: LineItem, active: LineItem[]): ListCitation | undefined {
-  const match = matchCatalogItem(line.description, ctx.edition.kind === "unresolved" ? undefined : ctx.edition.version);
-  if (!match) return;
-  const citation: ListCitation = { ...match.listCitation };
-  if (ctx.edition.kind === "unresolved") citation.applicability = "unknown";
+  const matches = findCatalogMatches(line.description, ctx.edition.kind === "unresolved" ? undefined : ctx.edition.version);
+  const relatedTo = (list: keyof typeof contexts) => active.find(other => other !== line && compatible(other, line) &&
+    contexts[list].includes(other.category) && (list !== "III" || !other.serviceDate ||
+      !line.serviceDate || other.serviceDate === line.serviceDate));
+  const citations = matches.map(({ listCitation }): ListCitation => ctx.edition.kind === "unresolved"
+    ? { ...listCitation, applicability: "unknown" } : listCitation);
+  const match = matches[0];
+  const citation = citations[0];
+  if (!match || !citation) return;
+  if (matches.length > 1) {
+    if (line.separateCharge === "yes" && citations.some(c => c.list === "I" || relatedTo(c.list))) {
+      ctx.add({ rule: "match-review", severity: "info", lines: [line], citations,
+        message: "Multiple catalog items match this charge. Confirm the item or split the merged description." });
+    }
+    return;
+  }
   const { list } = citation;
   if (list === "I") {
     const covers = ctx.policy.optionalCover?.filter(c => c.item.itemNumber === citation.itemNumber &&
@@ -53,9 +65,7 @@ function catalog(ctx: Audit, line: LineItem, active: LineItem[]): ListCitation |
       message: "List I optional item. Coverage depends on the policy and riders." });
     if (!cover) ctx.block("Verify optional coverage for " + line.id);
   } else if (line.separateCharge === "yes") {
-    const related = active.find(other => other !== line && compatible(other, line) &&
-      contexts[list].includes(other.category) && (list !== "III" || !other.serviceDate ||
-        !line.serviceDate || other.serviceDate === line.serviceDate));
+    const related = relatedTo(list);
     if (related) ctx.add({ rule: list === "II" ? "CG-IRDAI-L2" : list === "III" ? "CG-IRDAI-L3" : "CG-IRDAI-L4",
       lines: [line, related], citations: [citation], reportedAmount: line.statedAmount,
       message: "Explain separate billing of " + match.entry.officialName + " in the related " + match.entry.subsumedInto + " charges." });

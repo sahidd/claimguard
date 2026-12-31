@@ -36,6 +36,17 @@ it.each([
   }
 });
 
+it("keeps all plausible citations for review without classifying a merged separate charge", () => {
+  const merged = line("m", "other", 500, "Admission / file opening fee");
+  const report = audit(bill(merged, line("r", "room"), line("t", "treatment")));
+  expect(report.findings).toMatchObject([{
+    rule: "match-review", status: "review", exportable: false, billLineIds: ["m"],
+    citations: [{ list: "II", itemNumber: 34, applicability: "historical" },
+      { list: "IV", itemNumber: 1, applicability: "historical" }],
+  }]);
+  expect(report.waterfall.hospitalDisputablePaise).toBe(0);
+});
+
 it("reviews near duplicate fees and requires evidence to remove an amount", () => {
   const a = line("a", "doctor", 100, "Visit");
   const b = line("b", "doctor", 100, "Visit Fee");
