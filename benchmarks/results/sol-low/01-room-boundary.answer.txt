@@ -1,0 +1,35 @@
+{
+  "edition": "IRDAI-2024-05-29",
+  "findings": [
+    {
+      "rule": "CG-IRDAI-L2",
+      "lineIds": ["H", "R"],
+      "recipient": "HOSPITAL",
+      "status": "review",
+      "citations": [
+        {
+          "kind": "irdai-list",
+          "circular": "IRDAI/HLT/REG/CIR/193/07/2020",
+          "edition": "IRDAI-2020-07-22",
+          "annexure": "I",
+          "list": "II",
+          "itemNumber": 2,
+          "applicability": "historical"
+        }
+      ],
+      "disputedPaise": null,
+      "inLetter": true
+    }
+  ],
+  "lines": [
+    {"id": "R", "billed": 450000, "approved": 450000, "deducted": 0, "payable": 450000},
+    {"id": "H", "billed": 12550, "approved": 12550, "deducted": 0, "payable": 12550}
+  ],
+  "reconciliation": {
+    "status": "complete",
+    "expected": {"billed": 462550, "approved": 462550, "deducted": 0, "payable": 462550},
+    "observed": {"billed": 462550, "approved": 462550, "deducted": 0, "payable": 462550}
+  },
+  "requestedPaise": {"HOSPITAL": null, "INSURER_GRO": null},
+  "dataEgress": false
+}

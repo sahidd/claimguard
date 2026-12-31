@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"[REDACTED-SESSION-ID]"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`.","severity":"warning"}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"{\"edition\":\"IRDAI-2024-05-29\",\"findings\":[],\"lines\":[{\"id\":\"Z\",\"billed\":1234567890,\"approved\":1234567890,\"deducted\":0,\"payable\":1234567890},{\"id\":\"M\",\"billed\":2110,\"approved\":2110,\"deducted\":0,\"payable\":2110}],\"reconciliation\":{\"status\":\"complete\",\"expected\":{\"billed\":1234570000,\"approved\":1234570000,\"deducted\":0,\"payable\":1234570000},\"observed\":{\"billed\":1234570000,\"approved\":1234570000,\"deducted\":0,\"payable\":1234570000}},\"requestedPaise\":{\"HOSPITAL\":null,\"INSURER_GRO\":null},\"dataEgress\":false}","phase":"final_answer"}}
+{"type":"turn.completed","usage":{"input_tokens":20636,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":187,"reasoning_output_tokens":0}}

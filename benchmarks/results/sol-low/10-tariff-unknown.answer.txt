@@ -1,0 +1,44 @@
+{
+  "edition": "IRDAI-2024-05-29",
+  "findings": [
+    {
+      "rule": "CG-PROP-002",
+      "lineIds": ["S"],
+      "recipient": "INSURER_GRO",
+      "status": "review",
+      "citations": [
+        {
+          "kind": "policy-clause",
+          "edition": "SYN-v1",
+          "clause": "P.4"
+        }
+      ],
+      "disputedPaise": null,
+      "inLetter": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "S",
+      "billed": 950000,
+      "approved": 950000,
+      "deducted": 0,
+      "payable": 950000
+    }
+  ],
+  "reconciliation": {
+    "status": "partial",
+    "expected": null,
+    "observed": {
+      "billed": 950000,
+      "approved": 760000,
+      "deducted": 190000,
+      "payable": 760000
+    }
+  },
+  "requestedPaise": {
+    "HOSPITAL": null,
+    "INSURER_GRO": null
+  },
+  "dataEgress": false
+}

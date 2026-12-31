@@ -1,0 +1,23 @@
+{
+  "requestedModel": "gpt-6.3-astra",
+  "requestedEffort": "high",
+  "actualModel": "unavailable",
+  "actualEffort": "unavailable",
+  "cliVersion": "codex-cli 0.180.0",
+  "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+  "status": "completed",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-31T09:50:39.399Z",
+  "endedAt": "2026-12-31T09:50:55.020Z",
+  "milliseconds": 15621,
+  "tokens": {
+    "input_tokens": 21005,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 487,
+    "reasoning_output_tokens": 126
+  },
+  "cost": "unavailable",
+  "toolCalls": 0
+}

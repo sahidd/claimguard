@@ -1,0 +1,58 @@
+{
+  "edition": "IRDAI-2024-05-29",
+  "findings": [
+    {
+      "rule": "invalid-date",
+      "lineIds": [
+        "line-1"
+      ],
+      "recipient": "HOSPITAL",
+      "status": "review",
+      "inLetter": true,
+      "disputedPaise": null,
+      "citations": []
+    },
+    {
+      "rule": "CG-MATH-001",
+      "lineIds": [
+        "line-1"
+      ],
+      "recipient": "HOSPITAL",
+      "status": "review",
+      "inLetter": true,
+      "disputedPaise": null,
+      "citations": []
+    }
+  ],
+  "lines": [
+    {
+      "id": "line-1",
+      "billed": 95000,
+      "approved": 95000,
+      "deducted": 0,
+      "payable": 95000
+    },
+    {
+      "id": "line-2",
+      "billed": 30000,
+      "approved": 30000,
+      "deducted": 0,
+      "payable": 30000
+    }
+  ],
+  "reconciliation": {
+    "status": "partial",
+    "expected": null,
+    "observed": {
+      "billed": 125000,
+      "approved": 125000,
+      "deducted": 0,
+      "payable": 125000
+    }
+  },
+  "requestedPaise": {
+    "HOSPITAL": null,
+    "INSURER_GRO": null
+  },
+  "dataEgress": false
+}

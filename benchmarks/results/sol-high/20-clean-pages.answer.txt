@@ -1,0 +1,40 @@
+{
+  "edition": "IRDAI-2024-05-29",
+  "findings": [],
+  "lines": [
+    {
+      "id": "Z",
+      "billed": 1234567890,
+      "approved": 1234567890,
+      "deducted": 0,
+      "payable": 1234567890
+    },
+    {
+      "id": "M",
+      "billed": 2110,
+      "approved": 2110,
+      "deducted": 0,
+      "payable": 2110
+    }
+  ],
+  "reconciliation": {
+    "status": "complete",
+    "expected": {
+      "billed": 1234570000,
+      "approved": 1234570000,
+      "deducted": 0,
+      "payable": 1234570000
+    },
+    "observed": {
+      "billed": 1234570000,
+      "approved": 1234570000,
+      "deducted": 0,
+      "payable": 1234570000
+    }
+  },
+  "requestedPaise": {
+    "HOSPITAL": null,
+    "INSURER_GRO": null
+  },
+  "dataEgress": false
+}

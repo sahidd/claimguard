@@ -1,0 +1,344 @@
+{
+  "edition": "IRDAI-2020-07-22",
+  "findings": [
+    {
+      "rule": "CG-TPA-UNCITED-001",
+      "lineIds": [
+        "M"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "inLetter": true,
+      "disputedPaise": null,
+      "citations": []
+    },
+    {
+      "rule": "CG-PROP-001",
+      "lineIds": [
+        "M"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "inLetter": true,
+      "disputedPaise": 10000,
+      "citations": [
+        {
+          "kind": "policy-clause",
+          "clause": "P.4",
+          "edition": "SYN-v1"
+        },
+        {
+          "kind": "irdai-clause",
+          "circular": "IRDAI/HLT/REG/CIR/151/06/2020",
+          "edition": "2020-06-11",
+          "clause": "4",
+          "applicability": "confirmed"
+        }
+      ]
+    },
+    {
+      "rule": "CG-TPA-UNCITED-001",
+      "lineIds": [
+        "J"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "inLetter": true,
+      "disputedPaise": null,
+      "citations": []
+    },
+    {
+      "rule": "CG-PROP-001",
+      "lineIds": [
+        "J"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "inLetter": true,
+      "disputedPaise": 200000,
+      "citations": [
+        {
+          "kind": "policy-clause",
+          "clause": "P.4",
+          "edition": "SYN-v1"
+        },
+        {
+          "kind": "irdai-clause",
+          "circular": "IRDAI/HLT/REG/CIR/151/06/2020",
+          "edition": "2020-06-11",
+          "clause": "4",
+          "applicability": "confirmed"
+        }
+      ]
+    },
+    {
+      "rule": "CG-TPA-UNCITED-001",
+      "lineIds": [
+        "D"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "inLetter": true,
+      "disputedPaise": null,
+      "citations": []
+    },
+    {
+      "rule": "CG-PROP-001",
+      "lineIds": [
+        "D"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "inLetter": true,
+      "disputedPaise": 30000,
+      "citations": [
+        {
+          "kind": "policy-clause",
+          "clause": "P.4",
+          "edition": "SYN-v1"
+        },
+        {
+          "kind": "irdai-clause",
+          "circular": "IRDAI/HLT/REG/CIR/151/06/2020",
+          "edition": "2020-06-11",
+          "clause": "4",
+          "applicability": "confirmed"
+        }
+      ]
+    },
+    {
+      "rule": "CG-TPA-UNCITED-001",
+      "lineIds": [
+        "C"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "inLetter": true,
+      "disputedPaise": null,
+      "citations": []
+    },
+    {
+      "rule": "CG-PROP-001",
+      "lineIds": [
+        "C"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "inLetter": true,
+      "disputedPaise": 5000,
+      "citations": [
+        {
+          "kind": "policy-clause",
+          "clause": "P.4",
+          "edition": "SYN-v1"
+        },
+        {
+          "kind": "irdai-clause",
+          "circular": "IRDAI/HLT/REG/CIR/151/06/2020",
+          "edition": "2020-06-11",
+          "clause": "4",
+          "applicability": "confirmed"
+        }
+      ]
+    },
+    {
+      "rule": "CG-TPA-UNCITED-001",
+      "lineIds": [
+        "X"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "inLetter": true,
+      "disputedPaise": null,
+      "citations": []
+    },
+    {
+      "rule": "CG-PROP-001",
+      "lineIds": [
+        "X"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "inLetter": true,
+      "disputedPaise": 25000,
+      "citations": [
+        {
+          "kind": "policy-clause",
+          "clause": "P.4",
+          "edition": "SYN-v1"
+        },
+        {
+          "kind": "irdai-clause",
+          "circular": "IRDAI/HLT/REG/CIR/151/06/2020",
+          "edition": "2020-06-11",
+          "clause": "4",
+          "applicability": "confirmed"
+        }
+      ]
+    },
+    {
+      "rule": "CG-TPA-UNCITED-001",
+      "lineIds": [
+        "A"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "inLetter": true,
+      "disputedPaise": null,
+      "citations": []
+    },
+    {
+      "rule": "CG-PROP-001",
+      "lineIds": [
+        "A"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "inLetter": true,
+      "disputedPaise": 10000,
+      "citations": [
+        {
+          "kind": "policy-clause",
+          "clause": "P.4",
+          "edition": "SYN-v1"
+        }
+      ]
+    },
+    {
+      "rule": "CG-TPA-UNCITED-001",
+      "lineIds": [
+        "P"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "inLetter": true,
+      "disputedPaise": null,
+      "citations": []
+    },
+    {
+      "rule": "CG-PROP-001",
+      "lineIds": [
+        "P"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "inLetter": true,
+      "disputedPaise": 400000,
+      "citations": [
+        {
+          "kind": "policy-clause",
+          "clause": "P.4",
+          "edition": "SYN-v1"
+        }
+      ]
+    },
+    {
+      "rule": "CG-TPA-UNCITED-001",
+      "lineIds": [
+        "U"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "inLetter": true,
+      "disputedPaise": null,
+      "citations": []
+    },
+    {
+      "rule": "CG-PROP-001",
+      "lineIds": [
+        "U"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "inLetter": true,
+      "disputedPaise": 80000,
+      "citations": [
+        {
+          "kind": "irdai-clause",
+          "circular": "IRDAI/HLT/REG/CIR/151/06/2020",
+          "edition": "2020-06-11",
+          "clause": "7",
+          "applicability": "confirmed"
+        }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "M",
+      "billed": 100000,
+      "approved": 100000,
+      "deducted": 0,
+      "payable": 100000
+    },
+    {
+      "id": "J",
+      "billed": 2000000,
+      "approved": 2000000,
+      "deducted": 0,
+      "payable": 2000000
+    },
+    {
+      "id": "D",
+      "billed": 300000,
+      "approved": 300000,
+      "deducted": 0,
+      "payable": 300000
+    },
+    {
+      "id": "C",
+      "billed": 50000,
+      "approved": 50000,
+      "deducted": 0,
+      "payable": 50000
+    },
+    {
+      "id": "X",
+      "billed": 250000,
+      "approved": 250000,
+      "deducted": 0,
+      "payable": 250000
+    },
+    {
+      "id": "A",
+      "billed": 100000,
+      "approved": 100000,
+      "deducted": 0,
+      "payable": 100000
+    },
+    {
+      "id": "P",
+      "billed": 4000000,
+      "approved": 4000000,
+      "deducted": 0,
+      "payable": 4000000
+    },
+    {
+      "id": "U",
+      "billed": 800000,
+      "approved": 800000,
+      "deducted": 0,
+      "payable": 800000
+    }
+  ],
+  "reconciliation": {
+    "status": "complete",
+    "expected": {
+      "billed": 7600000,
+      "approved": 7600000,
+      "deducted": 0,
+      "payable": 7600000
+    },
+    "observed": {
+      "billed": 7600000,
+      "approved": 6840000,
+      "deducted": 760000,
+      "payable": 6840000
+    }
+  },
+  "requestedPaise": {
+    "HOSPITAL": null,
+    "INSURER_GRO": 760000
+  },
+  "dataEgress": false
+}

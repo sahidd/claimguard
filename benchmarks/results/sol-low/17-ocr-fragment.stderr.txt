@@ -1,0 +1,1 @@
+2026-12-31T09:46:43.677646Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell

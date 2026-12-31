@@ -1,0 +1,23 @@
+{
+  "requestedModel": "gpt-6-luna",
+  "requestedEffort": "low",
+  "actualModel": "unavailable",
+  "actualEffort": "unavailable",
+  "cliVersion": "codex-cli 0.180.0",
+  "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+  "status": "completed",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-31T09:44:42.367Z",
+  "endedAt": "2026-12-31T09:45:07.566Z",
+  "milliseconds": 25199,
+  "tokens": {
+    "input_tokens": 21236,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1183,
+    "reasoning_output_tokens": 0
+  },
+  "cost": "unavailable",
+  "toolCalls": 0
+}

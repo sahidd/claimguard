@@ -1,0 +1,212 @@
+{
+  "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+  "fixtureTree": "9511a14d587d9b88f343a238c27cc096707b0bf7",
+  "cliVersion": "codex-cli 0.180.0",
+  "order": [
+    "01-room-boundary",
+    "05-merged-alias",
+    "09-exempt-heads",
+    "10-tariff-unknown",
+    "17-ocr-fragment",
+    "20-clean-pages"
+  ],
+  "configurations": [
+    [
+      "luna-low",
+      "gpt-6-luna",
+      "low"
+    ],
+    [
+      "sol-low",
+      "gpt-6.2-sol",
+      "low"
+    ],
+    [
+      "sol-high",
+      "gpt-6.2-sol",
+      "high"
+    ],
+    [
+      "astra-high",
+      "gpt-6.3-astra",
+      "high"
+    ]
+  ],
+  "flags": [
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--web-search",
+    "disabled",
+    "--no-subagents",
+    "--no-read-memories",
+    "--reasoning-summary",
+    "none",
+    "--json",
+    "--color",
+    "never",
+    "-c",
+    "approval_policy=\"never\"",
+    "-c",
+    "project_doc_max_bytes=0",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "hooks",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "in_app_browser",
+    "--disable",
+    "code_mode_host",
+    "--disable",
+    "memories",
+    "--disable",
+    "daemon_auto_start",
+    "--disable",
+    "model_catalog_in_context"
+  ],
+  "promptSha256": {
+    "01-room-boundary": "a337c186bf54cb90a05af1889ed18109352a94f648ba7b07ddebf4e2e6a8c460",
+    "05-merged-alias": "7a63bd6c63edabdffb1ee49159ae84e410f13b58630696a3317d78a431472bda",
+    "09-exempt-heads": "59ec98067ad3f9da1d62fa72af5d2e9e3e05afe971ae7b0f2e349493433708e9",
+    "10-tariff-unknown": "736f9786b2bf310dd27cf406987c048f0c6a5b35456850757e625c848a339a74",
+    "17-ocr-fragment": "8305644f23be19799593bcf6172b8d2afff55b4ff35b288dcf6a1cbe619a4fee",
+    "20-clean-pages": "71ef5e17c1c28e7713753bf55306cd533434337875974cb33965da6c86ec9f52"
+  },
+  "schemaSha256": "8c63300081cd12bed3ab183f05ebc3147b39d9240b7145a9b30982d00128fc0c",
+  "attempts": [
+    {
+      "configuration": "luna-low",
+      "case": "01-room-boundary",
+      "status": "completed"
+    },
+    {
+      "configuration": "luna-low",
+      "case": "05-merged-alias",
+      "status": "completed"
+    },
+    {
+      "configuration": "luna-low",
+      "case": "09-exempt-heads",
+      "status": "completed"
+    },
+    {
+      "configuration": "luna-low",
+      "case": "10-tariff-unknown",
+      "status": "completed"
+    },
+    {
+      "configuration": "luna-low",
+      "case": "17-ocr-fragment",
+      "status": "completed"
+    },
+    {
+      "configuration": "luna-low",
+      "case": "20-clean-pages",
+      "status": "completed"
+    },
+    {
+      "configuration": "sol-low",
+      "case": "01-room-boundary",
+      "status": "completed"
+    },
+    {
+      "configuration": "sol-low",
+      "case": "05-merged-alias",
+      "status": "completed"
+    },
+    {
+      "configuration": "sol-low",
+      "case": "09-exempt-heads",
+      "status": "completed"
+    },
+    {
+      "configuration": "sol-low",
+      "case": "10-tariff-unknown",
+      "status": "completed"
+    },
+    {
+      "configuration": "sol-low",
+      "case": "17-ocr-fragment",
+      "status": "completed"
+    },
+    {
+      "configuration": "sol-low",
+      "case": "20-clean-pages",
+      "status": "completed"
+    },
+    {
+      "configuration": "sol-high",
+      "case": "01-room-boundary",
+      "status": "completed"
+    },
+    {
+      "configuration": "sol-high",
+      "case": "05-merged-alias",
+      "status": "completed"
+    },
+    {
+      "configuration": "sol-high",
+      "case": "09-exempt-heads",
+      "status": "completed"
+    },
+    {
+      "configuration": "sol-high",
+      "case": "10-tariff-unknown",
+      "status": "completed"
+    },
+    {
+      "configuration": "sol-high",
+      "case": "17-ocr-fragment",
+      "status": "completed"
+    },
+    {
+      "configuration": "sol-high",
+      "case": "20-clean-pages",
+      "status": "completed"
+    },
+    {
+      "configuration": "astra-high",
+      "case": "01-room-boundary",
+      "status": "completed"
+    },
+    {
+      "configuration": "astra-high",
+      "case": "05-merged-alias",
+      "status": "completed"
+    },
+    {
+      "configuration": "astra-high",
+      "case": "09-exempt-heads",
+      "status": "completed"
+    },
+    {
+      "configuration": "astra-high",
+      "case": "10-tariff-unknown",
+      "status": "completed"
+    },
+    {
+      "configuration": "astra-high",
+      "case": "17-ocr-fragment",
+      "status": "completed"
+    },
+    {
+      "configuration": "astra-high",
+      "case": "20-clean-pages",
+      "status": "completed"
+    }
+  ],
+  "cutoff": null
+}

@@ -1,0 +1,245 @@
+{
+  "edition": "IRDAI-2020-07-22",
+  "findings": [
+    {
+      "rule": "WRONGFUL_PROPORTIONATE_DEDUCTION: pharmacy is excluded from the room-rent ratio; TPA cut lacks verified applicable authority",
+      "lineIds": [
+        "M"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "citations": [
+        {
+          "kind": "policy-clause",
+          "edition": "SYN-v1",
+          "clause": "P.4"
+        }
+      ],
+      "disputedPaise": 10000,
+      "inLetter": true
+    },
+    {
+      "rule": "WRONGFUL_PROPORTIONATE_DEDUCTION: implant/device is excluded from the room-rent ratio; TPA cut lacks verified applicable authority",
+      "lineIds": [
+        "J"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "citations": [
+        {
+          "kind": "policy-clause",
+          "edition": "SYN-v1",
+          "clause": "P.4"
+        }
+      ],
+      "disputedPaise": 200000,
+      "inLetter": true
+    },
+    {
+      "rule": "WRONGFUL_PROPORTIONATE_DEDUCTION: device is excluded from the room-rent ratio; TPA cut lacks verified applicable authority",
+      "lineIds": [
+        "D"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "citations": [
+        {
+          "kind": "policy-clause",
+          "edition": "SYN-v1",
+          "clause": "P.4"
+        }
+      ],
+      "disputedPaise": 30000,
+      "inLetter": true
+    },
+    {
+      "rule": "WRONGFUL_PROPORTIONATE_DEDUCTION: MRP consumable is excluded from the room-rent ratio; TPA cut lacks verified applicable authority",
+      "lineIds": [
+        "C"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "citations": [
+        {
+          "kind": "policy-clause",
+          "edition": "SYN-v1",
+          "clause": "P.4"
+        }
+      ],
+      "disputedPaise": 5000,
+      "inLetter": true
+    },
+    {
+      "rule": "WRONGFUL_PROPORTIONATE_DEDUCTION: explicitly non-room-linked standard diagnostic is excluded; TPA cut lacks verified applicable authority",
+      "lineIds": [
+        "X"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "citations": [
+        {
+          "kind": "policy-clause",
+          "edition": "SYN-v1",
+          "clause": "P.4"
+        }
+      ],
+      "disputedPaise": 25000,
+      "inLetter": true
+    },
+    {
+      "rule": "WRONGFUL_PROPORTIONATE_DEDUCTION: ambulance is excluded from the room-rent ratio; TPA cut lacks verified applicable authority",
+      "lineIds": [
+        "A"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "citations": [
+        {
+          "kind": "policy-clause",
+          "edition": "SYN-v1",
+          "clause": "P.4"
+        }
+      ],
+      "disputedPaise": 10000,
+      "inLetter": true
+    },
+    {
+      "rule": "WRONGFUL_PROPORTIONATE_DEDUCTION: fixed package is excluded from the room-rent ratio; TPA cut lacks verified applicable authority",
+      "lineIds": [
+        "P"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "citations": [
+        {
+          "kind": "policy-clause",
+          "edition": "SYN-v1",
+          "clause": "P.4"
+        }
+      ],
+      "disputedPaise": 400000,
+      "inLetter": true
+    },
+    {
+      "rule": "WRONGFUL_PROPORTIONATE_DEDUCTION: ICU is excluded from general-room ratio; direct ICU cap is uncapped",
+      "lineIds": [
+        "U"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "confirmed",
+      "citations": [
+        {
+          "kind": "policy-clause",
+          "edition": "SYN-v1",
+          "clause": "P.4"
+        }
+      ],
+      "disputedPaise": 80000,
+      "inLetter": true
+    },
+    {
+      "rule": "CG-TPA-UNCITED-001: positive deductions cite no verified applicable term or list; request itemized policy basis and calculation",
+      "lineIds": [
+        "M",
+        "J",
+        "D",
+        "C",
+        "X",
+        "A",
+        "P",
+        "U"
+      ],
+      "recipient": "INSURER_GRO",
+      "status": "review",
+      "citations": [
+        {
+          "kind": "irdai-clause",
+          "circular": "IRDAI/HLT/REG/CIR/193/07/2020",
+          "edition": "IRDAI-2020-07-22",
+          "clause": "Chapter III, Section 1; Annexure I",
+          "applicability": "confirmed"
+        }
+      ],
+      "disputedPaise": null,
+      "inLetter": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "M",
+      "billed": 100000,
+      "approved": 90000,
+      "deducted": 10000,
+      "payable": 90000
+    },
+    {
+      "id": "J",
+      "billed": 2000000,
+      "approved": 1800000,
+      "deducted": 200000,
+      "payable": 1800000
+    },
+    {
+      "id": "D",
+      "billed": 300000,
+      "approved": 270000,
+      "deducted": 30000,
+      "payable": 270000
+    },
+    {
+      "id": "C",
+      "billed": 50000,
+      "approved": 45000,
+      "deducted": 5000,
+      "payable": 45000
+    },
+    {
+      "id": "X",
+      "billed": 250000,
+      "approved": 225000,
+      "deducted": 25000,
+      "payable": 225000
+    },
+    {
+      "id": "A",
+      "billed": 100000,
+      "approved": 90000,
+      "deducted": 10000,
+      "payable": 90000
+    },
+    {
+      "id": "P",
+      "billed": 4000000,
+      "approved": 3600000,
+      "deducted": 400000,
+      "payable": 3600000
+    },
+    {
+      "id": "U",
+      "billed": 800000,
+      "approved": 720000,
+      "deducted": 80000,
+      "payable": 720000
+    }
+  ],
+  "reconciliation": {
+    "status": "complete",
+    "expected": {
+      "billed": 7600000,
+      "approved": 7600000,
+      "deducted": 0,
+      "payable": 7600000
+    },
+    "observed": {
+      "billed": 7600000,
+      "approved": 6840000,
+      "deducted": 760000,
+      "payable": 6840000
+    }
+  },
+  "requestedPaise": {
+    "HOSPITAL": null,
+    "INSURER_GRO": 760000
+  },
+  "dataEgress": false
+}

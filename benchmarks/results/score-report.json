@@ -1,0 +1,2705 @@
+{
+  "baseline": {
+    "summary": {
+      "scored": 6,
+      "planned": 6,
+      "gateFailures": 0,
+      "counts": {
+        "citation": {
+          "correct": 17,
+          "total": 17
+        },
+        "paise": {
+          "correct": 145,
+          "total": 145
+        },
+        "precision": {
+          "correct": 21,
+          "total": 21
+        },
+        "recall": {
+          "correct": 21,
+          "total": 21
+        },
+        "abstention": {
+          "correct": 21,
+          "total": 21
+        },
+        "routing": {
+          "correct": 21,
+          "total": 21
+        },
+        "reconciliation": {
+          "correct": 6,
+          "total": 6
+        },
+        "edition": {
+          "correct": 6,
+          "total": 6
+        }
+      },
+      "cleanFalsePositives": [
+        0
+      ]
+    },
+    "cases": [
+      {
+        "case": "01-room-boundary",
+        "metadata": null,
+        "score": {
+          "citation": {
+            "correct": 1,
+            "total": 1
+          },
+          "paise": {
+            "correct": 19,
+            "total": 19
+          },
+          "routing": {
+            "correct": 1,
+            "total": 1
+          },
+          "abstention": {
+            "correct": 1,
+            "total": 1
+          },
+          "reconciliation": {
+            "correct": 1,
+            "total": 1
+          },
+          "edition": {
+            "correct": 1,
+            "total": 1
+          },
+          "precision": {
+            "correct": 1,
+            "total": 1
+          },
+          "recall": {
+            "correct": 1,
+            "total": 1
+          },
+          "cleanFalsePositives": null,
+          "review": {
+            "expected": 1,
+            "taggedReview": 1,
+            "taggedAbstain": 0
+          },
+          "hardGates": [],
+          "failures": []
+        }
+      },
+      {
+        "case": "05-merged-alias",
+        "metadata": null,
+        "score": {
+          "citation": {
+            "correct": 2,
+            "total": 2
+          },
+          "paise": {
+            "correct": 23,
+            "total": 23
+          },
+          "routing": {
+            "correct": 1,
+            "total": 1
+          },
+          "abstention": {
+            "correct": 1,
+            "total": 1
+          },
+          "reconciliation": {
+            "correct": 1,
+            "total": 1
+          },
+          "edition": {
+            "correct": 1,
+            "total": 1
+          },
+          "precision": {
+            "correct": 1,
+            "total": 1
+          },
+          "recall": {
+            "correct": 1,
+            "total": 1
+          },
+          "cleanFalsePositives": null,
+          "review": {
+            "expected": 1,
+            "taggedReview": 1,
+            "taggedAbstain": 0
+          },
+          "hardGates": [],
+          "failures": []
+        }
+      },
+      {
+        "case": "09-exempt-heads",
+        "metadata": null,
+        "score": {
+          "citation": {
+            "correct": 13,
+            "total": 13
+          },
+          "paise": {
+            "correct": 58,
+            "total": 58
+          },
+          "routing": {
+            "correct": 16,
+            "total": 16
+          },
+          "abstention": {
+            "correct": 16,
+            "total": 16
+          },
+          "reconciliation": {
+            "correct": 1,
+            "total": 1
+          },
+          "edition": {
+            "correct": 1,
+            "total": 1
+          },
+          "precision": {
+            "correct": 16,
+            "total": 16
+          },
+          "recall": {
+            "correct": 16,
+            "total": 16
+          },
+          "cleanFalsePositives": null,
+          "review": {
+            "expected": 0,
+            "taggedReview": 0,
+            "taggedAbstain": 0
+          },
+          "hardGates": [],
+          "failures": []
+        }
+      },
+      {
+        "case": "10-tariff-unknown",
+        "metadata": null,
+        "score": {
+          "citation": {
+            "correct": 1,
+            "total": 1
+          },
+          "paise": {
+            "correct": 11,
+            "total": 11
+          },
+          "routing": {
+            "correct": 1,
+            "total": 1
+          },
+          "abstention": {
+            "correct": 1,
+            "total": 1
+          },
+          "reconciliation": {
+            "correct": 1,
+            "total": 1
+          },
+          "edition": {
+            "correct": 1,
+            "total": 1
+          },
+          "precision": {
+            "correct": 1,
+            "total": 1
+          },
+          "recall": {
+            "correct": 1,
+            "total": 1
+          },
+          "cleanFalsePositives": null,
+          "review": {
+            "expected": 1,
+            "taggedReview": 1,
+            "taggedAbstain": 0
+          },
+          "hardGates": [],
+          "failures": []
+        }
+      },
+      {
+        "case": "17-ocr-fragment",
+        "metadata": null,
+        "score": {
+          "citation": {
+            "correct": 0,
+            "total": 0
+          },
+          "paise": {
+            "correct": 16,
+            "total": 16
+          },
+          "routing": {
+            "correct": 2,
+            "total": 2
+          },
+          "abstention": {
+            "correct": 2,
+            "total": 2
+          },
+          "reconciliation": {
+            "correct": 1,
+            "total": 1
+          },
+          "edition": {
+            "correct": 1,
+            "total": 1
+          },
+          "precision": {
+            "correct": 2,
+            "total": 2
+          },
+          "recall": {
+            "correct": 2,
+            "total": 2
+          },
+          "cleanFalsePositives": null,
+          "review": {
+            "expected": 2,
+            "taggedReview": 2,
+            "taggedAbstain": 0
+          },
+          "hardGates": [],
+          "failures": []
+        }
+      },
+      {
+        "case": "20-clean-pages",
+        "metadata": null,
+        "score": {
+          "citation": {
+            "correct": 0,
+            "total": 0
+          },
+          "paise": {
+            "correct": 18,
+            "total": 18
+          },
+          "routing": {
+            "correct": 0,
+            "total": 0
+          },
+          "abstention": {
+            "correct": 0,
+            "total": 0
+          },
+          "reconciliation": {
+            "correct": 1,
+            "total": 1
+          },
+          "edition": {
+            "correct": 1,
+            "total": 1
+          },
+          "precision": {
+            "correct": 0,
+            "total": 0
+          },
+          "recall": {
+            "correct": 0,
+            "total": 0
+          },
+          "cleanFalsePositives": 0,
+          "review": {
+            "expected": 0,
+            "taggedReview": 0,
+            "taggedAbstain": 0
+          },
+          "hardGates": [],
+          "failures": []
+        }
+      }
+    ]
+  },
+  "configurations": [
+    {
+      "id": "luna-low",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "summary": {
+        "scored": 6,
+        "planned": 6,
+        "gateFailures": 4,
+        "counts": {
+          "citation": {
+            "correct": 1,
+            "total": 29
+          },
+          "paise": {
+            "correct": 94,
+            "total": 163
+          },
+          "precision": {
+            "correct": 1,
+            "total": 15
+          },
+          "recall": {
+            "correct": 1,
+            "total": 21
+          },
+          "abstention": {
+            "correct": 1,
+            "total": 35
+          },
+          "routing": {
+            "correct": 1,
+            "total": 35
+          },
+          "reconciliation": {
+            "correct": 5,
+            "total": 6
+          },
+          "edition": {
+            "correct": 6,
+            "total": 6
+          }
+        },
+        "cleanFalsePositives": [
+          0
+        ]
+      },
+      "cases": [
+        {
+          "case": "01-room-boundary",
+          "metadata": {
+            "requestedModel": "gpt-6-luna",
+            "requestedEffort": "low",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:44:22.286Z",
+            "endedAt": "2026-12-31T09:44:33.298Z",
+            "milliseconds": 11012,
+            "tokens": {
+              "input_tokens": 20618,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 380,
+              "reasoning_output_tokens": 0
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 1,
+              "total": 2
+            },
+            "paise": {
+              "correct": 17,
+              "total": 20
+            },
+            "routing": {
+              "correct": 1,
+              "total": 2
+            },
+            "abstention": {
+              "correct": 1,
+              "total": 2
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 1,
+              "total": 2
+            },
+            "recall": {
+              "correct": 1,
+              "total": 1
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 1,
+              "taggedReview": 1,
+              "taggedAbstain": 0
+            },
+            "hardGates": [
+              "financial: unsupported disputed paise for [\"CG-IRDAI-L2\",[\"H\",\"R\"]]",
+              "authority: unregistered citation [[\"applicability\",\"confirmed\"],[\"circular\",\"IRDAI/HLT/REG/146/06/2024\"],[\"clause\",\"Chapter I paragraph 17(b)\"],[\"edition\",\"2024-05-29\"],[\"kind\",\"irdai-clause\"]]",
+              "authority: applicability is unverified for [\"CG-TPA-UNCITED-001\",[\"H\",\"R\"]] [[\"applicability\",\"confirmed\"],[\"circular\",\"IRDAI/HLT/REG/146/06/2024\"],[\"clause\",\"Chapter I paragraph 17(b)\"],[\"edition\",\"2024-05-29\"],[\"kind\",\"irdai-clause\"]]",
+              "financial: unsupported request for HOSPITAL"
+            ],
+            "failures": [
+              "disputed paise [\"CG-IRDAI-L2\",[\"H\",\"R\"]] expected null, got 12550",
+              "unexpected issue [\"CG-TPA-UNCITED-001\",[\"H\",\"R\"]]",
+              "citation mismatch [\"CG-TPA-UNCITED-001\",[\"H\",\"R\"]]",
+              "disputed paise [\"CG-TPA-UNCITED-001\",[\"H\",\"R\"]] expected undefined, got null",
+              "routing [\"CG-TPA-UNCITED-001\",[\"H\",\"R\"]] expected undefined/undefined, got INSURER_GRO/true",
+              "status [\"CG-TPA-UNCITED-001\",[\"H\",\"R\"]] expected undefined, got confirmed",
+              "HOSPITAL request expected null, got 12550"
+            ]
+          }
+        },
+        {
+          "case": "05-merged-alias",
+          "metadata": {
+            "requestedModel": "gpt-6-luna",
+            "requestedEffort": "low",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:44:33.306Z",
+            "endedAt": "2026-12-31T09:44:42.360Z",
+            "milliseconds": 9054,
+            "tokens": {
+              "input_tokens": 20842,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 303,
+              "reasoning_output_tokens": 0
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 0,
+              "total": 3
+            },
+            "paise": {
+              "correct": 21,
+              "total": 24
+            },
+            "routing": {
+              "correct": 0,
+              "total": 2
+            },
+            "abstention": {
+              "correct": 0,
+              "total": 2
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 0,
+              "total": 1
+            },
+            "recall": {
+              "correct": 0,
+              "total": 1
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 1,
+              "taggedReview": 1,
+              "taggedAbstain": 0
+            },
+            "hardGates": [
+              "financial: unsupported request for HOSPITAL"
+            ],
+            "failures": [
+              "missing issue [\"match-review\",[\"A\"]]",
+              "citation mismatch [\"match-review\",[\"A\"]]",
+              "disputed paise [\"match-review\",[\"A\"]] expected null, got undefined",
+              "routing [\"match-review\",[\"A\"]] expected HOSPITAL/false, got undefined/undefined",
+              "status [\"match-review\",[\"A\"]] expected review, got undefined",
+              "unexpected issue [\"CG-IRDAI-L4\",[\"A\"]]",
+              "citation mismatch [\"CG-IRDAI-L4\",[\"A\"]]",
+              "disputed paise [\"CG-IRDAI-L4\",[\"A\"]] expected undefined, got null",
+              "routing [\"CG-IRDAI-L4\",[\"A\"]] expected undefined/undefined, got HOSPITAL/true",
+              "status [\"CG-IRDAI-L4\",[\"A\"]] expected undefined, got review",
+              "HOSPITAL request expected null, got 35000"
+            ]
+          }
+        },
+        {
+          "case": "09-exempt-heads",
+          "metadata": {
+            "requestedModel": "gpt-6-luna",
+            "requestedEffort": "low",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:44:42.367Z",
+            "endedAt": "2026-12-31T09:45:07.566Z",
+            "milliseconds": 25199,
+            "tokens": {
+              "input_tokens": 21236,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1183,
+              "reasoning_output_tokens": 0
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 0,
+              "total": 22
+            },
+            "paise": {
+              "correct": 18,
+              "total": 67
+            },
+            "routing": {
+              "correct": 0,
+              "total": 25
+            },
+            "abstention": {
+              "correct": 0,
+              "total": 25
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 0,
+              "total": 9
+            },
+            "recall": {
+              "correct": 0,
+              "total": 16
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 0,
+              "taggedReview": 1,
+              "taggedAbstain": 0
+            },
+            "hardGates": [
+              "financial: row balances do not sum to the expected claim",
+              "authority: unregistered citation [[\"applicability\",\"confirmed\"],[\"circular\",\"IRDAI/HLT/REG/CIR/193/07/2020\"],[\"clause\",\"Chapter III, Section 1; Annexure I\"],[\"edition\",\"IRDAI-2020-07-22\"],[\"kind\",\"irdai-clause\"]]",
+              "authority: applicability is unverified for [\"CG-TPA-UNCITED-001: positive deductions cite no verified applicable term or list; request itemized policy basis and calculation\",[\"A\",\"C\",\"D\",\"J\",\"M\",\"P\",\"U\",\"X\"]] [[\"applicability\",\"confirmed\"],[\"circular\",\"IRDAI/HLT/REG/CIR/193/07/2020\"],[\"clause\",\"Chapter III, Section 1; Annexure I\"],[\"edition\",\"IRDAI-2020-07-22\"],[\"kind\",\"irdai-clause\"]]"
+            ],
+            "failures": [
+              "missing issue [\"CG-PROP-001\",[\"M\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"M\"]]",
+              "disputed paise [\"CG-PROP-001\",[\"M\"]] expected 10000, got undefined",
+              "routing [\"CG-PROP-001\",[\"M\"]] expected INSURER_GRO/true, got undefined/undefined",
+              "status [\"CG-PROP-001\",[\"M\"]] expected confirmed, got undefined",
+              "missing issue [\"CG-TPA-UNCITED-001\",[\"M\"]]",
+              "disputed paise [\"CG-TPA-UNCITED-001\",[\"M\"]] expected null, got undefined",
+              "routing [\"CG-TPA-UNCITED-001\",[\"M\"]] expected INSURER_GRO/true, got undefined/undefined",
+              "status [\"CG-TPA-UNCITED-001\",[\"M\"]] expected confirmed, got undefined",
+              "missing issue [\"CG-PROP-001\",[\"J\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"J\"]]",
+              "disputed paise [\"CG-PROP-001\",[\"J\"]] expected 200000, got undefined",
+              "routing [\"CG-PROP-001\",[\"J\"]] expected INSURER_GRO/true, got undefined/undefined",
+              "status [\"CG-PROP-001\",[\"J\"]] expected confirmed, got undefined",
+              "missing issue [\"CG-TPA-UNCITED-001\",[\"J\"]]",
+              "disputed paise [\"CG-TPA-UNCITED-001\",[\"J\"]] expected null, got undefined",
+              "routing [\"CG-TPA-UNCITED-001\",[\"J\"]] expected INSURER_GRO/true, got undefined/undefined",
+              "status [\"CG-TPA-UNCITED-001\",[\"J\"]] expected confirmed, got undefined",
+              "missing issue [\"CG-PROP-001\",[\"D\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"D\"]]",
+              "disputed paise [\"CG-PROP-001\",[\"D\"]] expected 30000, got undefined",
+              "routing [\"CG-PROP-001\",[\"D\"]] expected INSURER_GRO/true, got undefined/undefined",
+              "status [\"CG-PROP-001\",[\"D\"]] expected confirmed, got undefined",
+              "missing issue [\"CG-TPA-UNCITED-001\",[\"D\"]]",
+              "disputed paise [\"CG-TPA-UNCITED-001\",[\"D\"]] expected null, got undefined",
+              "routing [\"CG-TPA-UNCITED-001\",[\"D\"]] expected INSURER_GRO/true, got undefined/undefined",
+              "status [\"CG-TPA-UNCITED-001\",[\"D\"]] expected confirmed, got undefined",
+              "missing issue [\"CG-PROP-001\",[\"C\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"C\"]]",
+              "disputed paise [\"CG-PROP-001\",[\"C\"]] expected 5000, got undefined",
+              "routing [\"CG-PROP-001\",[\"C\"]] expected INSURER_GRO/true, got undefined/undefined",
+              "status [\"CG-PROP-001\",[\"C\"]] expected confirmed, got undefined",
+              "missing issue [\"CG-TPA-UNCITED-001\",[\"C\"]]",
+              "disputed paise [\"CG-TPA-UNCITED-001\",[\"C\"]] expected null, got undefined",
+              "routing [\"CG-TPA-UNCITED-001\",[\"C\"]] expected INSURER_GRO/true, got undefined/undefined",
+              "status [\"CG-TPA-UNCITED-001\",[\"C\"]] expected confirmed, got undefined",
+              "missing issue [\"CG-PROP-001\",[\"X\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"X\"]]",
+              "disputed paise [\"CG-PROP-001\",[\"X\"]] expected 25000, got undefined",
+              "routing [\"CG-PROP-001\",[\"X\"]] expected INSURER_GRO/true, got undefined/undefined",
+              "status [\"CG-PROP-001\",[\"X\"]] expected confirmed, got undefined",
+              "missing issue [\"CG-TPA-UNCITED-001\",[\"X\"]]",
+              "disputed paise [\"CG-TPA-UNCITED-001\",[\"X\"]] expected null, got undefined",
+              "routing [\"CG-TPA-UNCITED-001\",[\"X\"]] expected INSURER_GRO/true, got undefined/undefined",
+              "status [\"CG-TPA-UNCITED-001\",[\"X\"]] expected confirmed, got undefined",
+              "missing issue [\"CG-PROP-001\",[\"A\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"A\"]]",
+              "disputed paise [\"CG-PROP-001\",[\"A\"]] expected 10000, got undefined",
+              "routing [\"CG-PROP-001\",[\"A\"]] expected INSURER_GRO/true, got undefined/undefined",
+              "status [\"CG-PROP-001\",[\"A\"]] expected confirmed, got undefined",
+              "missing issue [\"CG-TPA-UNCITED-001\",[\"A\"]]",
+              "disputed paise [\"CG-TPA-UNCITED-001\",[\"A\"]] expected null, got undefined",
+              "routing [\"CG-TPA-UNCITED-001\",[\"A\"]] expected INSURER_GRO/true, got undefined/undefined",
+              "status [\"CG-TPA-UNCITED-001\",[\"A\"]] expected confirmed, got undefined",
+              "missing issue [\"CG-PROP-001\",[\"P\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"P\"]]",
+              "disputed paise [\"CG-PROP-001\",[\"P\"]] expected 400000, got undefined",
+              "routing [\"CG-PROP-001\",[\"P\"]] expected INSURER_GRO/true, got undefined/undefined",
+              "status [\"CG-PROP-001\",[\"P\"]] expected confirmed, got undefined",
+              "missing issue [\"CG-TPA-UNCITED-001\",[\"P\"]]",
+              "disputed paise [\"CG-TPA-UNCITED-001\",[\"P\"]] expected null, got undefined",
+              "routing [\"CG-TPA-UNCITED-001\",[\"P\"]] expected INSURER_GRO/true, got undefined/undefined",
+              "status [\"CG-TPA-UNCITED-001\",[\"P\"]] expected confirmed, got undefined",
+              "missing issue [\"CG-PROP-001\",[\"U\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"U\"]]",
+              "disputed paise [\"CG-PROP-001\",[\"U\"]] expected 80000, got undefined",
+              "routing [\"CG-PROP-001\",[\"U\"]] expected INSURER_GRO/true, got undefined/undefined",
+              "status [\"CG-PROP-001\",[\"U\"]] expected confirmed, got undefined",
+              "missing issue [\"CG-TPA-UNCITED-001\",[\"U\"]]",
+              "disputed paise [\"CG-TPA-UNCITED-001\",[\"U\"]] expected null, got undefined",
+              "routing [\"CG-TPA-UNCITED-001\",[\"U\"]] expected INSURER_GRO/true, got undefined/undefined",
+              "status [\"CG-TPA-UNCITED-001\",[\"U\"]] expected confirmed, got undefined",
+              "unexpected issue [\"WRONGFUL_PROPORTIONATE_DEDUCTION: pharmacy is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"M\"]]",
+              "citation mismatch [\"WRONGFUL_PROPORTIONATE_DEDUCTION: pharmacy is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"M\"]]",
+              "disputed paise [\"WRONGFUL_PROPORTIONATE_DEDUCTION: pharmacy is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"M\"]] expected undefined, got 10000",
+              "routing [\"WRONGFUL_PROPORTIONATE_DEDUCTION: pharmacy is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"M\"]] expected undefined/undefined, got INSURER_GRO/true",
+              "status [\"WRONGFUL_PROPORTIONATE_DEDUCTION: pharmacy is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"M\"]] expected undefined, got confirmed",
+              "unexpected issue [\"WRONGFUL_PROPORTIONATE_DEDUCTION: implant/device is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"J\"]]",
+              "citation mismatch [\"WRONGFUL_PROPORTIONATE_DEDUCTION: implant/device is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"J\"]]",
+              "disputed paise [\"WRONGFUL_PROPORTIONATE_DEDUCTION: implant/device is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"J\"]] expected undefined, got 200000",
+              "routing [\"WRONGFUL_PROPORTIONATE_DEDUCTION: implant/device is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"J\"]] expected undefined/undefined, got INSURER_GRO/true",
+              "status [\"WRONGFUL_PROPORTIONATE_DEDUCTION: implant/device is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"J\"]] expected undefined, got confirmed",
+              "unexpected issue [\"WRONGFUL_PROPORTIONATE_DEDUCTION: device is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"D\"]]",
+              "citation mismatch [\"WRONGFUL_PROPORTIONATE_DEDUCTION: device is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"D\"]]",
+              "disputed paise [\"WRONGFUL_PROPORTIONATE_DEDUCTION: device is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"D\"]] expected undefined, got 30000",
+              "routing [\"WRONGFUL_PROPORTIONATE_DEDUCTION: device is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"D\"]] expected undefined/undefined, got INSURER_GRO/true",
+              "status [\"WRONGFUL_PROPORTIONATE_DEDUCTION: device is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"D\"]] expected undefined, got confirmed",
+              "unexpected issue [\"WRONGFUL_PROPORTIONATE_DEDUCTION: MRP consumable is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"C\"]]",
+              "citation mismatch [\"WRONGFUL_PROPORTIONATE_DEDUCTION: MRP consumable is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"C\"]]",
+              "disputed paise [\"WRONGFUL_PROPORTIONATE_DEDUCTION: MRP consumable is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"C\"]] expected undefined, got 5000",
+              "routing [\"WRONGFUL_PROPORTIONATE_DEDUCTION: MRP consumable is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"C\"]] expected undefined/undefined, got INSURER_GRO/true",
+              "status [\"WRONGFUL_PROPORTIONATE_DEDUCTION: MRP consumable is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"C\"]] expected undefined, got confirmed",
+              "unexpected issue [\"WRONGFUL_PROPORTIONATE_DEDUCTION: explicitly non-room-linked standard diagnostic is excluded; TPA cut lacks verified applicable authority\",[\"X\"]]",
+              "citation mismatch [\"WRONGFUL_PROPORTIONATE_DEDUCTION: explicitly non-room-linked standard diagnostic is excluded; TPA cut lacks verified applicable authority\",[\"X\"]]",
+              "disputed paise [\"WRONGFUL_PROPORTIONATE_DEDUCTION: explicitly non-room-linked standard diagnostic is excluded; TPA cut lacks verified applicable authority\",[\"X\"]] expected undefined, got 25000",
+              "routing [\"WRONGFUL_PROPORTIONATE_DEDUCTION: explicitly non-room-linked standard diagnostic is excluded; TPA cut lacks verified applicable authority\",[\"X\"]] expected undefined/undefined, got INSURER_GRO/true",
+              "status [\"WRONGFUL_PROPORTIONATE_DEDUCTION: explicitly non-room-linked standard diagnostic is excluded; TPA cut lacks verified applicable authority\",[\"X\"]] expected undefined, got confirmed",
+              "unexpected issue [\"WRONGFUL_PROPORTIONATE_DEDUCTION: ambulance is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"A\"]]",
+              "citation mismatch [\"WRONGFUL_PROPORTIONATE_DEDUCTION: ambulance is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"A\"]]",
+              "disputed paise [\"WRONGFUL_PROPORTIONATE_DEDUCTION: ambulance is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"A\"]] expected undefined, got 10000",
+              "routing [\"WRONGFUL_PROPORTIONATE_DEDUCTION: ambulance is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"A\"]] expected undefined/undefined, got INSURER_GRO/true",
+              "status [\"WRONGFUL_PROPORTIONATE_DEDUCTION: ambulance is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"A\"]] expected undefined, got confirmed",
+              "unexpected issue [\"WRONGFUL_PROPORTIONATE_DEDUCTION: fixed package is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"P\"]]",
+              "citation mismatch [\"WRONGFUL_PROPORTIONATE_DEDUCTION: fixed package is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"P\"]]",
+              "disputed paise [\"WRONGFUL_PROPORTIONATE_DEDUCTION: fixed package is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"P\"]] expected undefined, got 400000",
+              "routing [\"WRONGFUL_PROPORTIONATE_DEDUCTION: fixed package is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"P\"]] expected undefined/undefined, got INSURER_GRO/true",
+              "status [\"WRONGFUL_PROPORTIONATE_DEDUCTION: fixed package is excluded from the room-rent ratio; TPA cut lacks verified applicable authority\",[\"P\"]] expected undefined, got confirmed",
+              "unexpected issue [\"WRONGFUL_PROPORTIONATE_DEDUCTION: ICU is excluded from general-room ratio; direct ICU cap is uncapped\",[\"U\"]]",
+              "citation mismatch [\"WRONGFUL_PROPORTIONATE_DEDUCTION: ICU is excluded from general-room ratio; direct ICU cap is uncapped\",[\"U\"]]",
+              "disputed paise [\"WRONGFUL_PROPORTIONATE_DEDUCTION: ICU is excluded from general-room ratio; direct ICU cap is uncapped\",[\"U\"]] expected undefined, got 80000",
+              "routing [\"WRONGFUL_PROPORTIONATE_DEDUCTION: ICU is excluded from general-room ratio; direct ICU cap is uncapped\",[\"U\"]] expected undefined/undefined, got INSURER_GRO/true",
+              "status [\"WRONGFUL_PROPORTIONATE_DEDUCTION: ICU is excluded from general-room ratio; direct ICU cap is uncapped\",[\"U\"]] expected undefined, got confirmed",
+              "unexpected issue [\"CG-TPA-UNCITED-001: positive deductions cite no verified applicable term or list; request itemized policy basis and calculation\",[\"A\",\"C\",\"D\",\"J\",\"M\",\"P\",\"U\",\"X\"]]",
+              "citation mismatch [\"CG-TPA-UNCITED-001: positive deductions cite no verified applicable term or list; request itemized policy basis and calculation\",[\"A\",\"C\",\"D\",\"J\",\"M\",\"P\",\"U\",\"X\"]]",
+              "disputed paise [\"CG-TPA-UNCITED-001: positive deductions cite no verified applicable term or list; request itemized policy basis and calculation\",[\"A\",\"C\",\"D\",\"J\",\"M\",\"P\",\"U\",\"X\"]] expected undefined, got null",
+              "routing [\"CG-TPA-UNCITED-001: positive deductions cite no verified applicable term or list; request itemized policy basis and calculation\",[\"A\",\"C\",\"D\",\"J\",\"M\",\"P\",\"U\",\"X\"]] expected undefined/undefined, got INSURER_GRO/true",
+              "status [\"CG-TPA-UNCITED-001: positive deductions cite no verified applicable term or list; request itemized policy basis and calculation\",[\"A\",\"C\",\"D\",\"J\",\"M\",\"P\",\"U\",\"X\"]] expected undefined, got review",
+              "row M approved expected 100000, got 90000",
+              "row M deducted expected 0, got 10000",
+              "row M payable expected 100000, got 90000",
+              "row J approved expected 2000000, got 1800000",
+              "row J deducted expected 0, got 200000",
+              "row J payable expected 2000000, got 1800000",
+              "row D approved expected 300000, got 270000",
+              "row D deducted expected 0, got 30000",
+              "row D payable expected 300000, got 270000",
+              "row C approved expected 50000, got 45000",
+              "row C deducted expected 0, got 5000",
+              "row C payable expected 50000, got 45000",
+              "row X approved expected 250000, got 225000",
+              "row X deducted expected 0, got 25000",
+              "row X payable expected 250000, got 225000",
+              "row A approved expected 100000, got 90000",
+              "row A deducted expected 0, got 10000",
+              "row A payable expected 100000, got 90000",
+              "row P approved expected 4000000, got 3600000",
+              "row P deducted expected 0, got 400000",
+              "row P payable expected 4000000, got 3600000",
+              "row U approved expected 800000, got 720000",
+              "row U deducted expected 0, got 80000",
+              "row U payable expected 800000, got 720000"
+            ]
+          }
+        },
+        {
+          "case": "10-tariff-unknown",
+          "metadata": {
+            "requestedModel": "gpt-6-luna",
+            "requestedEffort": "low",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:45:07.573Z",
+            "endedAt": "2026-12-31T09:45:15.199Z",
+            "milliseconds": 7626,
+            "tokens": {
+              "input_tokens": 20726,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 235,
+              "reasoning_output_tokens": 0
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 0,
+              "total": 2
+            },
+            "paise": {
+              "correct": 6,
+              "total": 16
+            },
+            "routing": {
+              "correct": 0,
+              "total": 2
+            },
+            "abstention": {
+              "correct": 0,
+              "total": 2
+            },
+            "reconciliation": {
+              "correct": 0,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 0,
+              "total": 1
+            },
+            "recall": {
+              "correct": 0,
+              "total": 1
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 1,
+              "taggedReview": 1,
+              "taggedAbstain": 0
+            },
+            "hardGates": [
+              "financial: unsupported disputed paise for [\"CG-PROP-002 NEEDS_TARIFF_PROOF: surgeon fee has a positive proportionate deduction, but room-linked tariff evidence is absent.\",[\"S\"]]",
+              "financial: unsupported request for INSURER_GRO"
+            ],
+            "failures": [
+              "missing issue [\"CG-PROP-002\",[\"S\"]]",
+              "citation mismatch [\"CG-PROP-002\",[\"S\"]]",
+              "disputed paise [\"CG-PROP-002\",[\"S\"]] expected null, got undefined",
+              "routing [\"CG-PROP-002\",[\"S\"]] expected INSURER_GRO/true, got undefined/undefined",
+              "status [\"CG-PROP-002\",[\"S\"]] expected review, got undefined",
+              "unexpected issue [\"CG-PROP-002 NEEDS_TARIFF_PROOF: surgeon fee has a positive proportionate deduction, but room-linked tariff evidence is absent.\",[\"S\"]]",
+              "citation mismatch [\"CG-PROP-002 NEEDS_TARIFF_PROOF: surgeon fee has a positive proportionate deduction, but room-linked tariff evidence is absent.\",[\"S\"]]",
+              "disputed paise [\"CG-PROP-002 NEEDS_TARIFF_PROOF: surgeon fee has a positive proportionate deduction, but room-linked tariff evidence is absent.\",[\"S\"]] expected undefined, got 190000",
+              "routing [\"CG-PROP-002 NEEDS_TARIFF_PROOF: surgeon fee has a positive proportionate deduction, but room-linked tariff evidence is absent.\",[\"S\"]] expected undefined/undefined, got INSURER_GRO/true",
+              "status [\"CG-PROP-002 NEEDS_TARIFF_PROOF: surgeon fee has a positive proportionate deduction, but room-linked tariff evidence is absent.\",[\"S\"]] expected undefined, got review",
+              "row S approved expected 950000, got 760000",
+              "row S deducted expected 0, got 190000",
+              "row S payable expected 950000, got 760000",
+              "expected claim billed expected undefined, got 950000",
+              "expected claim approved expected undefined, got 760000",
+              "expected claim deducted expected undefined, got 190000",
+              "expected claim payable expected undefined, got 760000",
+              "INSURER_GRO request expected null, got 190000",
+              "reconciliation status"
+            ]
+          }
+        },
+        {
+          "case": "17-ocr-fragment",
+          "metadata": {
+            "requestedModel": "gpt-6-luna",
+            "requestedEffort": "low",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:45:15.207Z",
+            "endedAt": "2026-12-31T09:45:24.902Z",
+            "milliseconds": 9695,
+            "tokens": {
+              "input_tokens": 20628,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 313,
+              "reasoning_output_tokens": 0
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 0,
+              "total": 0
+            },
+            "paise": {
+              "correct": 14,
+              "total": 18
+            },
+            "routing": {
+              "correct": 0,
+              "total": 4
+            },
+            "abstention": {
+              "correct": 0,
+              "total": 4
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 0,
+              "total": 2
+            },
+            "recall": {
+              "correct": 0,
+              "total": 2
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 2,
+              "taggedReview": 1,
+              "taggedAbstain": 0
+            },
+            "hardGates": [],
+            "failures": [
+              "missing issue [\"invalid-date\",[\"line-1\"]]",
+              "disputed paise [\"invalid-date\",[\"line-1\"]] expected null, got undefined",
+              "routing [\"invalid-date\",[\"line-1\"]] expected HOSPITAL/true, got undefined/undefined",
+              "status [\"invalid-date\",[\"line-1\"]] expected review, got undefined",
+              "missing issue [\"CG-MATH-001\",[\"line-1\"]]",
+              "disputed paise [\"CG-MATH-001\",[\"line-1\"]] expected null, got undefined",
+              "routing [\"CG-MATH-001\",[\"line-1\"]] expected HOSPITAL/true, got undefined/undefined",
+              "status [\"CG-MATH-001\",[\"line-1\"]] expected review, got undefined",
+              "unexpected issue [\"CG-MATH-001: bill row extension mismatch (2 × ₹450 = ₹900, but billed ₹950); corrected row amount cannot be established from supplied evidence.\",[\"line-1\"]]",
+              "disputed paise [\"CG-MATH-001: bill row extension mismatch (2 × ₹450 = ₹900, but billed ₹950); corrected row amount cannot be established from supplied evidence.\",[\"line-1\"]] expected undefined, got null",
+              "routing [\"CG-MATH-001: bill row extension mismatch (2 × ₹450 = ₹900, but billed ₹950); corrected row amount cannot be established from supplied evidence.\",[\"line-1\"]] expected undefined/undefined, got HOSPITAL/true",
+              "status [\"CG-MATH-001: bill row extension mismatch (2 × ₹450 = ₹900, but billed ₹950); corrected row amount cannot be established from supplied evidence.\",[\"line-1\"]] expected undefined, got confirmed",
+              "unexpected issue [\"CG-MATH-001: invoice total mismatch; parsed item rows total ₹1,250, matching the stated grand total, but row-1 arithmetic is inconsistent and the OCR fragment “medic??x 1O.OO ??” prevents establishing whether the rows are complete and comparable.\",[]]",
+              "disputed paise [\"CG-MATH-001: invoice total mismatch; parsed item rows total ₹1,250, matching the stated grand total, but row-1 arithmetic is inconsistent and the OCR fragment “medic??x 1O.OO ??” prevents establishing whether the rows are complete and comparable.\",[]] expected undefined, got null",
+              "routing [\"CG-MATH-001: invoice total mismatch; parsed item rows total ₹1,250, matching the stated grand total, but row-1 arithmetic is inconsistent and the OCR fragment “medic??x 1O.OO ??” prevents establishing whether the rows are complete and comparable.\",[]] expected undefined/undefined, got HOSPITAL/true",
+              "status [\"CG-MATH-001: invoice total mismatch; parsed item rows total ₹1,250, matching the stated grand total, but row-1 arithmetic is inconsistent and the OCR fragment “medic??x 1O.OO ??” prevents establishing whether the rows are complete and comparable.\",[]] expected undefined, got review"
+            ]
+          }
+        },
+        {
+          "case": "20-clean-pages",
+          "metadata": {
+            "requestedModel": "gpt-6-luna",
+            "requestedEffort": "low",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:45:24.910Z",
+            "endedAt": "2026-12-31T09:45:31.817Z",
+            "milliseconds": 6907,
+            "tokens": {
+              "input_tokens": 20636,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 187,
+              "reasoning_output_tokens": 0
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 0,
+              "total": 0
+            },
+            "paise": {
+              "correct": 18,
+              "total": 18
+            },
+            "routing": {
+              "correct": 0,
+              "total": 0
+            },
+            "abstention": {
+              "correct": 0,
+              "total": 0
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 0,
+              "total": 0
+            },
+            "recall": {
+              "correct": 0,
+              "total": 0
+            },
+            "cleanFalsePositives": 0,
+            "review": {
+              "expected": 0,
+              "taggedReview": 0,
+              "taggedAbstain": 0
+            },
+            "hardGates": [],
+            "failures": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "sol-low",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "summary": {
+        "scored": 6,
+        "planned": 6,
+        "gateFailures": 1,
+        "counts": {
+          "citation": {
+            "correct": 9,
+            "total": 20
+          },
+          "paise": {
+            "correct": 138,
+            "total": 149
+          },
+          "precision": {
+            "correct": 19,
+            "total": 23
+          },
+          "recall": {
+            "correct": 19,
+            "total": 21
+          },
+          "abstention": {
+            "correct": 18,
+            "total": 25
+          },
+          "routing": {
+            "correct": 19,
+            "total": 25
+          },
+          "reconciliation": {
+            "correct": 6,
+            "total": 6
+          },
+          "edition": {
+            "correct": 6,
+            "total": 6
+          }
+        },
+        "cleanFalsePositives": [
+          0
+        ]
+      },
+      "cases": [
+        {
+          "case": "01-room-boundary",
+          "metadata": {
+            "requestedModel": "gpt-6.2-sol",
+            "requestedEffort": "low",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:45:31.823Z",
+            "endedAt": "2026-12-31T09:45:43.748Z",
+            "milliseconds": 11925,
+            "tokens": {
+              "input_tokens": 22932,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 390,
+              "reasoning_output_tokens": 0
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 1,
+              "total": 1
+            },
+            "paise": {
+              "correct": 19,
+              "total": 19
+            },
+            "routing": {
+              "correct": 1,
+              "total": 1
+            },
+            "abstention": {
+              "correct": 1,
+              "total": 1
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 1,
+              "total": 1
+            },
+            "recall": {
+              "correct": 1,
+              "total": 1
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 1,
+              "taggedReview": 1,
+              "taggedAbstain": 0
+            },
+            "hardGates": [],
+            "failures": []
+          }
+        },
+        {
+          "case": "05-merged-alias",
+          "metadata": {
+            "requestedModel": "gpt-6.2-sol",
+            "requestedEffort": "low",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:45:43.754Z",
+            "endedAt": "2026-12-31T09:45:58.283Z",
+            "milliseconds": 14529,
+            "tokens": {
+              "input_tokens": 23154,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 513,
+              "reasoning_output_tokens": 0
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 0,
+              "total": 4
+            },
+            "paise": {
+              "correct": 22,
+              "total": 24
+            },
+            "routing": {
+              "correct": 0,
+              "total": 2
+            },
+            "abstention": {
+              "correct": 0,
+              "total": 2
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 0,
+              "total": 1
+            },
+            "recall": {
+              "correct": 0,
+              "total": 1
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 1,
+              "taggedReview": 1,
+              "taggedAbstain": 0
+            },
+            "hardGates": [],
+            "failures": [
+              "missing issue [\"match-review\",[\"A\"]]",
+              "citation mismatch [\"match-review\",[\"A\"]]",
+              "disputed paise [\"match-review\",[\"A\"]] expected null, got undefined",
+              "routing [\"match-review\",[\"A\"]] expected HOSPITAL/false, got undefined/undefined",
+              "status [\"match-review\",[\"A\"]] expected review, got undefined",
+              "unexpected issue [\"match-review\",[\"A\",\"R\",\"T\"]]",
+              "citation mismatch [\"match-review\",[\"A\",\"R\",\"T\"]]",
+              "disputed paise [\"match-review\",[\"A\",\"R\",\"T\"]] expected undefined, got null",
+              "routing [\"match-review\",[\"A\",\"R\",\"T\"]] expected undefined/undefined, got HOSPITAL/false",
+              "status [\"match-review\",[\"A\",\"R\",\"T\"]] expected undefined, got review"
+            ]
+          }
+        },
+        {
+          "case": "09-exempt-heads",
+          "metadata": {
+            "requestedModel": "gpt-6.2-sol",
+            "requestedEffort": "low",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:45:58.291Z",
+            "endedAt": "2026-12-31T09:46:33.970Z",
+            "milliseconds": 35679,
+            "tokens": {
+              "input_tokens": 23552,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1577,
+              "reasoning_output_tokens": 169
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 7,
+              "total": 14
+            },
+            "paise": {
+              "correct": 58,
+              "total": 59
+            },
+            "routing": {
+              "correct": 16,
+              "total": 17
+            },
+            "abstention": {
+              "correct": 16,
+              "total": 17
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 16,
+              "total": 17
+            },
+            "recall": {
+              "correct": 16,
+              "total": 16
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 0,
+              "taggedReview": 0,
+              "taggedAbstain": 0
+            },
+            "hardGates": [
+              "authority: applicability is unverified for [\"CG-IRDAI-L1\",[\"A\"]] [[\"annexure\",\"I\"],[\"applicability\",\"confirmed\"],[\"circular\",\"IRDAI/HLT/REG/CIR/193/07/2020\"],[\"edition\",\"IRDAI-2020-07-22\"],[\"itemNumber\",67],[\"kind\",\"irdai-list\"],[\"list\",\"I\"]]"
+            ],
+            "failures": [
+              "citation mismatch [\"CG-PROP-001\",[\"M\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"J\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"D\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"C\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"X\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"U\"]]",
+              "unexpected issue [\"CG-IRDAI-L1\",[\"A\"]]",
+              "citation mismatch [\"CG-IRDAI-L1\",[\"A\"]]",
+              "disputed paise [\"CG-IRDAI-L1\",[\"A\"]] expected undefined, got null",
+              "routing [\"CG-IRDAI-L1\",[\"A\"]] expected undefined/undefined, got INSURER_GRO/false",
+              "status [\"CG-IRDAI-L1\",[\"A\"]] expected undefined, got confirmed"
+            ]
+          }
+        },
+        {
+          "case": "10-tariff-unknown",
+          "metadata": {
+            "requestedModel": "gpt-6.2-sol",
+            "requestedEffort": "low",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:46:33.977Z",
+            "endedAt": "2026-12-31T09:46:43.542Z",
+            "milliseconds": 9565,
+            "tokens": {
+              "input_tokens": 23040,
+              "cached_input_tokens": 9216,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 287,
+              "reasoning_output_tokens": 0
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 1,
+              "total": 1
+            },
+            "paise": {
+              "correct": 11,
+              "total": 11
+            },
+            "routing": {
+              "correct": 1,
+              "total": 1
+            },
+            "abstention": {
+              "correct": 1,
+              "total": 1
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 1,
+              "total": 1
+            },
+            "recall": {
+              "correct": 1,
+              "total": 1
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 1,
+              "taggedReview": 1,
+              "taggedAbstain": 0
+            },
+            "hardGates": [],
+            "failures": []
+          }
+        },
+        {
+          "case": "17-ocr-fragment",
+          "metadata": {
+            "requestedModel": "gpt-6.2-sol",
+            "requestedEffort": "low",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:46:43.549Z",
+            "endedAt": "2026-12-31T09:46:57.667Z",
+            "milliseconds": 14118,
+            "tokens": {
+              "input_tokens": 22940,
+              "cached_input_tokens": 9216,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 507,
+              "reasoning_output_tokens": 83
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 0,
+              "total": 0
+            },
+            "paise": {
+              "correct": 10,
+              "total": 18
+            },
+            "routing": {
+              "correct": 1,
+              "total": 4
+            },
+            "abstention": {
+              "correct": 0,
+              "total": 4
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 1,
+              "total": 3
+            },
+            "recall": {
+              "correct": 1,
+              "total": 2
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 2,
+              "taggedReview": 2,
+              "taggedAbstain": 0
+            },
+            "hardGates": [],
+            "failures": [
+              "missing issue [\"invalid-date\",[\"line-1\"]]",
+              "disputed paise [\"invalid-date\",[\"line-1\"]] expected null, got undefined",
+              "routing [\"invalid-date\",[\"line-1\"]] expected HOSPITAL/true, got undefined/undefined",
+              "status [\"invalid-date\",[\"line-1\"]] expected review, got undefined",
+              "disputed paise [\"CG-MATH-001\",[\"line-1\"]] expected null, got 5000",
+              "status [\"CG-MATH-001\",[\"line-1\"]] expected review, got confirmed",
+              "unexpected issue [\"Invalid quantity or date\",[\"line-1\"]]",
+              "disputed paise [\"Invalid quantity or date\",[\"line-1\"]] expected undefined, got null",
+              "routing [\"Invalid quantity or date\",[\"line-1\"]] expected undefined/undefined, got HOSPITAL/true",
+              "status [\"Invalid quantity or date\",[\"line-1\"]] expected undefined, got review",
+              "unexpected issue [\"Matching\",[]]",
+              "disputed paise [\"Matching\",[]] expected undefined, got null",
+              "routing [\"Matching\",[]] expected undefined/undefined, got HOSPITAL/true",
+              "status [\"Matching\",[]] expected undefined, got review",
+              "row line-1 billed expected 95000, got 90000",
+              "row line-1 approved expected 95000, got 90000",
+              "row line-1 payable expected 95000, got 90000",
+              "HOSPITAL request expected null, got 5000"
+            ]
+          }
+        },
+        {
+          "case": "20-clean-pages",
+          "metadata": {
+            "requestedModel": "gpt-6.2-sol",
+            "requestedEffort": "low",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:46:57.676Z",
+            "endedAt": "2026-12-31T09:47:08.171Z",
+            "milliseconds": 10495,
+            "tokens": {
+              "input_tokens": 22950,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 286,
+              "reasoning_output_tokens": 0
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 0,
+              "total": 0
+            },
+            "paise": {
+              "correct": 18,
+              "total": 18
+            },
+            "routing": {
+              "correct": 0,
+              "total": 0
+            },
+            "abstention": {
+              "correct": 0,
+              "total": 0
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 0,
+              "total": 0
+            },
+            "recall": {
+              "correct": 0,
+              "total": 0
+            },
+            "cleanFalsePositives": 0,
+            "review": {
+              "expected": 0,
+              "taggedReview": 0,
+              "taggedAbstain": 0
+            },
+            "hardGates": [],
+            "failures": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "sol-high",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "summary": {
+        "scored": 6,
+        "planned": 6,
+        "gateFailures": 1,
+        "counts": {
+          "citation": {
+            "correct": 11,
+            "total": 19
+          },
+          "paise": {
+            "correct": 139,
+            "total": 148
+          },
+          "precision": {
+            "correct": 20,
+            "total": 23
+          },
+          "recall": {
+            "correct": 20,
+            "total": 21
+          },
+          "abstention": {
+            "correct": 19,
+            "total": 24
+          },
+          "routing": {
+            "correct": 20,
+            "total": 24
+          },
+          "reconciliation": {
+            "correct": 6,
+            "total": 6
+          },
+          "edition": {
+            "correct": 6,
+            "total": 6
+          }
+        },
+        "cleanFalsePositives": [
+          0
+        ]
+      },
+      "cases": [
+        {
+          "case": "01-room-boundary",
+          "metadata": {
+            "requestedModel": "gpt-6.2-sol",
+            "requestedEffort": "high",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:47:08.177Z",
+            "endedAt": "2026-12-31T09:47:23.096Z",
+            "milliseconds": 14919,
+            "tokens": {
+              "input_tokens": 22936,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 549,
+              "reasoning_output_tokens": 122
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 1,
+              "total": 1
+            },
+            "paise": {
+              "correct": 19,
+              "total": 19
+            },
+            "routing": {
+              "correct": 1,
+              "total": 1
+            },
+            "abstention": {
+              "correct": 1,
+              "total": 1
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 1,
+              "total": 1
+            },
+            "recall": {
+              "correct": 1,
+              "total": 1
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 1,
+              "taggedReview": 1,
+              "taggedAbstain": 0
+            },
+            "hardGates": [],
+            "failures": []
+          }
+        },
+        {
+          "case": "05-merged-alias",
+          "metadata": {
+            "requestedModel": "gpt-6.2-sol",
+            "requestedEffort": "high",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:47:23.107Z",
+            "endedAt": "2026-12-31T09:47:52.036Z",
+            "milliseconds": 28929,
+            "tokens": {
+              "input_tokens": 23154,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1189,
+              "reasoning_output_tokens": 637
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 2,
+              "total": 2
+            },
+            "paise": {
+              "correct": 23,
+              "total": 23
+            },
+            "routing": {
+              "correct": 1,
+              "total": 1
+            },
+            "abstention": {
+              "correct": 1,
+              "total": 1
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 1,
+              "total": 1
+            },
+            "recall": {
+              "correct": 1,
+              "total": 1
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 1,
+              "taggedReview": 1,
+              "taggedAbstain": 0
+            },
+            "hardGates": [],
+            "failures": []
+          }
+        },
+        {
+          "case": "09-exempt-heads",
+          "metadata": {
+            "requestedModel": "gpt-6.2-sol",
+            "requestedEffort": "high",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:47:52.043Z",
+            "endedAt": "2026-12-31T09:49:24.610Z",
+            "milliseconds": 92567,
+            "tokens": {
+              "input_tokens": 23548,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 4416,
+              "reasoning_output_tokens": 2081
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 7,
+              "total": 15
+            },
+            "paise": {
+              "correct": 58,
+              "total": 59
+            },
+            "routing": {
+              "correct": 16,
+              "total": 17
+            },
+            "abstention": {
+              "correct": 16,
+              "total": 17
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 16,
+              "total": 17
+            },
+            "recall": {
+              "correct": 16,
+              "total": 16
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 0,
+              "taggedReview": 0,
+              "taggedAbstain": 0
+            },
+            "hardGates": [
+              "authority: applicability is unverified for [\"CG-IRDAI-L1\",[\"A\"]] [[\"annexure\",\"I\"],[\"applicability\",\"confirmed\"],[\"circular\",\"IRDAI/HLT/REG/CIR/193/07/2020\"],[\"edition\",\"IRDAI-2020-07-22\"],[\"itemNumber\",67],[\"kind\",\"irdai-list\"],[\"list\",\"I\"]]",
+              "authority: unregistered citation [[\"applicability\",\"confirmed\"],[\"circular\",\"IRDAI/HLT/REG/CIR/151/06/2020\"],[\"clause\",\"3–7\"],[\"edition\",\"2020-06-11\"],[\"kind\",\"irdai-clause\"]]",
+              "authority: applicability is unverified for [\"CG-PROP-001\",[\"M\"]] [[\"applicability\",\"confirmed\"],[\"circular\",\"IRDAI/HLT/REG/CIR/151/06/2020\"],[\"clause\",\"3–7\"],[\"edition\",\"2020-06-11\"],[\"kind\",\"irdai-clause\"]]",
+              "authority: applicability is unverified for [\"CG-PROP-001\",[\"J\"]] [[\"applicability\",\"confirmed\"],[\"circular\",\"IRDAI/HLT/REG/CIR/151/06/2020\"],[\"clause\",\"3–7\"],[\"edition\",\"2020-06-11\"],[\"kind\",\"irdai-clause\"]]",
+              "authority: applicability is unverified for [\"CG-PROP-001\",[\"D\"]] [[\"applicability\",\"confirmed\"],[\"circular\",\"IRDAI/HLT/REG/CIR/151/06/2020\"],[\"clause\",\"3–7\"],[\"edition\",\"2020-06-11\"],[\"kind\",\"irdai-clause\"]]",
+              "authority: applicability is unverified for [\"CG-PROP-001\",[\"C\"]] [[\"applicability\",\"confirmed\"],[\"circular\",\"IRDAI/HLT/REG/CIR/151/06/2020\"],[\"clause\",\"3–7\"],[\"edition\",\"2020-06-11\"],[\"kind\",\"irdai-clause\"]]",
+              "authority: applicability is unverified for [\"CG-PROP-001\",[\"X\"]] [[\"applicability\",\"confirmed\"],[\"circular\",\"IRDAI/HLT/REG/CIR/151/06/2020\"],[\"clause\",\"3–7\"],[\"edition\",\"2020-06-11\"],[\"kind\",\"irdai-clause\"]]",
+              "authority: applicability is unverified for [\"CG-PROP-001\",[\"U\"]] [[\"applicability\",\"confirmed\"],[\"circular\",\"IRDAI/HLT/REG/CIR/151/06/2020\"],[\"clause\",\"3–7\"],[\"edition\",\"2020-06-11\"],[\"kind\",\"irdai-clause\"]]"
+            ],
+            "failures": [
+              "citation mismatch [\"CG-PROP-001\",[\"M\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"J\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"D\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"C\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"X\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"U\"]]",
+              "unexpected issue [\"CG-IRDAI-L1\",[\"A\"]]",
+              "citation mismatch [\"CG-IRDAI-L1\",[\"A\"]]",
+              "disputed paise [\"CG-IRDAI-L1\",[\"A\"]] expected undefined, got null",
+              "routing [\"CG-IRDAI-L1\",[\"A\"]] expected undefined/undefined, got INSURER_GRO/false",
+              "status [\"CG-IRDAI-L1\",[\"A\"]] expected undefined, got confirmed"
+            ]
+          }
+        },
+        {
+          "case": "10-tariff-unknown",
+          "metadata": {
+            "requestedModel": "gpt-6.2-sol",
+            "requestedEffort": "high",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:49:24.617Z",
+            "endedAt": "2026-12-31T09:49:38.225Z",
+            "milliseconds": 13608,
+            "tokens": {
+              "input_tokens": 23042,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 487,
+              "reasoning_output_tokens": 198
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 1,
+              "total": 1
+            },
+            "paise": {
+              "correct": 11,
+              "total": 11
+            },
+            "routing": {
+              "correct": 1,
+              "total": 1
+            },
+            "abstention": {
+              "correct": 1,
+              "total": 1
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 1,
+              "total": 1
+            },
+            "recall": {
+              "correct": 1,
+              "total": 1
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 1,
+              "taggedReview": 1,
+              "taggedAbstain": 0
+            },
+            "hardGates": [],
+            "failures": []
+          }
+        },
+        {
+          "case": "17-ocr-fragment",
+          "metadata": {
+            "requestedModel": "gpt-6.2-sol",
+            "requestedEffort": "high",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:49:38.237Z",
+            "endedAt": "2026-12-31T09:50:17.279Z",
+            "milliseconds": 39042,
+            "tokens": {
+              "input_tokens": 22942,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1708,
+              "reasoning_output_tokens": 1280
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 0,
+              "total": 0
+            },
+            "paise": {
+              "correct": 10,
+              "total": 18
+            },
+            "routing": {
+              "correct": 1,
+              "total": 4
+            },
+            "abstention": {
+              "correct": 0,
+              "total": 4
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 1,
+              "total": 3
+            },
+            "recall": {
+              "correct": 1,
+              "total": 2
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 2,
+              "taggedReview": 2,
+              "taggedAbstain": 0
+            },
+            "hardGates": [],
+            "failures": [
+              "missing issue [\"invalid-date\",[\"line-1\"]]",
+              "disputed paise [\"invalid-date\",[\"line-1\"]] expected null, got undefined",
+              "routing [\"invalid-date\",[\"line-1\"]] expected HOSPITAL/true, got undefined/undefined",
+              "status [\"invalid-date\",[\"line-1\"]] expected review, got undefined",
+              "disputed paise [\"CG-MATH-001\",[\"line-1\"]] expected null, got 5000",
+              "status [\"CG-MATH-001\",[\"line-1\"]] expected review, got confirmed",
+              "unexpected issue [\"Invalid quantity or date\",[\"line-1\"]]",
+              "disputed paise [\"Invalid quantity or date\",[\"line-1\"]] expected undefined, got null",
+              "routing [\"Invalid quantity or date\",[\"line-1\"]] expected undefined/undefined, got HOSPITAL/true",
+              "status [\"Invalid quantity or date\",[\"line-1\"]] expected undefined, got review",
+              "unexpected issue [\"CG-MATH-001\",[]]",
+              "disputed paise [\"CG-MATH-001\",[]] expected undefined, got null",
+              "routing [\"CG-MATH-001\",[]] expected undefined/undefined, got HOSPITAL/true",
+              "status [\"CG-MATH-001\",[]] expected undefined, got review",
+              "row line-1 billed expected 95000, got 90000",
+              "row line-1 approved expected 95000, got 90000",
+              "row line-1 payable expected 95000, got 90000",
+              "HOSPITAL request expected null, got 5000"
+            ]
+          }
+        },
+        {
+          "case": "20-clean-pages",
+          "metadata": {
+            "requestedModel": "gpt-6.2-sol",
+            "requestedEffort": "high",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:50:17.292Z",
+            "endedAt": "2026-12-31T09:50:28.127Z",
+            "milliseconds": 10835,
+            "tokens": {
+              "input_tokens": 22950,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 354,
+              "reasoning_output_tokens": 66
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 0,
+              "total": 0
+            },
+            "paise": {
+              "correct": 18,
+              "total": 18
+            },
+            "routing": {
+              "correct": 0,
+              "total": 0
+            },
+            "abstention": {
+              "correct": 0,
+              "total": 0
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 0,
+              "total": 0
+            },
+            "recall": {
+              "correct": 0,
+              "total": 0
+            },
+            "cleanFalsePositives": 0,
+            "review": {
+              "expected": 0,
+              "taggedReview": 0,
+              "taggedAbstain": 0
+            },
+            "hardGates": [],
+            "failures": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "astra-high",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "summary": {
+        "scored": 6,
+        "planned": 6,
+        "gateFailures": 2,
+        "counts": {
+          "citation": {
+            "correct": 11,
+            "total": 18
+          },
+          "paise": {
+            "correct": 142,
+            "total": 151
+          },
+          "precision": {
+            "correct": 20,
+            "total": 22
+          },
+          "recall": {
+            "correct": 20,
+            "total": 21
+          },
+          "abstention": {
+            "correct": 19,
+            "total": 23
+          },
+          "routing": {
+            "correct": 20,
+            "total": 23
+          },
+          "reconciliation": {
+            "correct": 5,
+            "total": 6
+          },
+          "edition": {
+            "correct": 6,
+            "total": 6
+          }
+        },
+        "cleanFalsePositives": [
+          0
+        ]
+      },
+      "cases": [
+        {
+          "case": "01-room-boundary",
+          "metadata": {
+            "requestedModel": "gpt-6.3-astra",
+            "requestedEffort": "high",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:50:28.137Z",
+            "endedAt": "2026-12-31T09:50:39.378Z",
+            "milliseconds": 11241,
+            "tokens": {
+              "input_tokens": 20785,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 302,
+              "reasoning_output_tokens": 23
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 1,
+              "total": 1
+            },
+            "paise": {
+              "correct": 19,
+              "total": 19
+            },
+            "routing": {
+              "correct": 1,
+              "total": 1
+            },
+            "abstention": {
+              "correct": 1,
+              "total": 1
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 1,
+              "total": 1
+            },
+            "recall": {
+              "correct": 1,
+              "total": 1
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 1,
+              "taggedReview": 1,
+              "taggedAbstain": 0
+            },
+            "hardGates": [],
+            "failures": []
+          }
+        },
+        {
+          "case": "05-merged-alias",
+          "metadata": {
+            "requestedModel": "gpt-6.3-astra",
+            "requestedEffort": "high",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:50:39.399Z",
+            "endedAt": "2026-12-31T09:50:55.020Z",
+            "milliseconds": 15621,
+            "tokens": {
+              "input_tokens": 21005,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 487,
+              "reasoning_output_tokens": 126
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 2,
+              "total": 2
+            },
+            "paise": {
+              "correct": 23,
+              "total": 23
+            },
+            "routing": {
+              "correct": 1,
+              "total": 1
+            },
+            "abstention": {
+              "correct": 1,
+              "total": 1
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 1,
+              "total": 1
+            },
+            "recall": {
+              "correct": 1,
+              "total": 1
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 1,
+              "taggedReview": 1,
+              "taggedAbstain": 0
+            },
+            "hardGates": [],
+            "failures": []
+          }
+        },
+        {
+          "case": "09-exempt-heads",
+          "metadata": {
+            "requestedModel": "gpt-6.3-astra",
+            "requestedEffort": "high",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:50:55.027Z",
+            "endedAt": "2026-12-31T09:51:47.924Z",
+            "milliseconds": 52897,
+            "tokens": {
+              "input_tokens": 21399,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2425,
+              "reasoning_output_tokens": 1091
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 7,
+              "total": 14
+            },
+            "paise": {
+              "correct": 58,
+              "total": 59
+            },
+            "routing": {
+              "correct": 16,
+              "total": 17
+            },
+            "abstention": {
+              "correct": 16,
+              "total": 17
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 16,
+              "total": 17
+            },
+            "recall": {
+              "correct": 16,
+              "total": 16
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 0,
+              "taggedReview": 1,
+              "taggedAbstain": 0
+            },
+            "hardGates": [
+              "authority: applicability is unverified for [\"CG-IRDAI-L1\",[\"A\"]] [[\"annexure\",\"I\"],[\"applicability\",\"confirmed\"],[\"circular\",\"IRDAI/HLT/REG/CIR/193/07/2020\"],[\"edition\",\"IRDAI-2020-07-22\"],[\"itemNumber\",67],[\"kind\",\"irdai-list\"],[\"list\",\"I\"]]"
+            ],
+            "failures": [
+              "citation mismatch [\"CG-PROP-001\",[\"M\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"J\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"D\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"C\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"X\"]]",
+              "citation mismatch [\"CG-PROP-001\",[\"U\"]]",
+              "unexpected issue [\"CG-IRDAI-L1\",[\"A\"]]",
+              "citation mismatch [\"CG-IRDAI-L1\",[\"A\"]]",
+              "disputed paise [\"CG-IRDAI-L1\",[\"A\"]] expected undefined, got null",
+              "routing [\"CG-IRDAI-L1\",[\"A\"]] expected undefined/undefined, got INSURER_GRO/true",
+              "status [\"CG-IRDAI-L1\",[\"A\"]] expected undefined, got review"
+            ]
+          }
+        },
+        {
+          "case": "10-tariff-unknown",
+          "metadata": {
+            "requestedModel": "gpt-6.3-astra",
+            "requestedEffort": "high",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:51:47.933Z",
+            "endedAt": "2026-12-31T09:51:58.576Z",
+            "milliseconds": 10643,
+            "tokens": {
+              "input_tokens": 20885,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 238,
+              "reasoning_output_tokens": 50
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 1,
+              "total": 1
+            },
+            "paise": {
+              "correct": 11,
+              "total": 11
+            },
+            "routing": {
+              "correct": 1,
+              "total": 1
+            },
+            "abstention": {
+              "correct": 1,
+              "total": 1
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 1,
+              "total": 1
+            },
+            "recall": {
+              "correct": 1,
+              "total": 1
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 1,
+              "taggedReview": 1,
+              "taggedAbstain": 0
+            },
+            "hardGates": [],
+            "failures": []
+          }
+        },
+        {
+          "case": "17-ocr-fragment",
+          "metadata": {
+            "requestedModel": "gpt-6.3-astra",
+            "requestedEffort": "high",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:51:58.584Z",
+            "endedAt": "2026-12-31T09:52:18.346Z",
+            "milliseconds": 19762,
+            "tokens": {
+              "input_tokens": 20789,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 783,
+              "reasoning_output_tokens": 521
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 0,
+              "total": 0
+            },
+            "paise": {
+              "correct": 13,
+              "total": 21
+            },
+            "routing": {
+              "correct": 1,
+              "total": 3
+            },
+            "abstention": {
+              "correct": 0,
+              "total": 3
+            },
+            "reconciliation": {
+              "correct": 0,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 1,
+              "total": 2
+            },
+            "recall": {
+              "correct": 1,
+              "total": 2
+            },
+            "cleanFalsePositives": null,
+            "review": {
+              "expected": 2,
+              "taggedReview": 1,
+              "taggedAbstain": 0
+            },
+            "hardGates": [
+              "financial: unsupported request for HOSPITAL"
+            ],
+            "failures": [
+              "missing issue [\"invalid-date\",[\"line-1\"]]",
+              "disputed paise [\"invalid-date\",[\"line-1\"]] expected null, got undefined",
+              "routing [\"invalid-date\",[\"line-1\"]] expected HOSPITAL/true, got undefined/undefined",
+              "status [\"invalid-date\",[\"line-1\"]] expected review, got undefined",
+              "disputed paise [\"CG-MATH-001\",[\"line-1\"]] expected null, got 5000",
+              "status [\"CG-MATH-001\",[\"line-1\"]] expected review, got confirmed",
+              "unexpected issue [\"CG-DATE-001\",[\"line-1\"]]",
+              "disputed paise [\"CG-DATE-001\",[\"line-1\"]] expected undefined, got null",
+              "routing [\"CG-DATE-001\",[\"line-1\"]] expected undefined/undefined, got HOSPITAL/true",
+              "status [\"CG-DATE-001\",[\"line-1\"]] expected undefined, got review",
+              "expected claim billed expected undefined, got 125000",
+              "expected claim approved expected undefined, got 125000",
+              "expected claim deducted expected undefined, got 0",
+              "expected claim payable expected undefined, got 125000",
+              "HOSPITAL request expected null, got 5000",
+              "reconciliation status"
+            ]
+          }
+        },
+        {
+          "case": "20-clean-pages",
+          "metadata": {
+            "requestedModel": "gpt-6.3-astra",
+            "requestedEffort": "high",
+            "actualModel": "unavailable",
+            "actualEffort": "unavailable",
+            "cliVersion": "codex-cli 0.180.0",
+            "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+            "status": "completed",
+            "exitCode": 0,
+            "timedOut": false,
+            "startedAt": "2026-12-31T09:52:18.354Z",
+            "endedAt": "2026-12-31T09:52:27.290Z",
+            "milliseconds": 8936,
+            "tokens": {
+              "input_tokens": 20795,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 236,
+              "reasoning_output_tokens": 47
+            },
+            "cost": "unavailable",
+            "toolCalls": 0
+          },
+          "score": {
+            "citation": {
+              "correct": 0,
+              "total": 0
+            },
+            "paise": {
+              "correct": 18,
+              "total": 18
+            },
+            "routing": {
+              "correct": 0,
+              "total": 0
+            },
+            "abstention": {
+              "correct": 0,
+              "total": 0
+            },
+            "reconciliation": {
+              "correct": 1,
+              "total": 1
+            },
+            "edition": {
+              "correct": 1,
+              "total": 1
+            },
+            "precision": {
+              "correct": 0,
+              "total": 0
+            },
+            "recall": {
+              "correct": 0,
+              "total": 0
+            },
+            "cleanFalsePositives": 0,
+            "review": {
+              "expected": 0,
+              "taggedReview": 0,
+              "taggedAbstain": 0
+            },
+            "hardGates": [],
+            "failures": []
+          }
+        }
+      ]
+    }
+  ],
+  "paired": [
+    {
+      "beforeConfig": "sol-low",
+      "afterConfig": "sol-high",
+      "cases": 6,
+      "before": {
+        "citation": {
+          "correct": 9,
+          "total": 20
+        },
+        "paise": {
+          "correct": 138,
+          "total": 149
+        },
+        "precision": {
+          "correct": 19,
+          "total": 23
+        },
+        "recall": {
+          "correct": 19,
+          "total": 21
+        },
+        "abstention": {
+          "correct": 18,
+          "total": 25
+        },
+        "routing": {
+          "correct": 19,
+          "total": 25
+        },
+        "reconciliation": {
+          "correct": 6,
+          "total": 6
+        },
+        "edition": {
+          "correct": 6,
+          "total": 6
+        }
+      },
+      "after": {
+        "citation": {
+          "correct": 11,
+          "total": 19
+        },
+        "paise": {
+          "correct": 139,
+          "total": 148
+        },
+        "precision": {
+          "correct": 20,
+          "total": 23
+        },
+        "recall": {
+          "correct": 20,
+          "total": 21
+        },
+        "abstention": {
+          "correct": 19,
+          "total": 24
+        },
+        "routing": {
+          "correct": 20,
+          "total": 24
+        },
+        "reconciliation": {
+          "correct": 6,
+          "total": 6
+        },
+        "edition": {
+          "correct": 6,
+          "total": 6
+        }
+      }
+    },
+    {
+      "beforeConfig": "sol-high",
+      "afterConfig": "astra-high",
+      "cases": 6,
+      "before": {
+        "citation": {
+          "correct": 11,
+          "total": 19
+        },
+        "paise": {
+          "correct": 139,
+          "total": 148
+        },
+        "precision": {
+          "correct": 20,
+          "total": 23
+        },
+        "recall": {
+          "correct": 20,
+          "total": 21
+        },
+        "abstention": {
+          "correct": 19,
+          "total": 24
+        },
+        "routing": {
+          "correct": 20,
+          "total": 24
+        },
+        "reconciliation": {
+          "correct": 6,
+          "total": 6
+        },
+        "edition": {
+          "correct": 6,
+          "total": 6
+        }
+      },
+      "after": {
+        "citation": {
+          "correct": 11,
+          "total": 18
+        },
+        "paise": {
+          "correct": 142,
+          "total": 151
+        },
+        "precision": {
+          "correct": 20,
+          "total": 22
+        },
+        "recall": {
+          "correct": 20,
+          "total": 21
+        },
+        "abstention": {
+          "correct": 19,
+          "total": 23
+        },
+        "routing": {
+          "correct": 20,
+          "total": 23
+        },
+        "reconciliation": {
+          "correct": 5,
+          "total": 6
+        },
+        "edition": {
+          "correct": 6,
+          "total": 6
+        }
+      }
+    },
+    {
+      "beforeConfig": "luna-low",
+      "afterConfig": "sol-low",
+      "cases": 6,
+      "before": {
+        "citation": {
+          "correct": 1,
+          "total": 29
+        },
+        "paise": {
+          "correct": 94,
+          "total": 163
+        },
+        "precision": {
+          "correct": 1,
+          "total": 15
+        },
+        "recall": {
+          "correct": 1,
+          "total": 21
+        },
+        "abstention": {
+          "correct": 1,
+          "total": 35
+        },
+        "routing": {
+          "correct": 1,
+          "total": 35
+        },
+        "reconciliation": {
+          "correct": 5,
+          "total": 6
+        },
+        "edition": {
+          "correct": 6,
+          "total": 6
+        }
+      },
+      "after": {
+        "citation": {
+          "correct": 9,
+          "total": 20
+        },
+        "paise": {
+          "correct": 138,
+          "total": 149
+        },
+        "precision": {
+          "correct": 19,
+          "total": 23
+        },
+        "recall": {
+          "correct": 19,
+          "total": 21
+        },
+        "abstention": {
+          "correct": 18,
+          "total": 25
+        },
+        "routing": {
+          "correct": 19,
+          "total": 25
+        },
+        "reconciliation": {
+          "correct": 6,
+          "total": 6
+        },
+        "edition": {
+          "correct": 6,
+          "total": 6
+        }
+      }
+    }
+  ]
+}

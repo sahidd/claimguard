@@ -1,0 +1,23 @@
+{
+  "requestedModel": "gpt-6.2-sol",
+  "requestedEffort": "high",
+  "actualModel": "unavailable",
+  "actualEffort": "unavailable",
+  "cliVersion": "codex-cli 0.180.0",
+  "commit": "d7a40cb2224d4c3cd94a63f381d5d9c6fb059a2e",
+  "status": "completed",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-31T09:47:52.043Z",
+  "endedAt": "2026-12-31T09:49:24.610Z",
+  "milliseconds": 92567,
+  "tokens": {
+    "input_tokens": 23548,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4416,
+    "reasoning_output_tokens": 2081
+  },
+  "cost": "unavailable",
+  "toolCalls": 0
+}
