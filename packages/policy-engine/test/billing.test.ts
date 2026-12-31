@@ -87,6 +87,17 @@ it("checks extensions with half-up, tax and discounts and recognizes invoice mis
   expect(audit(parsed.document).findings[0]).toMatchObject({ rule: "CG-MATH-001", expectedPaise: 950 });
 });
 
+it("distinguishes missing added tax from an explicit zero before pricing an overcharge", () => {
+  const item = { ...line("tax", "device", 11800), quantity: "1" as DecimalQuantity,
+    unitPaise: p(10000), taxTreatment: "added" as const };
+  const missing = audit(bill(item), terms);
+  expect(missing.findings).toMatchObject([{ rule: "CG-MATH-001", status: "review" }]);
+  expect(missing.waterfall.hospitalDisputablePaise).toBe(0);
+  expect(missing.waterfall.expectedNetPayablePaise).toBeUndefined();
+  expect(audit(bill({ ...item, taxPaise: p(0) }), terms).waterfall.hospitalDisputablePaise).toBe(1800);
+  expect(audit(bill({ ...item, taxPaise: p(1800) }), terms).findings).toEqual([]);
+});
+
 it("nets linked credits once and flags excessive credits", () => {
   const a = line("a", "pharmacy", 100);
   const c = { ...line("c", "pharmacy", 40), kind: "credit" as const, creditForLineId: "a" };

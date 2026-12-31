@@ -112,6 +112,12 @@ function packages(ctx: Audit, line: LineItem, active: LineItem[], citation?: Lis
 }
 
 function checkExtension(ctx: Audit, line: LineItem, stated: Paise, credit: number) {
+  if (line.taxTreatment === "added" && line.taxPaise === undefined) {
+    ctx.block("Confirm the added tax for " + line.id);
+    ctx.add({ rule: "CG-MATH-001", lines: [line], reportedAmount: line.statedAmount,
+      message: "Please confirm the tax added to this line and its calculation." });
+    return 0;
+  }
   if (line.quantity === undefined) return 0;
   if (!/^\d+(?:\.\d+)?$/.test(line.quantity) || !/[1-9]/.test(line.quantity) || line.quantity.length > 100) {
     ctx.add({ rule: "invalid-quantity", lines: [line], message: "Check the quantity for this positive charge." });
