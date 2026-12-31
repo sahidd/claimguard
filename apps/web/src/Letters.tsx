@@ -95,9 +95,9 @@ function LetterEditor({ label, draft, name, copy, download, print }: {
   const [markdown, setMarkdown] = useState(draft.markdown);
   return <section className="panel">
     <h3>{label}</h3>
-    <label>Plain-text draft<textarea autoComplete="off" rows={14} value={plain} onChange={event => setPlain(event.target.value)} /></label>
+    <label>Plain-text draft<textarea spellCheck={false} autoComplete="off" rows={14} value={plain} onChange={event => setPlain(event.target.value)} /></label>
     <details><summary>Edit Markdown version</summary>
-      <label>Markdown draft<textarea autoComplete="off" rows={10} value={markdown} onChange={event => setMarkdown(event.target.value)} /></label>
+      <label>Markdown draft<textarea spellCheck={false} autoComplete="off" rows={10} value={markdown} onChange={event => setMarkdown(event.target.value)} /></label>
     </details>
     <div className="row-actions">
       <button type="button" onClick={() => void copy(plain)}>Copy</button>

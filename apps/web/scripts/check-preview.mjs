@@ -133,8 +133,16 @@ try {
   await page.getByRole("checkbox", { name: /I reviewed the imported/ }).check();
   await page.getByRole("button", { name: "Run audit" }).click();
   await page.getByRole("heading", { name: "Audit findings" }).waitFor();
-  assert.equal(await page.evaluate(() => !document.documentElement.translate &&
-    [...document.querySelectorAll("textarea")].every(field => !field.spellcheck && field.autocomplete === "off")), true);
+  assert.equal(await page.evaluate(() => document.documentElement.translate), false, "Document translation is disabled");
+  const textareas = page.locator("textarea");
+  assert.ok(await textareas.count() > 0);
+  const settings = await textareas.evaluateAll(fields => fields.map(field => ({
+    spellcheck: field.spellcheck,
+    autocomplete: field.getAttribute("autocomplete"),
+  })));
+  for (const field of settings) {
+    assert.deepEqual(field, { spellcheck: false, autocomplete: "off" });
+  }
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   const insurer = page.getByRole("heading", { name: "Letter B · Insurer GRO" }).locator("..");
   const started = page.waitForEvent("download");
