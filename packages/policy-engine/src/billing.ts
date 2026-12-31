@@ -17,8 +17,10 @@ function duplicate(ctx: Audit, a: LineItem, b: LineItem) {
   const fees = ["doctor", "surgeon", "anesthetist", "consumable", "nursing"].includes(a.category);
   if (!fees && !a.serviceDate && !(a.encounterRef && a.encounterRef === b.encounterRef)) return;
   if (clean(a.description) !== clean(b.description) && !(fees && near(a.description) && near(a.description) === near(b.description))) return;
-  const review = ctx.options.duplicateReviews?.find(r => r.originalId === a.id && r.repeatId === b.id && evidence(r.source));
+  const review = ctx.options.duplicateReviews?.find(r => evidence(r.source) &&
+    ((r.originalId === a.id && r.repeatId === b.id) || (r.originalId === b.id && r.repeatId === a.id)));
   if (review?.sameService === false) return;
+  if (review?.repeatId === a.id) [a, b] = [b, a];
   if (a.source.documentId === b.source.documentId && a.source.locator === b.source.locator) {
     ctx.block("Repeated source row. Review the import.");
     ctx.add({ rule: "match-review", lines: [a, b], message: "The same source row was imported twice.", severity: "info" });
@@ -29,7 +31,7 @@ function duplicate(ctx: Audit, a: LineItem, b: LineItem) {
     disputedCharge: { key: "line:" + b.id, paise: ctx.lines.get(b.id)!.billed },
     evidence: review ? [review.source] : [], reportedAmount: b.statedAmount,
     message: confirmed ? "The same service was billed twice." : "Check for separate administrations or shifts." });
-  return confirmed;
+  return confirmed ? b.id : undefined;
 }
 
 const contexts: Record<"II" | "III" | "IV", Category[]> = {
@@ -198,18 +200,28 @@ export function auditBilling(ctx: Audit) {
 
   const active = bill.lines.filter(l => (ctx.lines.get(l.id)?.billed ?? 0) > 0);
   const previous = new Map<string, LineItem[]>();
+  const repeats = new Set<string>();
+  const corrections = new Map<string, number>();
   for (const line of active) {
     const row = ctx.lines.get(line.id)!;
     const correction = checkExtension(ctx, line, line.statedAmount!.paise!, credits.get(line.id) ?? 0);
     const key = JSON.stringify([line.category, line.serviceDate, line.unit, line.statedAmount?.paise]);
     const group = previous.get(key) ?? [];
-    const repeated = group.some(other => duplicate(ctx, other, line));
+    for (const other of group) {
+      const repeatId = duplicate(ctx, other, line);
+      if (repeatId) repeats.add(repeatId);
+    }
     const citation = catalog(ctx, line, active);
     const included = packages(ctx, line, active, citation);
-    const remove = repeated || included ? row.billed : Math.max(0, correction - (credits.get(line.id) ?? 0));
-    if (remove && ctx.reviewed) ctx.apply([row], { kind: "hospital", calculation: "Remove the supported overcharge once.",
-      evidence: [line.source], citations: [] }, new Map([[row.id, money(remove)]]));
+    corrections.set(line.id, included ? row.billed : Math.max(0, correction - (credits.get(line.id) ?? 0)));
     group.push(line);
     previous.set(key, group);
+  }
+  // A later row can identify an earlier row as the repeat. Apply one correction per charge.
+  for (const line of active) {
+    const row = ctx.lines.get(line.id)!;
+    const remove = repeats.has(line.id) ? row.billed : corrections.get(line.id)!;
+    if (remove && ctx.reviewed) ctx.apply([row], { kind: "hospital", calculation: "Remove the supported overcharge once.",
+      evidence: [line.source], citations: [] }, new Map([[row.id, money(remove)]]));
   }
 }

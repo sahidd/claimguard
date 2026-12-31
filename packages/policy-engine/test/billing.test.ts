@@ -60,6 +60,22 @@ it("reviews near duplicate fees and requires evidence to remove an amount", () =
   expect(audit(bill(a, { ...b, unit: "shift" })).findings).toEqual([]);
 });
 
+it("uses the reviewed repeat ID in either row order, including distinct administrations", () => {
+  const original = line("a", "doctor", 80000, "Visit");
+  const repeat = line("b", "doctor", 80000, "Visit");
+  for (const rows of [[original, repeat], [repeat, original]]) {
+    const review = { originalId: "a", repeatId: "b", sameService: true, source: ref };
+    const result = audit(bill(...rows), terms, { duplicateReviews: [review] });
+    expect(result.findings).toMatchObject([{ status: "confirmed", rule: "CG-DUP-001",
+      billLineIds: ["a", "b"], disputedCharge: { key: "line:b", paise: 80000 } }]);
+    expect(result.lines.find(row => row.id === "b")?.approved).toBe(0);
+    expect(result.waterfall.hospitalDisputablePaise).toBe(80000);
+    expect(audit(bill(...rows), terms, {
+      duplicateReviews: [{ ...review, sameService: false }],
+    }).findings).toEqual([]);
+  }
+});
+
 it("checks extensions with half-up, tax and discounts and recognizes invoice mismatches", () => {
   const a = { ...line("a", "device", 55), quantity: "0.5" as DecimalQuantity, unitPaise: p(101),
     taxPaise: p(5), taxTreatment: "added" as const, discountPaise: p(1) };
