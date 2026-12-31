@@ -366,6 +366,8 @@ The app imports local documents or synthetic samples in either mode. Review expo
 
 The production app preloads all audit code and embeds PDF.js worker source in the application bundle. A blob worker reads PDF text only, including when the device disconnects after the app loads. The production CSP denies connections and limits scripts and styles to the app origin. Session clearing drops imports, results and draft edits, cancels pending reads and revokes local download URLs. Printing exposes only the chosen letter. The Bima Bharosa variant wraps the generated GRO draft with an escalation request.
 
+The start screen offers one-click judge samples from the reviewed benchmark files. Vite bundles the original synthetic document text for use in memory, and the download links export the same text for manual file import. The comparison sample initializes the form with the included synthetic policy version and proportionate clause. Replacing either sample document removes these defaults. The user still reviews the imported rows before running the audit. [Judge sample guide](../README.md#test-it-in-2-minutes)
+
 ### M6.1 review changes
 
 Conflicting or invalid imported admission dates leave the default edition unresolved. Refer to the 2024 disallowance clause only with explicit applicability evidence and a consistent date and policy period. A line marked as having added tax requires an explicit tax amount before pricing a correction. Text imports reject duplicate JSON keys. The browser asks to disable translation, spellcheck and autocomplete on document and draft text and keeps session data in memory. [Independent review evidence](../evidence/06-review.md)

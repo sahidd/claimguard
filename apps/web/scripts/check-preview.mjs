@@ -80,6 +80,35 @@ async function keyboardWorkflow(page, comparison) {
   assert.equal(await page.locator("textarea, .print-only").count(), 0);
 }
 
+async function runSample(page, title, rules, insurerTitle) {
+  await page.getByRole("button", { name: title, exact: true }).click();
+  await page.getByText(/Synthetic sample – not real patient data/).waitFor();
+  await runAudit(page);
+  for (const rule of rules) {
+    await page.locator(".finding-meta").filter({ hasText: rule }).first().waitFor();
+  }
+  const drafts = page.getByRole("textbox", { name: "Plain-text draft" });
+  await page.getByRole("heading", { name: "Letter A · Hospital Billing Desk" }).waitFor();
+  await page.getByRole("heading", { name: insurerTitle }).waitFor();
+  assert.match(await drafts.nth(0).inputValue(), /Hospital Billing Desk/);
+  assert.match(await drafts.nth(1).inputValue(), /Insurer name/);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+}
+
+async function runAudit(page) {
+  await page.getByRole("checkbox", { name: /I reviewed the imported/ }).check();
+  await page.getByRole("button", { name: "Run audit" }).click();
+  await page.waitForSelector("#results-title:focus");
+}
+
+async function sampleDownload(page, filename) {
+  const started = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Download " + filename, exact: true }).click();
+  const download = await started;
+  assert.equal(download.suggestedFilename(), filename);
+  return { name: filename, mimeType: "application/json", buffer: await readFile(await download.path()) };
+}
+
 function contrast(foreground, background) {
   const luminance = rgb => {
     const channels = rgb.match(/\d+/g).map(n => Number(n) / 255)
@@ -112,11 +141,12 @@ try {
     document.addEventListener("securitypolicyviolation", event => window.claimGuardCspViolations.push(event.violatedDirective));
     window.print = () => {};
   });
-  await page.goto(origin, { waitUntil: "networkidle" });
+  const response = await page.goto(origin, { waitUntil: "networkidle" });
+  assert.equal(response?.status(), 200);
   await page.getByRole("heading", { name: "Review a hospital claim" }).waitFor();
   for (const [selector, parent] of [[".brand", ".top"], [".intro p", "html"],
     ["button.secondary", "button.secondary"], [".start button:not(.secondary)", ".start button:not(.secondary)"],
-    [".start summary", ".panel"]]) {
+    [".sample-picker summary", ".sample-picker"]]) {
     const [fg, bg] = await page.locator(selector).first().evaluate((el, selector) =>
       [getComputedStyle(el).color, getComputedStyle(el.closest(selector)).backgroundColor], parent);
     assert.ok(contrast(fg, bg) >= 4.5, selector + " text contrast");
@@ -128,11 +158,19 @@ try {
   await context.setOffline(true);
   await keyboardWorkflow(page, false);
   await keyboardWorkflow(page, true);
-  await page.getByText("Try a sample settlement", { exact: true }).click();
-  await page.getByRole("button", { name: "Missing tariff proof" }).click();
-  await page.getByRole("checkbox", { name: /I reviewed the imported/ }).check();
-  await page.getByRole("button", { name: "Run audit" }).click();
-  await page.getByRole("heading", { name: "Audit findings" }).waitFor();
+  const sampleStart = performance.now();
+  await runSample(page, "Sample: bill only", ["CG-DUP-001"], "Letter B · Insurer information request");
+  await page.getByRole("button", { name: "Back to start" }).click();
+  await runSample(page, "Sample: bill + TPA settlement",
+    ["CG-PKG-001", "CG-MATH-001", "CG-PROP-001", "CG-TPA-UNCITED-001"], "Letter B · Insurer GRO");
+  console.log("Both judge samples opened their findings and letters offline in " +
+    ((performance.now() - sampleStart) / 1000).toFixed(1) + " seconds of browser automation.");
+  if (process.env.CLAIMGUARD_RESULTS_SCREENSHOT) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.locator("#results-title").evaluate(heading => heading.scrollIntoView({ block: "start" }));
+    await page.screenshot({ path: process.env.CLAIMGUARD_RESULTS_SCREENSHOT, animations: "disabled" });
+    await page.setViewportSize({ width: 360, height: 800 });
+  }
   assert.equal(await page.evaluate(() => document.documentElement.translate), false, "Document translation is disabled");
   const textareas = page.locator("textarea");
   assert.ok(await textareas.count() > 0);
@@ -148,7 +186,7 @@ try {
   const started = page.waitForEvent("download");
   await insurer.getByRole("button", { name: "Download .txt" }).click();
   const download = await started;
-  assert.match(await readFile(await download.path(), "utf8"), /hospital tariff card/);
+  assert.match(await readFile(await download.path(), "utf8"), /clause P\.4/);
   await insurer.getByRole("button", { name: "Print / Save as PDF" }).click();
   await page.emulateMedia({ media: "print" });
   assert.equal(await page.locator("#root").isVisible(), false);
@@ -157,6 +195,23 @@ try {
   await page.getByRole("button", { name: "Clear session" }).click();
   assert.equal(await page.locator(".print-only").count(), 0);
   assert.equal(await page.evaluate(() => window.liveUrls.size), 0);
+  const duplicateBill = await sampleDownload(page, "sample-duplicate-bill.json");
+  const packageBill = await sampleDownload(page, "sample-package-bill.json");
+  const packageSettlement = await sampleDownload(page, "sample-package-settlement.json");
+  await page.getByRole("button", { name: "Audit a hospital bill", exact: true }).click();
+  await page.getByLabel("Open hospital bill file").setInputFiles(duplicateBill);
+  await page.getByText("File imported.", { exact: true }).waitFor();
+  await runAudit(page);
+  await page.locator(".finding-meta").filter({ hasText: "CG-DUP-001" }).first().waitFor();
+  await page.getByRole("button", { name: "Back to start" }).click();
+  await page.getByRole("button", { name: "Audit bill against TPA settlement", exact: true }).click();
+  await page.getByLabel("Open hospital bill file").setInputFiles(packageBill);
+  await page.getByLabel("Open tpa settlement file").setInputFiles(packageSettlement);
+  await page.getByRole("heading", { name: "TPA settlement review" }).waitFor();
+  await runAudit(page);
+  await page.locator(".finding-meta").filter({ hasText: "CG-PROP-001" }).first().waitFor();
+  await page.getByRole("heading", { name: "Letter B · Insurer GRO" }).waitFor();
+  await page.getByRole("button", { name: "Back to start" }).click();
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.getByRole("button", { name: "Audit a hospital bill", exact: true }).click();
   const upload = page.getByLabel("Open hospital bill file");

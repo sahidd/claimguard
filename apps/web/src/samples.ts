@@ -1,30 +1,58 @@
-const bill = (admission: string, lines: object[]) => JSON.stringify({
-  hospital: "[Synthetic hospital]", admission, discharge: admission, lines,
-}, null, 2);
-const line = (id: string, description: string, category: string, amount: number) =>
-  ({ id, description, category, amount, separateCharge: "yes" });
-const settlement = (rows: readonly (readonly [string, string, number, number])[]) => JSON.stringify({
-  entries: rows.map(([id, description, billed, cut]) => ({
-    id: "t-" + id, billLineRefs: [id], description, billed, approved: billed - cut,
-    deductions: cut ? [{ amount: cut, kind: "proportionate", reason: "Room-rent ratio" }] : [],
-  })),
-}, null, 2);
+import duplicateBill from "../../../benchmarks/fixtures/cases/16-reverse-duplicates/bill.json?raw";
+import packageBill from "../../../benchmarks/fixtures/cases/11-overlapping-requests/bill.json?raw";
+import packageSettlement from "../../../benchmarks/fixtures/cases/11-overlapping-requests/settlement.json?raw";
+import packagePolicy from "../../../benchmarks/fixtures/cases/11-overlapping-requests/policy.json";
+import optionalBill from "../../../benchmarks/fixtures/cases/04-optional-excluded/bill.json?raw";
+import roomBill from "../../../benchmarks/fixtures/cases/01-room-boundary/bill.csv?raw";
 
-export const samples = [
-  { id: "billing", mode: "bill", title: "2024 billing review", detail: "Repeated visit fees and three separately billed catalog items.",
-    bill: bill("2025-02-01", [
-      line("r", "Room rent", "room", 5000), line("h", "Handwash", "consumable", 150),
-      line("p", "Procedure fee", "procedure", 16000), line("g", "Gauze", "consumable", 240),
-      line("t", "Treatment fee", "treatment", 4000), line("u", "Urine container", "consumable", 130),
-      line("v1", "Doctor visit", "doctor", 900), line("v2", "Doctor visit", "doctor", 900),
-    ].map(row => ({ ...row, date: "2025-02-01" }))) },
-  { id: "exempt", mode: "settlement", title: "Cuts on exempt items", detail: "Reported room-rent cuts on medicines and an implant.",
-    bill: bill("2025-02-01", [line("m", "Medicines", "pharmacy", 4000), line("i", "Cardiac implant", "implant", 18000)]),
-    settlement: settlement([["m", "Medicines", 4000, 800], ["i", "Cardiac implant", 18000, 3600]]) },
-  { id: "tariff", mode: "settlement", title: "Missing tariff proof", detail: "The TPA reports a ratio cut on a surgeon fee.",
-    bill: bill("2025-02-01", [line("s", "Surgeon fee", "surgeon", 9500)]),
-    settlement: settlement([["s", "Surgeon fee", 9500, 1900]]) },
-  { id: "legacy", mode: "bill", title: "Legacy 2020 billing review", detail: "An older admission and a separate room item.",
-    bill: bill("2023-07-01", [line("r", "Room rent", "room", 3800), line("h", "Handwash", "consumable", 200)]) },
-] as const;
-export type Mode = typeof samples[number]["mode"];
+export type Mode = "bill" | "settlement";
+
+interface SampleFile {
+  name: string;
+  text: string;
+}
+
+export interface SamplePolicy {
+  version: string;
+  proportionateClause: string;
+}
+
+export interface Sample {
+  mode: Mode;
+  title: string;
+  detail: string;
+  bill: SampleFile;
+  settlement?: SampleFile;
+  policy?: SamplePolicy;
+}
+
+export const samples: readonly Sample[] = [
+  {
+    mode: "bill", title: "Sample: bill only",
+    detail: "Review repeated doctor visit and nursing charges.",
+    bill: { name: "sample-duplicate-bill.json", text: duplicateBill },
+  },
+  {
+    mode: "settlement", title: "Sample: bill + TPA settlement",
+    detail: "Check a separate surgeon fee and a room-linked deduction on medicines.",
+    bill: { name: "sample-package-bill.json", text: packageBill },
+    settlement: { name: "sample-package-settlement.json", text: packageSettlement },
+    policy: {
+      version: packagePolicy.terms.version,
+      proportionateClause: packagePolicy.terms.proportionate.source.clause,
+    },
+  },
+];
+
+export const catalogSamples: readonly Sample[] = [
+  {
+    mode: "bill", title: "Sample: List I coverage",
+    detail: "Check why nitrile gloves need a policy and rider review.",
+    bill: { name: "sample-list-i-bill.json", text: optionalBill },
+  },
+  {
+    mode: "bill", title: "Sample: List II room charge",
+    detail: "Review handwash billed separately from room rent.",
+    bill: { name: "sample-list-ii-bill.csv", text: roomBill },
+  },
+];
