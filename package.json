@@ -12,7 +12,10 @@
     "typecheck": "tsc -b && tsc -p tsconfig.test.json && npm run typecheck -w @claimguard/web",
     "test": "vitest run",
     "build": "tsc -b && npm run build -w @claimguard/web",
-    "verify": "npm run typecheck && npm test && npm run build"
+    "verify": "npm run typecheck && npm test && npm run build",
+    "bench:prompts": "tsc -b benchmarks && node benchmarks/dist/bench/cli.js prompts",
+    "bench:score": "tsc -b benchmarks && node benchmarks/dist/bench/cli.js score",
+    "bench:report": "tsc -b benchmarks && node benchmarks/dist/bench/cli.js report"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

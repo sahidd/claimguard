@@ -19,5 +19,8 @@
     "build": "tsc -b"
   },
   "main": "./dist/index.js",
-  "types": "./dist/index.d.ts"
+  "types": "./dist/index.d.ts",
+  "devDependencies": {
+    "ajv": "^8.21.0"
+  }
 }
