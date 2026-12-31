@@ -38,6 +38,13 @@ function citationText(citation: Citation, report: EngineReport): string {
   return label + " — " + inline(citation.circular) + ", " + inline(version) + ", " + reference + " — " + url;
 }
 
+const reviewRequests: Partial<Record<Finding["rule"], string>> = {
+  "CG-MATH-001": "Please verify the reported figures and explain the calculation.",
+  "CG-PROP-001": "Please explain whether a room-linked deduction applies to this charge.",
+  "CG-PROP-003": "Please verify the room rate, cap and deduction base.",
+  "CG-PKG-001": "Please confirm whether the package includes this charge.",
+};
+
 function documents(finding: Finding): string {
   if (finding.evidenceStatus === "NEEDS_TARIFF_PROOF") {
     return "Please provide the hospital tariff card for the room category, the differential billing schedule and the enabling policy clause.";
@@ -73,7 +80,9 @@ function allocateRequest(findings: Finding[], cap: Paise | undefined): Map<strin
 function draft(report: EngineReport, options: DisputeOptions, recipient: Draft["recipient"], findings: Finding[]): Draft {
   const hospital = recipient === "HOSPITAL";
   const field = (value: string | undefined, placeholder: string) => (value && inline(value)) || "[" + placeholder + "]";
-  const subject = hospital ? "Request for itemised hospital bill review" : "Grievance regarding health insurance claim settlement";
+  const informationOnly = !hospital && report.mode === "bill";
+  const subject = hospital ? "Request for itemised hospital bill review" :
+    informationOnly ? "Request for settlement information" : "Grievance regarding health insurance claim settlement";
   const allocations = allocateRequest(findings, hospital ? report.waterfall.hospitalDisputablePaise :
     report.reconciliation.status === "complete" ? report.waterfall.insurerDisputablePaise : undefined);
   const requested = [...allocations.values()].reduce<number>((sum, value) => sum + value, 0);
@@ -96,21 +105,21 @@ function draft(report: EngineReport, options: DisputeOptions, recipient: Draft["
 
   if (!findings.length) {
     paragraph("No disputable items were found for this recipient in the selected audit findings.");
-    if (!hospital && report.mode === "bill") paragraph("Please provide the itemised settlement and the applicable policy terms when available.");
   }
   for (const status of ["confirmed", "review"] as const) {
     const section = findings.filter(finding => finding.status === status);
     if (!section.length) continue;
     heading(status === "confirmed" ? "Confirmed findings" : "Clarification and documents requested");
     for (const finding of section) {
-      item(inline(finding.id) + " (" + inline(finding.rule) + ") — " + inline(finding.message));
+      const message = status === "review" ? reviewRequests[finding.rule] ?? finding.message : finding.message;
+      item(inline(finding.id) + " (" + inline(finding.rule) + ") — " + inline(message));
       if (finding.billItems?.length) for (const line of finding.billItems) {
         item("Bill line " + inline(line.id) + " — " + inline(line.description) +
           (line.billedPaise !== undefined ? " | Billed " + formatInr(line.billedPaise) : ""));
       } else if (finding.billLineIds.length) item("Bill lines — " + finding.billLineIds.map(inline).join(", "));
       if (finding.settlementEntryIds.length) item("Settlement entries — " + finding.settlementEntryIds.map(inline).join(", "));
       if (finding.reportedAmount?.paise !== undefined) item("Reported amount — " + formatInr(finding.reportedAmount.paise));
-      if (finding.expectedPaise !== undefined) item("Expected amount — " + formatInr(finding.expectedPaise));
+      if (status === "confirmed" && finding.expectedPaise !== undefined) item("Expected amount — " + formatInr(finding.expectedPaise));
       const amount = allocations.get(finding.id);
       if (amount !== undefined) item("Disputed amount included in this request — " + formatInr(amount));
       for (const citation of finding.citations) item(citationText(citation, report));
@@ -119,9 +128,10 @@ function draft(report: EngineReport, options: DisputeOptions, recipient: Draft["
     }
   }
   if (requested) paragraph("Total correction requested for the selected confirmed findings — " + formatInr(requested) + ".");
-  paragraph(hospital ? "Please respond in writing and issue a revised bill if a correction is due." :
+  paragraph(informationOnly ? "Please provide the itemised settlement and the applicable policy terms when available." :
+    hospital ? "Please respond in writing and issue a revised bill if a correction is due." :
     "Please respond in writing with the applicable policy terms and issue a revised settlement if a correction is due.");
-  if (!hospital) {
+  if (!hospital && !informationOnly) {
     paragraph("If the grievance remains unresolved, I may raise it through Bima Bharosa (https://bimabharosa.irdai.gov.in) or approach the Insurance Ombudsman where eligible.");
   }
   paragraph("Sincerely, " + patient);

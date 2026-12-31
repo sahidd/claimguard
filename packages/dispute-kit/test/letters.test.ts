@@ -106,6 +106,22 @@ it.each([[0, "₹0.00"], [9, "₹0.09"], [12345678, "₹1,23,456.78"],
   expect(formatInr(paise)).toBe(expected);
 });
 
+it("asks for evidence without asserting review-only corrections or escalating a single bill", () => {
+  const row = { ...line("a", "device", 150), quantity: "1" as never, unitPaise: source(100).paise };
+  const { hospital, insurer } = buildDisputeLetters(auditHospitalBill(bill(row), terms, { incompleteImport: true }));
+  for (const text of [hospital.plainText, hospital.markdown]) {
+    expect(text).toContain("Please verify the reported figures");
+    expect(text).not.toMatch(/differs|Expected amount|₹1\.00|correction requested/);
+  }
+  for (const text of [insurer.plainText, insurer.markdown]) {
+    expect(text).toContain("Request for settlement information");
+    expect(text).not.toMatch(/revised|Bima Bharosa|Ombudsman|unresolved/i);
+  }
+  const review = buildDisputeLetters(auditBillVsTpaSettlement(bill(row), sheet(entry(row, 10))));
+  expect(review.insurer.markdown).toContain("whether a room-linked deduction applies");
+  expect(review.insurer.markdown).not.toContain("excluded charge");
+});
+
 it("matches the single-bill golden letters", async () => {
   await expect(JSON.stringify(buildDisputeLetters(hospitalReport(true)), null, 2) + "\n")
     .toMatchFileSnapshot("../../../benchmarks/fixtures/dispute-kit/single-bill.json");
