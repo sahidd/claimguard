@@ -91,7 +91,8 @@ function contrast(foreground, background) {
 }
 
 const origin = process.argv[2] ?? "http://127.0.0.1:4177";
-const browser = await chromium.launch({ channel: "msedge" });
+const channel = process.env.PLAYWRIGHT_CHANNEL ?? "msedge";
+const browser = await chromium.launch({ channel });
 try {
   const context = await browser.newContext({ viewport: { width: 360, height: 800 } });
   const page = await context.newPage();
@@ -132,8 +133,16 @@ try {
   await page.getByRole("checkbox", { name: /I reviewed the imported/ }).check();
   await page.getByRole("button", { name: "Run audit" }).click();
   await page.getByRole("heading", { name: "Audit findings" }).waitFor();
-  assert.equal(await page.evaluate(() => !document.documentElement.translate &&
-    [...document.querySelectorAll("textarea")].every(field => !field.spellcheck && field.autocomplete === "off")), true);
+  assert.equal(await page.evaluate(() => document.documentElement.translate), false, "Document translation is disabled");
+  const textareas = page.locator("textarea");
+  assert.ok(await textareas.count() > 0);
+  const settings = await textareas.evaluateAll(fields => fields.map(field => ({
+    spellcheck: field.spellcheck,
+    autocomplete: field.getAttribute("autocomplete"),
+  })));
+  for (const field of settings) {
+    assert.deepEqual(field, { spellcheck: false, autocomplete: "off" });
+  }
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   const insurer = page.getByRole("heading", { name: "Letter B · Insurer GRO" }).locator("..");
   const started = page.waitForEvent("download");
@@ -179,7 +188,7 @@ try {
   assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
   assert.deepEqual(await page.evaluate(async () => [await indexedDB.databases(), await caches.keys(),
     await navigator.serviceWorker.getRegistrations()]), [[], [], []]);
-  console.log("Preview passed in Edge. Both keyboard workflows at 360px, control labels, contrast, PDF limits and inert actions, offline TXT and Markdown exports, isolated print, revoked URLs, and zero runtime HTTP requests or stored documents.");
+  console.log(`Preview passed in ${channel}. Both keyboard workflows at 360px, control labels, contrast, PDF limits and inert actions, offline TXT and Markdown exports, isolated print, revoked URLs, and zero runtime HTTP requests or stored documents.`);
 } finally {
   await browser.close();
 }

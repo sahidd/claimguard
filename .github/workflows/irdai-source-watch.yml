@@ -1,0 +1,65 @@
+name: IRDAI source watch
+
+on:
+  schedule:
+    - cron: '30 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: irdai-source-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Compare published PDFs with the committed baseline
+        run: node scripts/check-irdai-sources.mjs 2>&1 | tee "$RUNNER_TEMP/irdai-watch.txt"
+        shell: bash
+      - name: Open or update the review issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          label=regulatory-review
+          title='IRDAI sources need review'
+          report="$RUNNER_TEMP/irdai-watch.txt"
+          body="$RUNNER_TEMP/irdai-issue.md"
+          gh label create "$label" --repo "$GITHUB_REPOSITORY" --color D93F0B \
+            --description 'Published regulatory sources require review' --force
+          {
+            echo 'The scheduled or manually dispatched IRDAI source check failed.'
+            echo
+            echo "Workflow run: $RUN_URL"
+            echo
+            if [[ -s "$report" ]]; then
+              echo '~~~text'
+              cat "$report"
+              echo '~~~'
+            else
+              echo 'The comparison could not start. Review the workflow setup and runner logs.'
+            fi
+            echo
+            echo 'A maintainer must review the source and its applicability before any catalog or baseline update. Codex can help compare the published documents. The workflow makes no catalog edits.'
+          } > "$body"
+          issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --label "$label" --state open \
+            --json number,title --jq '[.[] | select(.title == "IRDAI sources need review")][0].number // empty')
+          if [[ -n "$issue" ]]; then
+            gh issue edit "$issue" --repo "$GITHUB_REPOSITORY" --body-file "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --label "$label" --body-file "$body"
+          fi
