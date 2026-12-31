@@ -24,8 +24,8 @@ export function App() {
   const [sample, setSample] = useState<Sample>();
   const [cleared, setCleared] = useState(false);
   useEffect(() => {
-    if (cleared) document.getElementById("welcome")?.focus();
-  }, [cleared]);
+    if (!mode && session) document.getElementById("welcome")?.focus();
+  }, [mode, session]);
   function reset() {
     setMode(undefined);
     setSample(undefined);

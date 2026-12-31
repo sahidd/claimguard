@@ -22,6 +22,74 @@ function syntheticPdf(count = 2) {
   return Buffer.from(pdf + xref + "trailer\n<< /Size " + size + " /Root 1 0 R >>\nstartxref\n" + pdf.length + "\n%%EOF", "ascii");
 }
 
+async function keyboardWorkflow(page, comparison) {
+  const press = key => page.keyboard.press(key);
+  async function tabTo(name) {
+    for (let n = 0; n < 65; n++) {
+      await press("Tab");
+      const found = await page.evaluate(target => {
+        const el = document.activeElement;
+        const label = el.labels?.[0]?.innerText ?? el.innerText;
+        return label?.trim().startsWith(target) && el.matches(":focus-visible") &&
+          getComputedStyle(el).outlineStyle !== "none";
+      }, name);
+      if (found) return;
+    }
+    assert.fail("Unreachable by keyboard: " + name);
+  }
+  await tabTo(comparison ? "Audit bill against TPA" : "Audit a hospital bill");
+  await press("Enter");
+  await page.waitForSelector("#workflow-title:focus");
+  await press("Shift+Tab");
+  assert.equal(await page.locator("select:focus").inputValue(), comparison ? "settlement" : "bill");
+  await tabTo("Paste hospital bill");
+  await press("Tab");
+  await press("Enter");
+  await page.getByRole("alert").filter({ hasText: /Paste text/ }).waitFor();
+  await press("Shift+Tab");
+  const id = "A".repeat(90);
+  await page.keyboard.insertText(JSON.stringify([{ id, description: "Consultation", qty: 1, rate: 10, amount: 12 }]));
+  await press("Tab");
+  await press("Enter");
+  if (comparison) {
+    await tabTo("Paste tpa settlement");
+    await page.keyboard.insertText("Description,Billed,Approved,Deducted\nConsultation,12,10,2");
+    await press("Tab");
+    await press("Enter");
+  }
+  await tabTo("Enter verified policy terms");
+  await press("Enter");
+  assert.match(await page.getByRole("checkbox", { name: /I verified the policy terms/ }).getAttribute("aria-describedby"), /adjustment-scope/);
+  await tabTo("I reviewed the imported");
+  await press("Space");
+  await press("Tab");
+  await press("Enter");
+  await page.waitForSelector("#results-title:focus");
+  assert.equal(await page.evaluate(() => [...document.querySelectorAll("input,textarea,select")]
+    .every(field => field.labels.length > 0)), true);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await tabTo("Plain-text draft");
+  await tabTo("Download .md");
+  const started = page.waitForEvent("download");
+  await press("Enter");
+  assert.match(await readFile(await (await started).path(), "utf8"), /Hospital Billing Desk/);
+  await tabTo("Plain-text draft");
+  await tabTo("Clear session");
+  await press("Enter");
+  await page.waitForSelector("#welcome:focus");
+  assert.equal(await page.locator("textarea, .print-only").count(), 0);
+}
+
+function contrast(foreground, background) {
+  const luminance = rgb => {
+    const channels = rgb.match(/\d+/g).map(n => Number(n) / 255)
+      .map(n => n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4);
+    return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+  };
+  const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+  return (values[0] + 0.05) / (values[1] + 0.05);
+}
+
 const origin = process.argv[2] ?? "http://127.0.0.1:4177";
 const browser = await chromium.launch({ channel: "msedge" });
 try {
@@ -45,11 +113,20 @@ try {
   });
   await page.goto(origin, { waitUntil: "networkidle" });
   await page.getByRole("heading", { name: "Review a hospital claim" }).waitFor();
+  for (const [selector, parent] of [[".brand", ".top"], [".intro p", "html"],
+    ["button.secondary", "button.secondary"], [".start button:not(.secondary)", ".start button:not(.secondary)"],
+    [".start summary", ".panel"]]) {
+    const [fg, bg] = await page.locator(selector).first().evaluate((el, selector) =>
+      [getComputedStyle(el).color, getComputedStyle(el.closest(selector)).backgroundColor], parent);
+    assert.ok(contrast(fg, bg) >= 4.5, selector + " text contrast");
+  }
   await page.keyboard.press("Tab");
   assert.equal(await page.evaluate(() => document.activeElement.matches(":focus-visible")), true);
   const initial = requests.length;
   assert.ok(requests.every(url => new URL(url).origin === new URL(origin).origin));
   await context.setOffline(true);
+  await keyboardWorkflow(page, false);
+  await keyboardWorkflow(page, true);
   await page.getByText("Try a sample settlement", { exact: true }).click();
   await page.getByRole("button", { name: "Missing tariff proof" }).click();
   await page.getByRole("checkbox", { name: /I reviewed the imported/ }).check();
@@ -102,7 +179,7 @@ try {
   assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
   assert.deepEqual(await page.evaluate(async () => [await indexedDB.databases(), await caches.keys(),
     await navigator.serviceWorker.getRegistrations()]), [[], [], []]);
-  console.log("Preview passed in Edge. 360px keyboard focus and layout, desktop PDF and scanned-page fallback, offline audit and TXT download, print isolation, clear session, and zero runtime HTTP requests or CSP violations.");
+  console.log("Preview passed in Edge. Both keyboard workflows at 360px, control labels, contrast, PDF limits and inert actions, offline TXT and Markdown exports, isolated print, revoked URLs, and zero runtime HTTP requests or stored documents.");
 } finally {
   await browser.close();
 }

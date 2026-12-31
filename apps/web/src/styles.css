@@ -48,6 +48,7 @@ a { color: #075750; }
 .top :focus-visible { outline-color: #ffd283; }
 .check { display: flex; gap: .5rem; align-items: flex-start; margin-block: .65rem; }
 .row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-block: .7rem; }
+.row-actions > button { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 details { margin-block: .65rem; }
 summary { cursor: pointer; font-weight: 650; padding-block: .35rem; }
 .sample { margin-block: .7rem; }
@@ -58,7 +59,7 @@ summary { cursor: pointer; font-weight: 650; padding-block: .35rem; }
 .record, .finding { border: 1px solid var(--border); padding: .65rem; border-radius: .4rem; margin-block: .65rem; }
 .finding-meta { color: var(--muted); font-size: .9rem; }
 .calculation { font-variant-numeric: tabular-nums; }
-p, li, summary, th, td, a { overflow-wrap: anywhere; }
+p, li, summary, th, td, a, label { overflow-wrap: anywhere; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .86rem/1.5 ui-monospace, monospace; background: #f1f5f3; padding: .6rem; border-radius: .25rem; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 caption { text-align: left; font-weight: 700; }

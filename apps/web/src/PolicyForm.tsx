@@ -20,7 +20,7 @@ export function PolicyFields({ admission, daily }: { admission: string; daily?: 
       <label>Claim type<select name="claimType"><option value="unknown">Unknown</option><option value="cashless">Cashless</option><option value="reimbursement">Reimbursement</option></select></label>
     </div>
     <details><summary>Enter verified policy terms</summary>
-      <p>Use the applicable policy schedule and wording. The form applies whole-claim adjustments in the displayed order. Leave terms unconfirmed if your scope or order differs.</p>
+      <p id="adjustment-scope">This form supports whole-claim adjustments in this order. Deductible, then sub-limit, then co-pay. Each uses the balance after earlier deductions. Leave this confirmation unchecked if your policy uses a different scope, order or calculation base.</p>
       <div className="fields">
         {text("Policy version", "version")}{text("Sum insured (INR)", "sumInsured", true)}
         <label>Room rent limit type<select name="limit" value={limit} onChange={event => setLimit(event.target.value)}>
@@ -39,7 +39,7 @@ export function PolicyFields({ admission, daily }: { admission: string; daily?: 
         </select></label>
         {coverage !== "unknown" && text("List I policy or rider clause", "optionalClause")}
       </div>
-      <label className="check"><input type="checkbox" name="confirmed" /> I verified the policy terms, whole-claim scopes and adjustment order.</label>
+      <label className="check"><input type="checkbox" name="confirmed" aria-describedby="adjustment-scope" /> I verified the policy terms, whole-claim scopes, remaining bases and adjustment order.</label>
     </details>
   </section>;
 }
