@@ -74,6 +74,7 @@ function proportionate(ctx: Audit, entry: Entry, lines: LineItem[], amount: Pais
   if (facts.every(f => f.state === "excluded")) {
     const confirmed = facts.every(f => f.confirmed);
     ctx.add({ ...common, rule: "CG-PROP-001", severity: "error", confirmed,
+      disputedCharge: { key: JSON.stringify(["proportionate", entry.id]), paise: amount },
       message: "A proportionate cut was reported on an excluded charge. Verify the contractual basis." });
     if (!confirmed) ctx.block("Verify the binding exemption for " + entry.id);
   } else if (facts.every(f => f.state === "tariff")) {
@@ -87,6 +88,7 @@ function proportionate(ctx: Audit, entry: Entry, lines: LineItem[], amount: Pais
   } else {
     const expected = sum(facts.map(f => f.expected!));
     if (amount !== expected) ctx.add({ ...common, rule: "CG-PROP-003", expectedPaise: expected,
+      disputedCharge: { key: JSON.stringify(["proportionate", entry.id]), paise: money(Math.max(0, amount - expected)) },
       severity: "error", confirmed: true, message: "Reported proportionate cut differs from the verified calculation." });
   }
 }
@@ -118,6 +120,7 @@ function compareSteps(ctx: Audit, reported: ReportedStep[]) {
     const amount = sum(group.map(r => r.amount));
     const applicable = steps.filter(s => s.lineIds.some(id => ids.has(id)));
     if (amount !== expected) ctx.add({ rule: "CG-MATH-001", severity: "error", confirmed: true, lines,
+      disputedCharge: { key: JSON.stringify([kind, ...group.map(r => r.entry.id).sort()]), paise: money(Math.max(0, amount - expected)) },
       entries: group.map(r => r.entry), expectedPaise: expected,
       reportedAmount: { raw: amount + " paise", paise: amount, source: first.entry.source },
       calculation: applicable.map(s => s.calculation).join(" / ") || "No applicable step in the confirmed policy.",
@@ -166,6 +169,7 @@ function inspect(ctx: Audit, entry: Entry, lines: LineItem[], ratios: Map<string
         const repeated = entry.deductions.filter(d => d.kind === "exclusion" && (d.amount.paise ?? 0) > 0).length > 1;
         if (repeated || cover?.status !== "excluded" || amount > ctx.lines.get(line.id)!.billed) {
           ctx.add({ rule: "CG-IRDAI-L1", lines, entries: [entry], confirmed: cover?.status === "covered",
+            disputedCharge: { key: JSON.stringify(["exclusion", entry.id]), paise: amount },
             citations: [candidate.listCitation, ...(cover ? [cover.source] : [])],
             message: repeated ? "Verify that repeated List I exclusions do not deduct the same charge twice." :
               cover ? "Check this disallowance against the rider." : "Verify optional cover for this deduction." });

@@ -26,6 +26,7 @@ function duplicate(ctx: Audit, a: LineItem, b: LineItem) {
   }
   const confirmed = !!review && ctx.reviewed;
   ctx.add({ rule: "CG-DUP-001", lines: [a, b], severity: confirmed ? "error" : "warning", confirmed,
+    disputedCharge: { key: "line:" + b.id, paise: ctx.lines.get(b.id)!.billed },
     evidence: review ? [review.source] : [], reportedAmount: b.statedAmount,
     message: confirmed ? "The same service was billed twice." : "Check for separate administrations or shifts." });
   return confirmed;
@@ -89,6 +90,7 @@ function packages(ctx: Audit, line: LineItem, active: LineItem[], citation?: Lis
     }
     const inclusion = ctx.options.packageInclusions?.find(x => x.lineId === line.id && x.packageId === parent.id && evidence(x.source));
     ctx.add({ rule: "CG-PKG-001", lines: [line, parent], packageReview: true,
+      disputedCharge: { key: "line:" + line.id, paise: ctx.lines.get(line.id)!.billed },
       confirmed: !!inclusion, reportedAmount: line.statedAmount, citations: listed ? [citation] : [],
       evidence: [...(period ? [period.source] : []), ...(inclusion ? [inclusion.source] : [])],
       message: inclusion ? "The package schedule includes this separate charge." : "Request the package schedule and itemization." });
@@ -97,7 +99,7 @@ function packages(ctx: Audit, line: LineItem, active: LineItem[], citation?: Lis
   return false;
 }
 
-function checkExtension(ctx: Audit, line: LineItem, stated: Paise) {
+function checkExtension(ctx: Audit, line: LineItem, stated: Paise, credit: number) {
   if (line.quantity === undefined) return 0;
   if (!/^\d+(?:\.\d+)?$/.test(line.quantity) || !/[1-9]/.test(line.quantity) || line.quantity.length > 100) {
     ctx.add({ rule: "invalid-quantity", lines: [line], message: "Check the quantity for this positive charge." });
@@ -115,6 +117,7 @@ function checkExtension(ctx: Audit, line: LineItem, stated: Paise) {
   const expected = sum([extended, tax]) - discount;
   if (expected === stated) return 0;
   ctx.add({ rule: "CG-MATH-001", severity: "error", confirmed: true, lines: [line],
+    disputedCharge: { key: "line:" + line.id, paise: money(valid(expected) ? Math.max(0, stated - expected - credit) : 0) },
     reportedAmount: line.statedAmount, expectedPaise: valid(expected) ? expected : undefined,
     calculation: "half-up(" + line.quantity + " × " + line.unitPaise + ") + " + tax + " − " + discount + " = " + expected,
     message: "Line extension differs from the stated amount." });
@@ -175,6 +178,7 @@ export function auditBilling(ctx: Audit) {
       ctx.invoiceOverstatement = money(stated - computed);
     }
     ctx.add({ rule: "CG-MATH-001", severity: "error", confirmed: known, reportedAmount: bill.statedTotal,
+      disputedCharge: { key: "invoice", paise: ctx.invoiceOverstatement },
       expectedPaise: known && valid(computed) ? computed : undefined,
       evidence: [bill.invoiceTax, bill.invoiceDiscount].flatMap(v => v ? [v.source] : []),
       lines: bill.lines, calculation: gross + " − " + creditTotal + " + " + (tax ?? 0) + " − " + (discount ?? 0) + " = " + computed,
@@ -186,7 +190,7 @@ export function auditBilling(ctx: Audit) {
   const previous = new Map<string, LineItem[]>();
   for (const line of active) {
     const row = ctx.lines.get(line.id)!;
-    const correction = checkExtension(ctx, line, line.statedAmount!.paise!);
+    const correction = checkExtension(ctx, line, line.statedAmount!.paise!, credits.get(line.id) ?? 0);
     const key = JSON.stringify([line.category, line.serviceDate, line.unit, line.statedAmount?.paise]);
     const group = previous.get(key) ?? [];
     const repeated = group.some(other => duplicate(ctx, other, line));

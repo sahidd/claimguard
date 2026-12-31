@@ -350,6 +350,14 @@ The engine nets explicit credits against their linked charges, removes supported
 
 `assertAuditInvariants(report)` runs before either API returns. It checks money ranges, conservation, line and step totals, payable amounts, recovery bounds and catalog citation identity. Malformed contracts, invalid policy rates and amounts outside the safe arithmetic range can reject the audit. Contradictory reported amounts remain source evidence.
 
+### M4.4 dispute drafts
+
+`buildDisputeLetters(report, options?)` returns two editable drafts in the shared `DisputeLetters` contract. Each draft follows the engine recipient and the selected exportable finding IDs in report order. Review findings ask for specific evidence. Personal and date fields come from explicit options and display placeholders when omitted.
+
+The renderer counts each supported charge once using the engine's finding-level amount and charge key. For multiple selected confirmed findings about the same charge, it uses the largest supported amount. Recipient waterfall totals cap the request. Positive insurer requests require complete reconciliation. Empty drafts and drafts without a supported positive request omit `requestedPaise`.
+
+The audit edition and the original citation version appear separately. A numbered citation from a different edition appears as a historical reference. This preserves the exact registry citation, including its URL, without asserting current applicability. The insurer draft includes escalation routes without day counts. Both formats share the same content, with imported text neutralised before rendering.
+
 ## Deterministic rule matrix
 
 Normalize first, establish provenance and match candidates, then evaluate billing and catalog findings, and finally reconcile and apply eligible settlement rules. Deduplicate findings by rule and source identity. Where rules overlap, the same paise can appear in multiple finding traces and only once in a reconciled dispute total.

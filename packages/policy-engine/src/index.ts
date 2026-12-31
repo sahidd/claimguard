@@ -9,7 +9,7 @@ import { auditSettlement } from "./settlement.js";
 
 export { assertAuditInvariants };
 export type { AuditOptions, EngineReport, Finding, Step, Waterfall, AuditLine } from "./audit.js";
-export type { AuditReport, DisputeLetters, Paise, PolicyTerms, Bill, TpaSettlement } from "@claimguard/irdai-catalog";
+export type { AuditReport, DisputeLetters, LetterDraft, Paise, PolicyTerms, Bill, TpaSettlement } from "@claimguard/irdai-catalog";
 
 function run(ctx: Audit): EngineReport {
   auditBilling(ctx);

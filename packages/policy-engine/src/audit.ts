@@ -28,6 +28,8 @@ export type Finding = AuditFinding & {
   evidenceStatus: EvidenceStatus;
   deductionId?: string;
   reportedCitation?: string;
+  billItems?: readonly { id: string; description: string; billedPaise?: Paise }[];
+  disputedCharge?: { key: string; paise: Paise };
 };
 export interface Step extends Balance {
   kind: DeductionKind | "hospital";
@@ -74,6 +76,7 @@ type Issue = {
   calculation?: string;
   deductionId?: string;
   reportedCitation?: string | undefined;
+  disputedCharge?: Finding["disputedCharge"] | undefined;
 } & (
   | { rule: CatalogRuleId; citations: [ListCitation, ...Citation[]] }
   | { rule: OtherRuleId | "CG-PROP-001" | "CG-PROP-002" | "CG-PKG-001"; citations?: readonly Citation[] }
@@ -188,6 +191,11 @@ export class Audit {
       evidenceStatus: confirmed ? "CONFIRMED" : issue.packageReview ? "NEEDS_PACKAGE_SCHEDULE" :
         rule === "CG-PROP-002" ? "NEEDS_TARIFF_PROOF" : "REVIEW",
       billLineIds: lines.map(line => line.id), settlementEntryIds: entries.map(entry => entry.id),
+      billItems: lines.map(line => ({
+        id: line.id, description: line.description,
+        ...(valid(line.statedAmount?.paise) && { billedPaise: line.statedAmount.paise }),
+      })),
+      ...(confirmed && issue.disputedCharge && issue.disputedCharge.paise > 0 && { disputedCharge: issue.disputedCharge }),
       evidence: [...lines.map(line => line.source), ...entries.map(entry => entry.source), ...extra,
         ...(reportedAmount ? [reportedAmount.source] : [])],
       ...(reportedAmount && { reportedAmount: valid(reportedAmount.paise) ? reportedAmount :
